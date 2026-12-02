@@ -281,7 +281,7 @@ async function autopilot(request, env, url) {
     channel: conns.map(c => c.account_name).join("، ") || "لا توجد قنوات مرتبطة",
     reciters: [AAQIB],
     available: [{ key: "youtube", name: "يوتيوب", publish: true, connect: "youtube", ready: ready(env) }, { key: "facebook", name: "فيسبوك", publish: false, connect: null, ready: false }, { key: "instagram", name: "إنستغرام", publish: false, connect: null, ready: false }, { key: "tiktok", name: "تيك توك", publish: false, connect: null, ready: false }],
-    articles: { count: 0 }, last_check: null, last_daily: rec ? rec.last_day || null : null, reauth: [], stats: {}, failed_review: [], pending_review: [],
+    articles: { count: 0 }, last_check: null, last_daily: rec ? rec.last_day || null : null, reauth: rec && rec.needs_reauth && !conns.some(c => c.expires_at > Date.now() + 90e3) ? ["youtube"] : [], stats: {}, failed_review: [], pending_review: [],
     options: { content_modes: ["mix", "fixed", "famous", "sequential"], backgrounds: ["rotate"], reciters: [AAQIB], autopilot_available: true },
   });
 }
@@ -319,7 +319,10 @@ async function cron(request, env, url, p) {
     const rec = await loadAp(env, uid);
     if (!rec || !rec.enabled) return json(409, { error: "not enabled" });
     const r = await freshToken(env, uid, "");
-    if (!r.token) return json(r.status || 500, { error: r.error });
+    if (!r.token) {
+      if (r.status === 409) { rec.needs_reauth = true; await env.KV.put(apKey(uid), JSON.stringify(rec)); }
+      return json(r.status || 500, { error: r.error });
+    }
     return json(200, { access_token: r.token, channel: r.conn.account_name });
   }
   if (p === "/api/cron/done") {
@@ -328,7 +331,7 @@ async function cron(request, env, url, p) {
     const ok = b.ok === true && /^[A-Za-z0-9_-]{6,20}$/.test(String(b.video_id || ""));
     if (rec.attempt_day !== today) { rec.attempt_day = today; rec.attempts = 0; }
     rec.attempts = (rec.attempts || 0) + 1; rec.claim_until = 0;
-    if (ok) { rec.last_day = today; rec.last_video = String(b.video_id); rec.last_status = "ok"; rec.last_error = ""; }
+    if (ok) { rec.needs_reauth = false; rec.last_day = today; rec.last_video = String(b.video_id); rec.last_status = "ok"; rec.last_error = ""; }
     else { rec.last_status = "failed"; rec.last_error = String(b.error || "failed").slice(0, 200); if (rec.attempts >= 3) rec.last_day = today; }
     await env.KV.put(apKey(uid), JSON.stringify(rec));
     return json(200, { ok: true });
@@ -351,4 +354,4 @@ export async function handleYt(request, env, url, p) {
     return json(200, { access_token: r.token, expires_at: r.conn.expires_at, channel: r.conn.account_name, channel_id: r.conn.account_id });
   }
   return null;
-    }
+}
