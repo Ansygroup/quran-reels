@@ -41,10 +41,21 @@ async function processOne(item, day, deps) {
   const reciter = auto.PUBLIC_RECITERS[0]; /* Aaqib only */
   const meta = auto.__test.metadata(recipe, reciter, "youtube");
   const privacy = PRIVACY.has(item.template?.privacy) ? item.template.privacy : "private";
-  const out = await render(recipe, reciter, template.background, idx, async () => {}, template, null);
-  const tk = await call("/api/cron/token", { method: "POST", body: { uid: item.uid } });
+  const out = await step("render", () => render(recipe, reciter, template.background, idx, async () => {}, template, null));
+  const tk = await step("token", () => call("/api/cron/token", { method: "POST", body: { uid: item.uid } }));
   const description = [meta.caption, meta.hashtags, SITE].filter(Boolean).join("\n\n");
-  return upload({ token: tk.access_token, buffer: out.buffer, mime: out.mime, title: meta.title, description, privacy });
+  return step("upload", () => upload({ token: tk.access_token, buffer: out.buffer, mime: out.mime, title: meta.title, description, privacy }));
+}
+
+/* Tag errors with the failing stage so logs and /api/cron/done say render, token or upload (not just "failed"). */
+async function step(name, fn) {
+  try { return await fn(); } catch (e) {
+    const msg = String(e && e.message || e);
+    const err = new Error(`[${name}] ${msg}`);
+    err.stage = name;
+    err.reconnect = name === "token" && /\b(401|409|invalid_grant|expired|revoked|refresh)/i.test(msg);
+    throw err;
+  }
 }
 
 async function main() {
@@ -61,11 +72,12 @@ async function main() {
     } catch (e) {
       failed++;
       console.error("failed:", String(e && e.message || e).slice(0, 300));
+      if (e && e.reconnect) console.error("::error title=YouTube reconnect needed::YouTube token expired or revoked for a user (app in testing mode expires every 7 days). Reconnect YouTube on the site.");
       await api("/api/cron/done", { method: "POST", body: { uid: item.uid, ok: false, error: String(e && e.message || e) } }).catch(() => {});
     }
   }
   if (failed) process.exitCode = 1;
 }
 
-module.exports = { api, uploadYouTube, processOne, dayIndex };
+module.exports = { api, uploadYouTube, processOne, dayIndex, step };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
