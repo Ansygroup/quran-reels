@@ -134,6 +134,41 @@ function publicOnlyText(body, p, ct) {
   return body;
 }
 
+/* First-party page-view stats: daily aggregate counters in KV. No IP, user agent or anything personal
+   is stored, only counts per day and per section. Counts are approximate (concurrent increments can
+   race) and capped per day so the free KV write limit (1,000/day) is never crossed. */
+const BOT_UA = /bot|crawler|spider|slurp|scraper|facebookexternal|whatsapp|telegram|discord|preview|headless|lighthouse/i;
+const STATS_CAP = 900;
+function sectionOf(p) {
+  if (p === "/") return "home";
+  const m = /^\/(ar|en|id|articles|blog)\//.exec(p + "/");
+  return m ? m[1] : "other";
+}
+async function countView(env, p) {
+  try {
+    if (!env.KV) return;
+    const key = "stats:" + new Date().toISOString().slice(0, 10);
+    const cur = (await env.KV.get(key, "json")) || { total: 0, sec: {} };
+    if (cur.total >= STATS_CAP) return;
+    cur.total++;
+    const s = sectionOf(p);
+    cur.sec[s] = (cur.sec[s] || 0) + 1;
+    await env.KV.put(key, JSON.stringify(cur), { expirationTtl: 400 * 86400 });
+  } catch {}
+}
+async function statsReport(env, url) {
+  if (!env.KV) return json(503, { error: "stats unavailable" });
+  const days = Math.min(Math.max(parseInt(url.searchParams.get("days") || "30", 10) || 30, 1), 120);
+  const listed = await env.KV.list({ prefix: "stats:" });
+  const keys = (listed.keys || []).map((k) => k.name).sort().slice(-days);
+  const out = [];
+  for (const k of keys) { const v = await env.KV.get(k, "json"); if (v) out.push({ day: k.slice(6), ...v }); }
+  return json(200, { site: NEW_HOST, tz: "UTC", approximate: true, days: out });
+}
+function countable(request, res) {
+  return request.method === "GET" && res.status === 200 && /text\/html/i.test(res.headers.get("content-type") || "") && !BOT_UA.test(request.headers.get("user-agent") || "");
+}
+
 async function serveAsset(request, env, p) {
   const res = await env.ASSETS.fetch(request);
   const ct = res.headers.get("content-type") || "";
@@ -149,7 +184,7 @@ async function serveAsset(request, env, p) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
     if (p === "/proxy" || p === "/api/proxy") {
@@ -164,7 +199,13 @@ export default {
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
     const yr = await handleYt(request, env, url, p);
     if (yr) return yr;
+    if (p === "/api/stats.json") return statsReport(env, url);
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });
-    return serveAsset(request, env, p);
+    const res = await serveAsset(request, env, p);
+    if (countable(request, res)) {
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(countView(env, p));
+      else await countView(env, p);
+    }
+    return res;
   },
 };
