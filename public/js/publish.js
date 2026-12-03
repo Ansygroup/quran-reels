@@ -224,6 +224,7 @@ window.PublishApp = {
       if (seq !== this._initSeq || await window.AuthApp.getUserId() !== uid || seq !== this._initSeq) return;
     } catch {
       if (seq === this._initSeq) {
+        const lbl = document.getElementById("acctStateLabel"); if (lbl) lbl.textContent = "الخدمة غير متاحة مؤقتًا";
         const notice = document.getElementById("acctNotice");
         if (notice) { notice.hidden = false; notice.style.display = "block"; notice.dataset.loadError = "1"; notice.textContent = "تعذّر الاتصال لتحميل الحساب؛ قد تكون الحالة والسجل والمهام المعروضة قديمة. حاول مرة أخرى؛ تعديلاتك غير المحفوظة باقية في الصفحة."; }
       }
@@ -231,10 +232,11 @@ window.PublishApp = {
     }
     if (seq !== this._initSeq || this._settingsPending) return;
     if (!res.ok) {
+      if (res.status >= 500) { const lbl = document.getElementById("acctStateLabel"); if (lbl) lbl.textContent = "الخدمة غير متاحة مؤقتًا"; }
       const notice = document.getElementById("acctNotice");
       if (notice) {
         notice.hidden = false; notice.style.display = "block"; notice.dataset.loadError = "1";
-        notice.textContent = res.status === 401
+        notice.textContent = res.status === 503 ? "الخدمة غير متاحة مؤقتًا؛ حاول بعد قليل." : res.status === 401
           ? "سجّل الدخول مجددًا؛ قد تكون الحالة والسجل والمهام المعروضة قديمة."
           : "تعذّر تحديث الحساب؛ قد تكون الحالة والسجل والمهام المعروضة قديمة. حاول مرة أخرى؛ تعديلاتك غير المحفوظة باقية.";
       }
@@ -1039,7 +1041,9 @@ window.PublishApp = {
     const other = this.available.filter((p) => !connected(p) && !selected.includes(p.key));
     const showInitially = conns.length ? important : [...important, ...other.filter((p) => p.publish && p.ready !== false)];
     const secondary = other.filter((p) => !showInitially.includes(p));
-    wrap.innerHTML = showInitially.map(block).join("") + (secondary.length
+    const reconnect = conns.some((c) => c.platform === "youtube") ? ""
+      : '<p class="hint warn" id="reconnect-banner">ربطك القديم لم يُنقل، اربط قناتك مرة واحدة.</p>';
+    wrap.innerHTML = reconnect + showInitially.map(block).join("") + (secondary.length
       ? `<details class="chan-more" id="acctMorePlatforms" ${moreWasOpen ? "open" : ""}>
           <summary>ربط منصات تانية <small>(${secondary.length})</small></summary>
           <div class="chan-more-list">${secondary.map(block).join("")}</div>
@@ -1295,10 +1299,98 @@ window.PublishApp = {
   afterLogin() { return this.init(); },
   wireGlobals() { /* لا شيء مطلوب الآن — تُبقي النداء آمنًا */ },
   /* جدولة من صانع الريلز بعد التصدير: تحتاج رفع الفيديو إلى التخزين أولًا */
-  scheduleFromExport() {
-    const msg = "جدولة الفيديو المُصدَّر يدويًا غير متاحة حاليًا. يمكنك تحميل الفيديو ونشره بنفسك، أو ضبط النشر التلقائي من صفحة حسابي.";
-    if (typeof toast === "function") toast(msg);
-    else alert(msg);
+  /* نافذة الرفع داخل الصفحة (بدل window.prompt): عنوان، خصوصية (الافتراضي خاص)، موعد نشر اختياري.
+   * تُرجع Promise بـ {title, privacy, publishAt} أو null عند الإلغاء. الحد الأدنى للجدولة 15 دقيقة. */
+  uploadDialog({ name, channel } = {}) {
+    return new Promise(resolve => {
+      const old = document.getElementById("ytUploadDlg"); if (old) old.remove();
+      const prev = document.activeElement;
+      const ov = document.createElement("div");
+      ov.id = "ytUploadDlg"; ov.className = "overlay show"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "ytDlgH");
+      const defTitle = ("ريلز قرآن — " + String(name || "").replace(/\.[a-z0-9]+$/i, "")).trim().slice(0, 100);
+      ov.innerHTML = `<div class="modal" style="text-align:right">
+        <h3 id="ytDlgH">رفع إلى يوتيوب</h3>
+        <p data-yt="channel"></p>
+        <label style="display:block;margin-top:12px">عنوان الفيديو<input data-yt="title" maxlength="100" style="width:100%;margin-top:4px" autocomplete="off"></label>
+        <label style="display:block;margin-top:12px">الخصوصية<select data-yt="privacy" style="width:100%;margin-top:4px"><option value="private" selected>خاص (موصى به)</option><option value="unlisted">غير مدرج</option><option value="public">علني</option></select></label>
+        <label data-yt="whenwrap" style="display:block;margin-top:12px">موعد نشر تلقائي (اختياري، بتوقيت جهازك)<input data-yt="when" type="datetime-local" style="width:100%;margin-top:4px"></label>
+        <p data-yt="err" role="alert" style="color:#ff8a8a;min-height:1.2em"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-start;margin-top:8px"><button type="button" class="btn btn-em" data-yt="ok">رفع</button><button type="button" class="btn" data-yt="cancel">إلغاء</button></div></div>`;
+      const q = k => ov.querySelector(`[data-yt="${k}"]`);
+      q("channel").textContent = channel ? "القناة: " + channel : "سيُرفع إلى القناة الافتراضية المرتبطة";
+      q("title").value = defTitle;
+      const sync = () => { q("whenwrap").style.display = q("privacy").value === "private" ? "block" : "none"; };
+      q("privacy").onchange = sync; sync();
+      const done = v => { document.removeEventListener("keydown", onKey, true); ov.remove(); try { prev && prev.focus && prev.focus(); } catch {} resolve(v); };
+      const onKey = e => {
+        if (e.key === "Escape") { e.preventDefault(); done(null); }
+        else if (e.key === "Tab") { const f = [...ov.querySelectorAll("input,select,button")].filter(x => x.offsetParent !== null || x.style.display !== "none"); if (!f.length) return; const i = f.indexOf(document.activeElement); const n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1); e.preventDefault(); f[n].focus(); }
+      };
+      document.addEventListener("keydown", onKey, true);
+      q("cancel").onclick = () => done(null);
+      ov.addEventListener("click", e => { if (e.target === ov) done(null); });
+      q("ok").onclick = () => {
+        const title = q("title").value.trim().slice(0, 100), privacy = q("privacy").value;
+        if (!title) { q("err").textContent = "اكتب عنوانًا للفيديو"; q("title").focus(); return; }
+        let publishAt = "";
+        if (privacy === "private" && q("when").value) {
+          const d = new Date(q("when").value);
+          if (isNaN(d.getTime()) || d.getTime() < Date.now() + 15 * 60e3) { q("err").textContent = "الموعد غير صالح أو قريب جدًا (15 دقيقة على الأقل)"; q("when").focus(); return; }
+          publishAt = d.toISOString();
+        }
+        done({ title, privacy, publishAt });
+      };
+      document.body.appendChild(ov);
+      q("title").focus();
+    });
+  },
+
+  /* رفع الفيديو المُصدَّر إلى يوتيوب مباشرة من المتصفح (رفع قابل للاستئناف).
+   * الخادم يعطي توكن وصول قصير العمر فقط؛ الملف لا يمرّ عليه. الافتراضي «خاص» ويمكن ضبط موعد نشر. */
+  async scheduleFromExport(blob, name) {
+    const say = (m, kind) => { if (typeof toast === "function") toast(m, kind); else alert(m); };
+    try {
+      if (!blob || !blob.size) return say("لا يوجد فيديو للرفع", "err");
+      const token = await window.AuthApp.getToken();
+      if (!token) return say("سجّل الدخول أولًا من صفحة الحساب", "err");
+      const tr = await fetch("/api/youtube/token", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: "{}" });
+      const tj = await tr.json().catch(() => ({}));
+      if (!tr.ok || !tj.access_token) return say(tr.status === 404 ? "اربط قناة يوتيوب أولًا من صفحة الحساب" : (tj.error || "تعذّر الاتصال بيوتيوب؛ أعد ربط القناة"), "err");
+      let channel = "";
+      try { const lr = await fetch("/api/gw?op=list", { headers: { Authorization: `Bearer ${token}` } }); const lj = await lr.json(); const cs = (lj.connections || []).filter(c => c.platform === "youtube"); channel = ((cs.find(c => c.is_default) || cs[0] || {}).account_name) || ""; } catch { /* الاسم اختياري */ }
+      const choice = await this.uploadDialog({ name, channel });
+      if (!choice) return say("أُلغي الرفع");
+      const { title, privacy, publishAt } = choice;
+      const meta = { snippet: { title, description: "قرآن كريم — تلاوة عاقب عزيز (CC0 / CC BY-SA 4.0).", categoryId: "22" }, status: { privacyStatus: privacy, selfDeclaredMadeForKids: false } };
+      if (publishAt) meta.status.publishAt = publishAt;
+      say("جارٍ بدء الرفع إلى يوتيوب…");
+      const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${tj.access_token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": blob.type || "video/webm", "X-Upload-Content-Length": String(blob.size) },
+        body: JSON.stringify(meta),
+      });
+      if (!init.ok) {
+        const e = await init.json().catch(() => ({}));
+        const reason = e?.error?.errors?.[0]?.reason || "";
+        return say(reason === "quotaExceeded" ? "تجاوزت حصة يوتيوب اليومية؛ حاول غدًا" : reason === "youtubeSignupRequired" ? "الحساب ليس له قناة يوتيوب" : "رفضت يوتيوب بدء الرفع (" + init.status + (reason ? " — " + reason : "") + ")", "err");
+      }
+      const loc = init.headers.get("Location");
+      if (!loc || !/^https:\/\/(www\.)?googleapis\.com\//.test(loc)) return say("تعذّر الحصول على رابط الرفع", "err");
+      const result = await new Promise((resolve, reject) => {
+        const x = new XMLHttpRequest();
+        x.open("PUT", loc);
+        x.setRequestHeader("Content-Type", blob.type || "video/webm");
+        x.upload.onprogress = ev => { if (ev.lengthComputable && typeof toast === "function" && ev.loaded < ev.total) { /* تقدّم صامت لتجنب إغراق الإشعارات */ } };
+        x.onload = () => { try { const j = JSON.parse(x.responseText || "{}"); x.status >= 200 && x.status < 300 && j.id ? resolve(j) : reject(new Error(j?.error?.message || "HTTP " + x.status)); } catch (e) { reject(e); } };
+        x.onerror = () => reject(new Error("انقطع الاتصال أثناء الرفع"));
+        x.send(blob);
+      });
+      const msg = privacy === "private" ? (publishAt ? "✓ رُفع الفيديو وسيُنشر تلقائيًا في الموعد" : "✓ رُفع الفيديو كخاص — انشره من YouTube Studio") : "✓ رُفع الفيديو";
+      say(msg + " — https://youtu.be/" + result.id);
+      return result.id;
+    } catch (e) {
+      say("تعذّر الرفع: " + String(e && e.message || e).slice(0, 120), "err");
+    }
   },
 
   /* ============================================================
@@ -1670,7 +1762,9 @@ window.QRAuthUI = (function () {
         : "تعذّر تأكيد إزالة الجلسة من تخزين المتصفح؛ امسح بيانات الموقع على هذا الجهاز.";
       const remote = result?.remote === "confirmed"
         ? " تلقّى الخادم طلب إنهاء الجلسة؛ قد يظل رمز دخول سبق إصداره صالحًا حتى تنتهي صلاحيته."
-        : " لم يتأكد إنهاء الجلسة لدى الخادم؛ قد يظل رمز الدخول صالحًا حتى تنتهي صلاحيته.";
+        : result?.remote === "not_needed"
+          ? " الجلسة محفوظة في هذا المتصفح فقط؛ لا يوجد ما يُنهى على الخادم."
+          : " لم يتأكد إنهاء الجلسة لدى الخادم؛ قد يظل رمز الدخول صالحًا حتى تنتهي صلاحيته.";
       if (status) { status.hidden = false; status.textContent = local + remote + " الأتمتة والمهام لا تتوقف بتسجيل الخروج."; }
     } catch {
       if (attempt === signOutAttempt && status) { status.hidden = false; status.textContent = "تعذّر تأكيد نتيجة الخروج؛ تحقّق من الجلسة وامسح بيانات الموقع إن لزم. الأتمتة والمهام لا تتوقف بالخروج."; }

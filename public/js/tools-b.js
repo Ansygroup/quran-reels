@@ -173,7 +173,7 @@ registerTool("looper", {
     Quran.surahs.forEach(s => selS.appendChild(el("option", { value: s.n }, `${toAr(s.n)}. ${Quran.shortName(s.n)} (${toAr(s.count)})`)));
     selS.value = 112; $s("[data-t]").value = 4;
     const selR = $s("[data-rec]");
-    RECITERS.forEach(r => selR.appendChild(el("option", { value: r.folder }, r.n)));
+    VISIBLE_RECITERS.forEach(r => selR.appendChild(el("option", { value: r.folder }, r.n)));
     selR.value = Selection.reciter;
 
     let rep = 0, target = 5, playing = false, prepared = false;
@@ -666,9 +666,9 @@ registerTool("radio", {
     const audio = $s("[data-audio]");
     const list = $s("[data-list]");
 
-    RADIOS.forEach(r => {
+    VISIBLE_RADIOS.forEach(r => {
       const c = el("div", { class: "mini-card", style: "cursor:pointer" },
-        `<div class="m-title">🎙 ${esc(r.n)}</div><div class="m-sub">بث مباشر — اضغط للتشغيل</div>`);
+        `<div class="m-title">🎙 ${esc(r.n)}</div><div class="m-sub">بث خارجي مباشر (external live stream) — اضغط للتشغيل</div>`);
       c.addEventListener("click", () => {
         $s("[data-now]").textContent = r.n;
         $s("[data-state]").textContent = "جارٍ التشغيل…";

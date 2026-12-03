@@ -84,7 +84,7 @@ const Creator = {
   _populateReciters() {
     const sel = $("#selReciter");
     sel.innerHTML = "";
-    RECITERS.forEach((r, i) => {
+    VISIBLE_RECITERS.forEach((r, i) => {
       sel.appendChild(el("option", { value: r.folder }, r.n + (r.tag ? ` — ${r.tag}` : "") + (r.chapter ? "" : " — حقوق غير موثّقة، للاستخدام الشخصي")));
     });
   },
@@ -506,14 +506,14 @@ const Creator = {
     try {
       if (!this.prepared) {
         note.innerHTML = `<span class="spin" style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite"></span> جارٍ تحميل التلاوة…`;
-        const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t) => {
-          note.textContent = `تحميل التلاوة… ${toAr(d)}/${toAr(t)}`;
+        const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t, info) => {
+          note.textContent = info ? `تحميل التلاوة… ${toAr(info.pct)}٪ (${toAr(info.mb.toFixed(1))} م.ب)` : `تحميل التلاوة… ${toAr(d)}/${toAr(t)}`;
         });
         this.prepared = res.failed === 0;
         this._audioIssue = "";
         if (res.ok === 0) {
           AyahPlayer.prepareSilent(Selection.list());
-          this._audioIssue = "تعذّر تحميل الصوت — المعاينة بدون صوت. أوقفها ثم شغّلها لإعادة المحاولة.";
+          this._audioIssue = "تعذّر تحميل الصوت — المعاينة بدون صوت. أوقفها ثم شغّلها لإعادة المحاولة." + (/^licensed-chapter:/.test(AyahPlayer.lastPrepareError || "") ? " (" + AyahPlayer.lastPrepareError.replace(/^licensed-chapter:\s*/, "") + ")" : "");
         } else if (res.failed > 0) {
           this._audioIssue = `تعذّر تحميل ${toAr(res.failed)} آية — سيتم تخطّيها. أوقف المعاينة ثم شغّلها لإعادة المحاولة.`;
         }
@@ -695,6 +695,13 @@ const Creator = {
       else {
         toast("حدث خطأ أثناء الإنشاء — جرّب جودة أقل", "err");
         $("#expStage").textContent = "حدث خطأ: " + (e.message || e);
+        if (!document.querySelector("[data-compat]")) {
+          const b = document.createElement("button");
+          b.setAttribute("data-compat", "1"); b.className = "btn btn-gold"; b.type = "button";
+          b.textContent = "إعادة المحاولة بوضع التوافق";
+          b.onclick = () => { b.remove(); window.__qrCompat = true; this.startExport(); };
+          $("#expStage").after(b);
+        }
       }
       this.exporting = false;
       if (this._savedDims) { this._savedDims = null; this._resizeCanvas(); }
@@ -705,10 +712,10 @@ const Creator = {
   async _prepareForExport(signal) {
     const note = $("#expStage");
     try {
-      const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t) => {
+      const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t, info) => {
         if (signal?.aborted) return;
         $("#expBar").style.width = Math.round((d / t) * 15) + "%";
-        note.textContent = `تحضير التلاوة… ${toAr(d)}/${toAr(t)}`;
+        note.textContent = info ? `تحضير التلاوة… ${toAr(info.pct)}٪` : `تحضير التلاوة… ${toAr(d)}/${toAr(t)}`;
       }, signal);
       if (signal?.aborted) throw new Error("aborted");
       this.prepared = res.failed === 0;
@@ -753,7 +760,7 @@ const Creator = {
     $("#expResult").hidden = false;
     $("#expPct").textContent = "100%";
     $("#resultVideo").src = url;
-    $("#resultMeta").textContent = `${name} · ${(res.blob.size / 1048576).toFixed(1)} م.ب${this._audioIssue ? " · " + this._audioIssue : ""}`;
+    $("#resultMeta").textContent = `${name} · ${(res.blob.size / 1048576).toFixed(1)} م.ب${this._audioIssue ? " · " + this._audioIssue : ""}${res.hasAudio === false ? " · ⚠ لا يوجد مسار صوت في الملف" : ""}`;
     const dl = $("#btnDownload");
     dl.href = url; dl.download = name;
     $("#btnShare").onclick = async () => {
@@ -771,7 +778,7 @@ const Creator = {
       try { new Notification("اكتمل الفيديو ✨", { body: "ريلزك القرآني جاهز للتحميل" }); } catch {}
     }
     const sb = $("#btnSchedule");
-    if (sb) sb.onclick = () => { if (typeof QRPublish !== "undefined") QRPublish.scheduleFromExport(res.blob, name); };
+    if (sb) { sb.textContent = "📤 رفع إلى يوتيوب"; sb.onclick = () => { if (typeof QRPublish !== "undefined") QRPublish.scheduleFromExport(res.blob, name); }; }
     $("#btnNew").onclick = () => {
       $("#exportOverlay").hidden = true;
       URL.revokeObjectURL(url);
