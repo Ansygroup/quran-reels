@@ -3,8 +3,6 @@
 // Hardening: response size cap · lightweight per-IP rate limit · Range support (audio seeking)
 //            · redirect targets re-checked against the allowlist.
 const ALLOWED_HOSTS = new Set([
-  "everyayah.com",
-  "www.everyayah.com",
   "api.alquran.cloud",
   "cdn.jsdelivr.net",
   "raw.githubusercontent.com",

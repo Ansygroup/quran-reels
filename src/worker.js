@@ -7,7 +7,7 @@ import KEEP_ARTICLES_JSON from "../public/keep-articles.json";
 /* archive.org hosts the recitation catalogue (Dhikr Al-Huda App, CC BY 4.0) and
    redirects downloads to ia-node/dn-node hosts, so the whole .archive.org tree is allowed. */
 const ALLOWED_HOSTS = new Set([
-  "archive.org", "www.archive.org", "everyayah.com", "www.everyayah.com", "api.alquran.cloud", "cdn.jsdelivr.net", "raw.githubusercontent.com",
+  "archive.org", "www.archive.org", "api.alquran.cloud", "cdn.jsdelivr.net", "raw.githubusercontent.com",
   "qurango.net", "overpass-api.de", "overpass.osm.ch", "overpass.kumi.systems", "lz4.overpass-api.de",
   "api.aladhan.com", "nominatim.openstreetmap.org",
 ]);

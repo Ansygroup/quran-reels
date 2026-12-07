@@ -312,26 +312,7 @@ const libPlatforms = require(path.join(ROOT, "lib", "platforms.js"));
   chk("renderSelfTest({deep:true}) يعيد تقريرًا يحمل العلم", Boolean(deepReport) && deepReport.deep === true && typeof deepReport.ok === "boolean",
     JSON.stringify(deepReport).slice(0, 120));
 
-  /* 17) فحص التلاوة: مباشر وعبر الوسيط (فرضية تعليق «تحضير التلاوة») */
-  const realFetch = global.fetch;
-  const libSrc4 = fs.readFileSync(path.join(ROOT, "lib", "autopilot.js"), "utf8");
-  chk("renderSelfTest يفحص التلاوة مباشرة وعبر /api/proxy",
-    /report\.audio_direct = await probeAudio\(\)/.test(libSrc4) && /report\.audio_proxy = await probeAudioViaProxy\(\)/.test(libSrc4));
-  chk("يسجّل أخطاء الصفحة والطلبات الفاشلة",
-    /requestfailed/.test(libSrc4) && /report\.failed_requests/.test(libSrc4));
-  chk("audioUrlFor يبني صيغة everyayah الصحيحة",
-    libAuto2.__test.audioUrlFor("Alafasy_128kbps", 108, 1) === "https://everyayah.com/data/Alafasy_128kbps/108001.mp3",
-    libAuto2.__test.audioUrlFor("Alafasy_128kbps", 108, 1));
-
-  global.fetch = async () => ({ ok: true, status: 206, headers: { get: () => "audio/mpeg" }, arrayBuffer: async () => new ArrayBuffer(2048), text: async () => "" });
-  const pa = await libAuto2.__test.probeAudio();
-  chk("probeAudio يعيد ok/status/bytes", pa.ok === true && pa.status === 206 && pa.bytes === 2048, JSON.stringify(pa));
-  const pv = await libAuto2.__test.probeAudioViaProxy();
-  chk("probeAudioViaProxy يقرأ عبر /api/proxy", pv.ok === true && /\/api\/proxy\?u=/.test(libSrc4), JSON.stringify(pv));
-  global.fetch = async () => { throw new Error("ECONNREFUSED"); };
-  const paErr = await libAuto2.__test.probeAudio();
-  chk("probeAudio لا يرمي عند فشل الشبكة", paErr.ok === false && /ECONNREFUSED/.test(paErr.error || ""), JSON.stringify(paErr));
-  global.fetch = realFetch;
+  /* 17) أُزيل فحص التلاوة: مصدر everyayah اتحذف من المشروع، والصوت بقى من /api/ayah-audio. */
 
   /* 18) لماذا لم يبدأ التصدير؟ + حوارات متأخرة (تشغيل 2026-11-11 14:22) */
   const libSrc5 = fs.readFileSync(path.join(ROOT, "lib", "autopilot.js"), "utf8");
@@ -448,26 +429,6 @@ const libPlatforms = require(path.join(ROOT, "lib", "platforms.js"));
    * (تشغيل 2026-11-11 14:22 كان pct="" stage="" running=false: الصفحة كانت
    *  تحضّر الصوت ٨٥ ثانية لكل آية قبل أن تُظهر نافذة التصدير أصلًا). */
   const libSrcAudio = fs.readFileSync(path.join(ROOT, "lib", "autopilot.js"), "utf8");
-  chk("renderRecipe يفحص التلاوة قبل الرندر ويفشل بسبب مسمّى",
-    /probeAudioForRecipe\(recipe, reciter\)/.test(libSrcAudio) && /التلاوة غير متاحة من الخادم:/.test(libSrcAudio) && /diag\.audio = audioProbe/.test(libSrcAudio));
-  chk("مساعدات الصوت مُصدَّرة للاختبار",
-    typeof libAuto2.__test.probeAudioForRecipe === "function" && typeof libAuto2.__test.describeProbe === "function");
-
-  const g42FetchBackup = global.fetch;
-  global.fetch = async () => ({ ok: false, status: 503, headers: { get: () => "" }, arrayBuffer: async () => new ArrayBuffer(0), text: async () => "down" });
-  const probeDown = await libAuto2.__test.probeAudioForRecipe({ s: 108, from: 1, to: 1 }, { id: "Alafasy_128kbps" });
-  chk("فحص الصوت يفشل بوضوح عند تعذّر المصدر",
-    probeDown.direct.ok === false && probeDown.proxy.ok === false && probeDown.direct.status === 503,
-    JSON.stringify(probeDown.direct));
-  global.fetch = async () => ({ ok: true, status: 206, headers: { get: () => "audio/mpeg" }, arrayBuffer: async () => new ArrayBuffer(2048), text: async () => "" });
-  const probeUp = await libAuto2.__test.probeAudioForRecipe({ s: 108, from: 1, to: 2 }, { id: "Alafasy_128kbps" });
-  chk("فحص الصوت ينجح ويقيس أول وآخر آية",
-    probeUp.direct.ok === true && probeUp.proxy.ok === true && Boolean(probeUp.direct_last && probeUp.direct_last.ok),
-    JSON.stringify({ direct: probeUp.direct.ok, last: probeUp.direct_last && probeUp.direct_last.ok }));
-  chk("describeProbe يشرح النتيجة بجملة",
-    /^ok 206 2048B/.test(libAuto2.__test.describeProbe(probeUp.direct)) &&
-    /HTTP 503/.test(libAuto2.__test.describeProbe(probeDown.direct)));
-
   /* اعتراض الصوت: فشل الجلب ⇒ 502 فورًا (لا انتظار /api/proxy 60s) */
   let audioRouteHandler = null;
   const audioFakePage = { route: async (matcher, handler) => { audioRouteHandler = handler; return true; } };

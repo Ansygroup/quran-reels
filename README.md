@@ -25,7 +25,7 @@
 
 ## 🎬 الصانع
 
-- **161 قارئًا** (كل ayah mp3 من everyayah عبر `/proxy` موحّد المصدر — مطلوب لالتقاط الصوت في التصدير)
+- **تلاوة مرخّصة فقط** عبر مسارنا `/api/ayah-audio` (Quran Foundation) — قارئ واحد مرخّص للفيديو (عاقب عزيز، CC0/CC BY-SA) وباقي الأصوات تُقرأ من كتالوج QF، بلا أي مصدر غير مرخّص ولا إعادة استضافة
 - **114 سورة** + نطاق آيات يدوي أو «رسائل سريعة» (الصبر، السكينة، الرزق، التوبة… 324 مرجعًا متحققًا)
 - **ترجمة داخل الفيديو بـ8 لغات** (إنجليزية، فرنسية، تركية، إندونيسية، أردية، إسبانية، إيطالية) + عربي مبسّط
 - **14 خلفية** (10 صور مولّدة + 4 تدرّجات) + رفع صورة من جهازك (محلي فقط)
@@ -74,7 +74,7 @@ PORT=8787 python3 server.py
 ```
 
 - لا توجد تبعيات (Python 3 مكتبة فقط + Node للفحص الاختياري).
-- `/proxy?u=` يقبل فقط: everyayah.com, api.alquran.cloud, cdn.jsdelivr.net, raw.githubusercontent.com, qurango.net, overpass-api.de, overpass.osm.ch, api.aladhan.com, nominatim.openstreetmap.org.
+- `/proxy?u=` يقبل فقط: archive.org, api.alquran.cloud, cdn.jsdelivr.net, raw.githubusercontent.com, qurango.net, overpass-api.de, overpass.osm.ch, api.aladhan.com, nominatim.openstreetmap.org.
 - `PORT` اختياري (افتراضي 8787) ويجب أن يُشغَّل على `0.0.0.0` ليعمل خلف وكيل المعاينة.
 
 ## 🌐 النشر على Vercel + Supabase
@@ -197,7 +197,7 @@ node correctness_test.js                                 # صحة الحسابا
 - **مستودع git محلي** (80 ملفًا، `.gitignore` يحمي `.env*`/`.vcfg`/`.vercel`) — أول commit شامل كل شيء.
 - **أداء معاينة الشبكات**: صورة `og-cover` أعيد ضغطها 2167KB→95KB (1200×630 JPEG) ومُحدَّثة في og/twitter + JSON-LD مع `?v=2` — ومُتحقَّد أن كل مسارات SW (21) تعيد 200 وسجلات الإنتاج خالية من الأخطاء.
 - **زر تثبيت التطبيق PWA**: يظهر بحدوث `beforeinstallprompt` ويخفي بـ`appinstalled` (فحصان جديدان في S9).
-- **CSP صارم على HTML**: `script-src 'self'` (لا سكربتات داخلية/معالجات `onclick` — أُعيد توجيه زر الإنشاء إلى JS)، connect/media pin للمصادر الحقيقية (Supabase/everyayah/overpass/jsdelivr/qurango)، `frame-ancestors 'none'` + `X-Frame-Options: DENY` + Referrer-Policy — والاثنان والثمانون فحصًا تمرّ دون أي انتهاك.
+- **CSP صارم على HTML**: `script-src 'self'` (لا سكربتات داخلية/معالجات `onclick` — أُعيد توجيه زر الإنشاء إلى JS)، connect/media pin للمصادر الحقيقية (archive.org/alquran.cloud/overpass/jsdelivr/qurango)، `frame-ancestors 'none'` + `X-Frame-Options: DENY` + Referrer-Policy — والاثنان والثمانون فحصًا تمرّ دون أي انتهاك.
 - **تكامل iOS**: `apple-touch-icon` من PNG-192 + `theme-color` موجود.
 - **`sql/schema.sql`**: نسخة مخطط كاملة (5 جداول + RLS + 14 سياسة + 6 فهارس، من الكتالوج الحي) للاستعادة — بلا أي سر.
 - **حارس توافق**: رسالة عربية واضحة إن غاب MediaRecorder بدل خطأ تقني.

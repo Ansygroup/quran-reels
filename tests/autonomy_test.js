@@ -70,7 +70,7 @@ const mkRoute = (url) => {
 
 (async () => {
   /* 1) fetchAudio: قصر المضيفين + الكاش */
-  chk("AUDIO_HOSTS لا يفتح الوسيط لكل الإنترنت", T.AUDIO_HOSTS instanceof Set && T.AUDIO_HOSTS.size <= 4 && T.AUDIO_HOSTS.has("everyayah.com") && !T.AUDIO_HOSTS.has("example.com"));
+  chk("AUDIO_HOSTS لا يفتح الوسيط لكل الإنترنت", T.AUDIO_HOSTS instanceof Set && T.AUDIO_HOSTS.size <= 4 && !T.AUDIO_HOSTS.has("everyayah.com") && !T.AUDIO_HOSTS.has("example.com"));
   chk("يرفض مضيفًا غير مسموح", (await T.fetchAudio("https://evil.example/x.mp3", new Map())) === null);
   chk("يرفض رابطًا غير صالح", (await T.fetchAudio("not a url", new Map())) === null && (await T.fetchAudio("", new Map())) === null);
 
