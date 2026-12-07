@@ -220,6 +220,10 @@ export async function purgeUser(env, uid) {
   }
   const slotKeys = await listKeys(kv, `ap:slots:${uid}:`);
   for (const k of slotKeys) await kv.delete(k);
+  try {
+    const locks = await env.VIDEOS.list({ prefix: `locks/${uid}/` });
+    for (const o of locks.objects || []) await env.VIDEOS.delete(o.key);
+  } catch { /* bucket may not support list in tests */ }
   await kv.delete(K.library(uid));
   await kv.delete(K.notif(uid));
   await kv.delete(K.conn(uid));
@@ -257,4 +261,32 @@ export async function retentionSweep(env, now = new Date(), { videoTtlDays = 30,
     }
   }
   return out;
+}
+
+/**
+ * Atomic create-once claim for one slot, backed by an R2 conditional put.
+ *
+ * Cloudflare documents that competing conditional writes to the same key are
+ * serialized and that If-None-Match: * is safe for create-once semantics:
+ * https://developers.cloudflare.com/r2/reference/consistency/ (Conditional writes)
+ * The Workers API returns null when the precondition fails.
+ *
+ * This is what makes two cron invocations running at the same instant safe: only
+ * one of them can hold the claim for a slot, so only one uploads.
+ */
+export async function claimSlot(env, uid, slotKey) {
+  if (!env.VIDEOS) return { claimed: false, reason: "no_store" };
+  const key = `locks/${uid}/${slotKey}.json`;
+  const out = await env.VIDEOS.put(
+    key,
+    JSON.stringify({ uid, slot: slotKey, at: new Date().toISOString() }),
+    { onlyIf: { etagDoesNotMatch: "*" }, httpMetadata: { contentType: "application/json" } },
+  );
+  return out ? { claimed: true, key } : { claimed: false, reason: "held" };
+}
+
+/** Releases a claim only when the upload provably never started. */
+export async function releaseSlotClaim(env, uid, slotKey) {
+  if (!env.VIDEOS) return;
+  try { await env.VIDEOS.delete(`locks/${uid}/${slotKey}.json`); } catch { /* already gone */ }
 }

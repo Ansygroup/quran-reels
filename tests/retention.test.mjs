@@ -20,7 +20,14 @@ class FakeKV {
 
 class FakeR2 {
   constructor() { this.store = new Map(); this.deleted = []; }
-  async put(k, v) { this.store.set(k, v); }
+  async put(k, v, opts = {}) {
+    if (opts.onlyIf && opts.onlyIf.etagDoesNotMatch === "*" && this.store.has(k)) return null;
+    this.store.set(k, v);
+    return { key: k };
+  }
+  async list({ prefix = "" } = {}) {
+    return { objects: [...this.store.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) };
+  }
   async delete(k) { this.deleted.push(k); this.store.delete(k); }
   async get(k) { return this.store.has(k) ? { arrayBuffer: async () => this.store.get(k) } : null; }
 }

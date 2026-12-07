@@ -334,9 +334,15 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
       continue;
     }
 
+    /* One atomic claim per slot: a second cron invocation at the same instant
+     * cannot claim it, so the slot is uploaded exactly once. */
+    const claim = await S.claimSlot(env, uid, due.key);
+    if (!claim.claimed) { summary.skipped++; continue; }
+
     const reserved = await reserveUpload(env.KV, now);
     summary.quota_used = reserved.used;
     if (!reserved.ok) {
+      await S.releaseSlotClaim(env, uid, due.key);
       await S.notify(env.KV, uid, { kind: "quota", text: "حصة الرفع اليومية خلصت — الفيديوهات هتتنشر بكرة." });
       summary.deferred++;
       continue;
@@ -364,6 +370,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
 
       if (kind === "auth") {
         await releaseUpload(env.KV, now);
+        await S.releaseSlotClaim(env, uid, due.key);
         await S.saveConnection(env.KV, uid, { ...conn, status: "needs_reconnect", last_error: message });
         await S.forceSettings(env.KV, uid, { enabled: false });
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: "auth", error: message, attempts: attempts + 1 });
@@ -371,6 +378,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.failed++;
       } else if (kind === "quota") {
         await releaseUpload(env.KV, now);
+        await S.releaseSlotClaim(env, uid, due.key);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: "quota", error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "quota", text: "حصة يوتيوب اليومية خلصت — الفيديو هيتأجل لبكرة." });
         summary.deferred++;
@@ -381,6 +389,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.failed++;
       } else if (kind === "retry" && attempts + 1 < MAX_ATTEMPTS) {
         await releaseUpload(env.KV, now);
+        await S.releaseSlotClaim(env, uid, due.key);
         const wait = backoffFor(attempts);
         await S.putSlot(env.KV, uid, due.key, {
           state: "retry", video_id: video.id, attempts: attempts + 1, error: message,
@@ -389,6 +398,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.deferred++;
       } else {
         await releaseUpload(env.KV, now);
+        await S.releaseSlotClaim(env, uid, due.key);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: kind, error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "failed", slot: due.key, text: `فشل رفع الفيديو: ${message}` });
         summary.failed++;

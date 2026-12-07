@@ -260,12 +260,14 @@ async function serveAsset(request, env, p) {
 export default {
   /* كرون أسبوعي: Content Sync على الأقل كل 7 أيام كما تشترط الرخصة. */
   async scheduled(event, env, ctx) {
-    /* كل 15 دقيقة: الأوتوبايلوت (سلوتات الرفع). الأسبوعي: Content Sync كما هو. */
-    if (event.cron === "*/15 * * * *") {
-      ctx.waitUntil(runAutopilot(env));
+    /* كرون واحد كل 15 دقيقة: يوم الاثنين 03:00 UTC = Content Sync الأسبوعي كما تشترط الرخصة،
+       وأي وقت تاني = الأوتوبايلوت (رفع السلوتات المستحقة). */
+    const at = new Date(event.scheduledTime || Date.now());
+    if (at.getUTCDay() === 1 && at.getUTCHours() === 3) {
+      ctx.waitUntil(qfSync(env));
       return;
     }
-    ctx.waitUntil(qfSync(env));
+    ctx.waitUntil(runAutopilot(env));
   },
   async fetch(request, env) {
     const url = new URL(request.url);

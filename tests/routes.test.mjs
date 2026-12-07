@@ -12,7 +12,19 @@ class FakeKV {
   async delete(k) { this.map.delete(this.#key(k)); }
 }
 
-const VIDEOS = { get: async () => ({ arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer }) };
+const VIDEOS = {
+  store: new Map(),
+  async get() { return { arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer }; },
+  async put(k, v, opts = {}) {
+    if (opts.onlyIf && opts.onlyIf.etagDoesNotMatch === "*" && VIDEOS.store.has(k)) return null;
+    VIDEOS.store.set(k, v);
+    return { key: k };
+  },
+  async delete(k) { VIDEOS.store.delete(k); },
+  async list({ prefix = "" } = {}) {
+    return { objects: [...VIDEOS.store.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) };
+  },
+};
 
 function googleFetch({ tokenStatus = 200, putThrows = false } = {}) {
   const calls = [];
@@ -39,6 +51,7 @@ function googleFetch({ tokenStatus = 200, putThrows = false } = {}) {
 }
 
 async function setup({ enabled = true, perDay = 3, startHour = 8, quota } = {}) {
+  VIDEOS.store.clear(); // slot claims live in R2; each test starts with a clean bucket
   const kv = new FakeKV();
   const tokenKey = randomKeyB64url();
   await S.saveSettings(kv, "u1", { enabled, per_day: perDay, start_hour: startHour, tz: "Africa/Cairo" }, null);
