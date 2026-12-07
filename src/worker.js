@@ -30,6 +30,108 @@ const okHost = (u) => {
 /* A full-surah m4a is far bigger than the 25 MB cap that suits page assets. */
 const maxBytesFor = (u) => (/^(.+\.)?archive\.org$/i.test(u.hostname) ? 96 * 1024 * 1024 : MAX_BYTES);
 
+/* آيات آية-بآية من مضيفي Quran Foundation. القائمة عايشة هنا في الوركر بس:
+   شروط الرخصة بتمنع نشر مسارات الصوت في ملف بيانات عام أو ريبو. */
+const AYAH_RECITERS = {
+  "qf-1": { qf: 1, ar: "عبد الباسط عبد الصمد", en: "AbdulBaset AbdulSamad", host: "verses.quran.com", path: "AbdulBaset/Mujawwad/mp3" },
+  "qf-2": { qf: 2, ar: "عبد الباسط عبد الصمد", en: "AbdulBaset AbdulSamad", host: "verses.quran.com", path: "AbdulBaset/Murattal/mp3" },
+  "qf-3": { qf: 3, ar: "عبدالرحمن السديس", en: "Abdur-Rahman as-Sudais", host: "verses.quran.com", path: "Sudais/mp3" },
+  "qf-4": { qf: 4, ar: "أبو بكر الشاطرى", en: "Abu Bakr al-Shatri", host: "verses.quran.com", path: "Shatri/mp3" },
+  "qf-5": { qf: 5, ar: "هاني الرفاعي", en: "Hani ar-Rifai", host: "verses.quran.com", path: "Rifai/mp3" },
+  "qf-12": { qf: 12, ar: "محمود خليل الحصري", en: "Mahmoud Khalil Al-Husary", host: "mirrors.quranicaudio.com", path: "everyayah/Husary_Muallim_128kbps" },
+  "qf-6": { qf: 6, ar: "محمود خليل الحصري", en: "Mahmoud Khalil Al-Husary", host: "mirrors.quranicaudio.com", path: "everyayah/Husary_64kbps" },
+  "qf-7": { qf: 7, ar: "مشاري راشد العفاسي", en: "Mishari Rashid al-`Afasy", host: "verses.quran.com", path: "Alafasy/mp3" },
+  "qf-8": { qf: 8, ar: "محمد صديق المنشاوي", en: "Mohamed Siddiq al-Minshawi", host: "verses.quran.com", path: "Minshawi/Mujawwad/mp3" },
+  "qf-9": { qf: 9, ar: "محمد صديق المنشاوي", en: "Mohamed Siddiq al-Minshawi", host: "verses.quran.com", path: "Minshawi/Murattal/mp3" },
+  "qf-11": { qf: 11, ar: "محمد الطبلاوي", en: "Mohamed al-Tablawi", host: "mirrors.quranicaudio.com", path: "everyayah/Mohammad_al_Tablaway_128kbps" },
+  "qf-10": { qf: 10, ar: "سعود الشريم", en: "Sa`ud ash-Shuraym", host: "verses.quran.com", path: "Shuraym/mp3" },
+};
+
+const QF_TOKEN_URL = "https://oauth2.quran.foundation/oauth2/token";
+const QF_API = "https://apis.quran.foundation";
+let qfTok = { v: "", exp: 0 };
+let qfOk = { exp: 0 };
+
+async function qfToken(env, force) {
+  if (!force && qfTok.v && Date.now() < qfTok.exp) return qfTok.v;
+  const id = env.QF_CLIENT_ID || "", sec = env.QF_CLIENT_SECRET || "";
+  if (!id || !sec) return "";
+  let r;
+  try {
+    r = await fetch(QF_TOKEN_URL, { method: "POST",
+      headers: { authorization: "Basic " + btoa(id + ":" + sec), "content-type": "application/x-www-form-urlencoded" },
+      body: "grant_type=client_credentials&scope=content.quran.read" });
+  } catch { return ""; }
+  if (!r.ok) return "";
+  let j; try { j = await r.json(); } catch { return ""; }
+  qfTok = { v: j.access_token || "", exp: Date.now() + Math.max(60, (j.expires_in || 3600) - 60) * 1000 };
+  return qfTok.v;
+}
+
+/* طلب واحد على الـContent API عشان التوكن يتحقق فعلاً؛ 401 بيجدّد مرة واحدة بس. */
+async function qfCall(env, path) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const tok = await qfToken(env, attempt === 1);
+    if (!tok) return null;
+    let r;
+    try {
+      r = await fetch(QF_API + path, { headers: { "x-auth-token": tok, "x-client-id": env.QF_CLIENT_ID || "" } });
+    } catch { return null; }
+    if (r.status === 401) continue;
+    return r;
+  }
+  return null;
+}
+
+async function ayahAudio(request, url, env) {
+  if (url.searchParams.get("probe") === "1") {
+    const id = env.QF_CLIENT_ID || "", sec = env.QF_CLIENT_SECRET || "";
+    if (!id || !sec) return json(503, { ok: false, why: "no_credentials" });
+    let tr, tb = "";
+    try {
+      tr = await fetch(QF_TOKEN_URL, { method: "POST",
+        headers: { authorization: "Basic " + btoa(id + ":" + sec), "content-type": "application/x-www-form-urlencoded" },
+        body: "grant_type=client_credentials&scope=content.quran.read" });
+      tb = (await tr.text()).slice(0, 200);
+    } catch (e) { return json(502, { ok: false, why: "token_fetch_failed", detail: String(e && e.message || e).slice(0, 120) }); }
+    let chapters = 0, chStatus = 0;
+    if (tr.ok) {
+      let j = {}; try { j = JSON.parse(tb.length >= 200 ? "{}" : tb); } catch {}
+      const tok = j.access_token || "";
+      if (tok) {
+        const cr = await fetch(QF_API + "/content/api/v4/chapters", { headers: { "x-auth-token": tok, "x-client-id": id } });
+        chStatus = cr.status;
+        try { const cj = await cr.json(); chapters = (cj.chapters || []).length; } catch {}
+      }
+    }
+    return json(200, { ok: !!(tr && tr.ok), token_status: tr ? tr.status : 0, token_error: tr && !tr.ok ? tb : "", chapters_status: chStatus, chapters, reciters: Object.keys(AYAH_RECITERS).length });
+  }
+  const key = (url.searchParams.get("r") || "").trim();
+  const rec = AYAH_RECITERS[key];
+  if (!rec) return json(404, { error: "reciter_not_found" });
+  const s = parseInt(url.searchParams.get("s") || "", 10), a = parseInt(url.searchParams.get("a") || "", 10);
+  if (!(s >= 1 && s <= 114) || !(a >= 1 && a <= 286)) return json(400, { error: "invalid_ayah" });
+  /* التحقق من التوكن مرة كل 6 ساعات، مش مع كل آية: حدود المعدل عندهم مش لعبة. */
+  if (!(qfOk.exp > Date.now())) {
+    const gate = await qfCall(env, "/content/api/v4/chapters");
+    if (!gate || !gate.ok) return json(503, { error: "auth_unavailable" });
+    qfOk.exp = Date.now() + 6 * 3600 * 1000;
+  }
+  const file = "https://" + rec.host + "/" + rec.path + "/" +
+    String(s).padStart(3, "0") + String(a).padStart(3, "0") + ".mp3";
+  const range = request.headers.get("range");
+  const up = await fetch(file, { headers: range ? { range } : {}, cf: { cacheEverything: true, cacheTtl: 3600 } });
+  if (up.status === 404) return json(404, { error: "ayah_not_found" });
+  if (up.status !== 200 && up.status !== 206) return text(502, "upstream " + up.status);
+  const h = new Headers({ "content-type": up.headers.get("content-type") || "audio/mpeg",
+    "access-control-allow-origin": "*", "accept-ranges": "bytes",
+    "cache-control": "public, max-age=3600" });
+  for (const k of ["content-range", "content-length", "etag", "last-modified"]) {
+    const v = up.headers.get(k); if (v) h.set(k, v);
+  }
+  return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: h });
+}
+
 async function proxy(request, url) {
   if (request.method !== "GET" && request.method !== "HEAD") return text(405, "method not allowed", { allow: "GET, HEAD" });
   const target = url.searchParams.get("u") || url.searchParams.get("url") || "";
@@ -99,6 +201,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
+    if (p === "/api/ayah-audio") return ayahAudio(request, url, env);
     if (p === "/proxy" || p === "/api/proxy") {
       if (limited(request.headers.get("cf-connecting-ip") || "x")) return text(429, "rate limit");
       return proxy(request, url);
