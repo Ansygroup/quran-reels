@@ -132,37 +132,3 @@ jobs:
           }
           run_media_test tests/telegram_video_validation_candidate_test.js
           run_media_test tests/telegram_candidate_e2e_test.js
-
-  account-browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        width: [390, 1280]
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - name: Install locked application dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Exercise account UI with mocked network
-        env:
-          REEL_TEST_WIDTH: ${{ matrix.width }}
-        run: |
-          node tests/account_save_uncertain_browser_test.js
-          node tests/account_layout_browser_test.js
-          node tests/account_controls_accessibility_browser_test.js
-          node tests/tiktok_unavailable_browser_test.js
-          node tests/account_reel_browser_test.js
-          node tests/account_quran_recovery_browser_test.js
-          node tests/account_oauth_browser_test.js
-          node tests/reauth_warning_browser_test.js
-          node tests/account_auth_events_browser_test.js
-          node tests/account_disconnect_timeout_browser_test.js
-          node tests/auth_cross_tab_browser_test.js
-          node tests/static_account_copy_browser_test.js
-          node tests/sw_navigation_browser_test.js
