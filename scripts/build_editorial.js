@@ -13,13 +13,13 @@ const ORIGIN = "https://quranreels.chatora.us.ci";
 const VERIF = "IHmoe5QFrC77PbZdh2O0MeZFLIKwg-saA50td32AcQo";
 /* عناقيد الموضوع: بتحدد الأداة المناسبة لكل مقال، وبها نكمل «مقالات ذات صلة» من نفس العنقود */
 const CLUSTERS = [
-  { key: "salah", ar: "الصلاة والأذكار", tool: { ar: "/ar/prayer-times/", en: "/en/prayer-times/" }, toolName: { ar: "مواقيت الصلاة", en: "Prayer times" },
+  { key: "salah", hub: { href: "/ar/salah/", name: "الصلاة والطهارة والأذكار" }, ar: "الصلاة والأذكار", tool: { ar: "/ar/prayer-times/", en: "/en/prayer-times/" }, toolName: { ar: "مواقيت الصلاة", en: "Prayer times" },
     slugs: ["wudu-step-by-step-ar", "adhkar-after-salah-ar", "tahajjud-how-to-ar", "istikhara-guide-ar", "morning-evening-adhkar-ar", "surah-kahf-friday-ar"] },
-  { key: "hifz", ar: "الحفظ والتلاوة", tool: { ar: "/ar/quran-khatma/", en: "/en/quran-khatma/" }, toolName: { ar: "خطة الختمة", en: "Khatma planner" },
+  { key: "hifz", hub: { href: "/ar/hifz/", name: "الحفظ والتلاوة" }, ar: "الحفظ والتلاوة", tool: { ar: "/ar/quran-khatma/", en: "/en/quran-khatma/" }, toolName: { ar: "خطة الختمة", en: "Khatma planner" },
     slugs: ["memorize-quran-in-a-year", "easiest-way-to-memorize-quran", "quran-for-kids-memorization", "khatma-plan-30-days-ar", "best-quran-reciters-guide", "calm-quran-for-sleep", "tajweed-for-beginners-ar"] },
   { key: "video-ar", ar: "فيديو القرآن", tool: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" }, toolName: { ar: "صانع فيديو القرآن", en: "Quran video maker" },
     slugs: ["quran-black-screen-video", "quran-whatsapp-status", "short-quran-clips-guide", "quran-audio-download-rights"] },
-  { key: "video-en", ar: "Quran video", tool: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" }, toolName: { ar: "صانع فيديو القرآن", en: "Quran video maker" },
+  { key: "video-en", hub: { href: "/en/quran-video/", name: "Making Quran videos" }, ar: "Quran video", tool: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" }, toolName: { ar: "صانع فيديو القرآن", en: "Quran video maker" },
     slugs: ["quran-video-export-specs", "quran-reels-generator-guide", "quran-translation-video-guide", "quran-copyright-explained", "quran-video-editing-capcut", "quran-video-how-to-first-video", "quran-video-maker-free-guide"] },
   { key: "zakat", ar: "الزكاة", tool: { ar: "/ar/zakat-calculator/", en: "/ar/zakat-calculator/" }, toolName: { ar: "حاسبة الزكاة", en: "Zakat calculator" },
     slugs: ["zakat-egp-calculator"] },
@@ -169,6 +169,9 @@ function page(a, all) {
   if (cluster) cluster.slugs.map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
   all.filter((x) => x.lang === lang && x.slug !== a.slug).forEach(pushRel);
   const rel = relList.slice(0, 3);
+  const hubHtml = cluster && cluster.hub
+    ? '<p class="ed-hub-link" style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">' + (lang === "en" ? "This article is part of the path: " : "هذا المقال جزء من مسار: ") + '<a href="' + cluster.hub.href + '" style="color:var(--gold-3);font-weight:700">' + esc(cluster.hub.name) + "</a></p>"
+    : "";
   const toolHref = cluster ? (cluster.tool[lang] || cluster.tool.ar) : "";
   const toolName = cluster ? (cluster.toolName[lang] || cluster.toolName.ar) : "";
   const toolHtml = toolHref
@@ -223,7 +226,7 @@ function page(a, all) {
     (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
     tocHtml +
     '<article class="ed-body">' + html + "</article>" +
-    faqHtml + ctaHtml + refsHtml + relHtml + toolHtml +
+    faqHtml + ctaHtml + refsHtml + hubHtml + relHtml + toolHtml +
     "</div></main>" + footer(lang) + "\n</body>\n</html>\n";
 }
 
