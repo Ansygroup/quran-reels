@@ -143,7 +143,7 @@ const HEAD_EXTRA = `<meta property="og:site_name" content="قرآن ريلز">
 <link rel="icon" href="${ICON}">
 <link rel="apple-touch-icon" href="/img/icon-192.png?v=2">
 <link rel="stylesheet" href="/css/style.css?v=3">
-<link rel="stylesheet" href="/css/articles.css?v=1">
+<link rel="stylesheet" href="/css/articles.css?v=1">`;
 
 const HEADER = `<div class="topbar">☽ صدقة جارية على نبيّنا محمد ﷺ · الموقع مجاني 100%</div>
 <header class="site-header">
