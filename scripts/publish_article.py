@@ -110,6 +110,18 @@ def main():
         print(sh("git status --porcelain | head -20").stdout)
         return
 
+    # بوابة قبل النشر: حاسبة الزكاة على اللايف (منفصلة عن pretest لأنها محتاجة متصفح وشبكة)
+    vp = subprocess.run(["node", "tests/zakat_nisab_test.js"], cwd=ROOT, capture_output=True, text=True)
+    if vp.returncode == 0:
+        line = [l for l in vp.stdout.strip().splitlines() if l.startswith("ZAKAT:")]
+        print("verify:zakat OK", line[-1] if line else "")
+    elif vp.returncode == 2:
+        print("verify:zakat SKIPPED (مفيش متصفح على الجهاز ده)")
+    else:
+        print("verify:zakat FAILED — وقفت قبل النشر")
+        print("\n".join(l for l in vp.stdout.splitlines() if l.startswith("FAIL"))[:1200])
+        sys.exit(1)
+
     sh("git add -A && git commit -q -m 'نشر %s (%s)' || true" % (slug, lang))
     head = sh("git rev-parse --short HEAD").stdout.strip()
     push_url = os.environ.get("PUSH_URL")
@@ -126,17 +138,6 @@ def main():
     else:
         print("no PUSH_URL — commit only", head)
     cf = os.environ.get("CF_TOKEN")
-    # بوابة قبل النشر: حاسبة الزكاة على اللايف (منفصلة عن pretest لأنها محتاجة متصفح وشبكة)
-    vp = subprocess.run(["node", "tests/zakat_nisab_test.js"], cwd=ROOT, capture_output=True, text=True)
-    if vp.returncode == 0:
-        line = [l for l in vp.stdout.strip().splitlines() if l.startswith("ZAKAT:")]
-        print("verify:zakat OK", line[-1] if line else "")
-    elif vp.returncode == 2:
-        print("verify:zakat SKIPPED (مفيش متصفح على الجهاز ده)")
-    else:
-        print("verify:zakat FAILED — وقفت قبل النشر")
-        print("\n".join(l for l in vp.stdout.splitlines() if l.startswith("FAIL"))[:1200])
-        sys.exit(1)
     if cf:
         env = dict(os.environ, CLOUDFLARE_API_TOKEN=cf)
         p = subprocess.run("npm run deploy:cf", cwd=ROOT, shell=True, capture_output=True, text=True, env=env)
