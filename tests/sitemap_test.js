@@ -77,6 +77,16 @@ chk(`الخريطة = الصفحات الـindexable (${smSet.size} رابطًا
   noindexListed.length === 0 && missingIndexable.length === 0,
   "noindex داخل الخريطة: " + noindexListed.slice(0, 3).join(",") + " · ناقص: " + missingIndexable.slice(0, 3).join(","));
 
+/* 2c) قائمة الـnoindex المقصودة (صفحات أدوات/فهارس قصيرة) مطبّقة فعلًا */
+const LIST_FILE = path.join(ROOT, "content", "noindex-paths.json");
+const listedPaths = fs.existsSync(LIST_FILE) ? JSON.parse(fs.readFileSync(LIST_FILE, "utf8")) : [];
+const listBad = listedPaths.filter((p) => {
+  const f = path.join(PUBLIC, p.replace(/^\//, ""), "index.html");
+  return !fs.existsSync(f) || !isNoindex(headOf(f)) || smSet.has(p);
+});
+chk(`قائمة الـnoindex القصيرة مطبّقة (${listedPaths.length} صفحة: noindex على القرص ومش في الخريطة)`,
+  listBad.length === 0, listBad.slice(0, 3).join(","));
+
 /* 3) كل مقال على القرص مُدرج */
 const articleDirs = fs.readdirSync(path.join(PUBLIC, "articles"), { withFileTypes: true })
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(PUBLIC, "articles", e.name, "index.html")))
