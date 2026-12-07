@@ -48,6 +48,10 @@
       ]
     },
     {
+      "t": "p",
+      "x": "If you cannot choose in fifteen minutes, take the first verse you read well and stop. The choice is reversible; the evening spent choosing is not."
+    },
+    {
       "t": "h2",
       "x": "Minutes 15 to 35: settle the audio"
     },
@@ -65,9 +69,13 @@
     },
     {
       "t": "callout",
-      "kind": "tip",
-      "title": "Trim on the pause, never mid-word",
-      "x": "Set your in and out points where the reciter breathes. A cut in the middle of a word is audible even to a listener who does not speak Arabic, because the pitch falls off a cliff."
+      "title": "",
+      "x": "<b>Trim on the pause, never mid-word</b> Set your in and out points where the reciter breathes. A cut in the middle of a word is audible even to a listener who does not speak Arabic, because the pitch falls off a cliff.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "The licence question is not a formality here. Before you place a file, read what its publisher allows, because the three layers of text, recitation and recording are separate rights, as <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a> sets out. Two minutes now saves a deleted channel later."
     },
     {
       "t": "h2",
@@ -76,6 +84,10 @@
     {
       "t": "p",
       "x": "Decide the shape before you touch the text. Vertical for short-form feeds, horizontal for long-form. Pick one now, because the text size that works vertically is unreadable horizontally, and resizing later means redoing the layout."
+    },
+    {
+      "t": "p",
+      "x": "<i>Text sizes assume one line of Arabic per screen. Two lines need a larger frame or a shorter passage.</i>"
     },
     {
       "t": "table",
@@ -104,8 +116,7 @@
           "48–64 px",
           "120 px sides"
         ]
-      ],
-      "caption": "Text sizes assume one line of Arabic per screen. Two lines need a larger frame or a shorter passage."
+      ]
     },
     {
       "t": "p",
@@ -120,6 +131,10 @@
       "x": "Keep the background still, or move it so slowly that a viewer would not notice. A moving background behind moving text competes for the same attention, and the viewer resolves the conflict by leaving."
     },
     {
+      "t": "p",
+      "x": "If your tool makes every frame look the same as everyone else's, that is the point of a first video: speed over originality. Once you have published one, the phone editor route in <a href='/en/articles/quran-video-editing-capcut/'>editing on CapCut</a> gives you more control for the second."
+    },
+    {
       "t": "h2",
       "x": "Minutes 60 to 75: export"
     },
@@ -130,6 +145,10 @@
     {
       "t": "p",
       "x": "Watch the exported file, not the preview. Previews lie about audio levels and about text position at the edges. If the export looks right on a phone screen at arm's length, it is right."
+    },
+    {
+      "t": "p",
+      "x": "If the export panel offers presets, take the one that matches the platform and change only what you understand. A preset you have not read is a setting you cannot repeat, and the numbers behind the main platforms are covered in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
     },
     {
       "t": "h2",
@@ -148,6 +167,206 @@
       "x": "Then publish, and do not touch it for a week. The first video's job is to exist. You will learn more from one published video than from ten more tutorials, because the problems you actually hit are the ones worth solving."
     },
     {
+      "t": "p",
+      "x": "Publish at a time you can be present for the first hour. A first video collects its earliest viewers in that window, and the questions they ask are the ones you will answer in video two."
+    },
+    {
+      "t": "p",
+      "x": "And note the time you published and where you shared it. A first video's first hour is the only hour you will remember clearly, and it is worth one line in the folder."
+    },
+    {
+      "t": "h2",
+      "x": "Before you start: the five decisions"
+    },
+    {
+      "t": "p",
+      "x": "The ninety minutes only work if five decisions are already made: which verse, which recitation, which format, which platform, and what the video is for. Deciding them inside the clock is how a first video becomes a four-hour evening that ends unpublished."
+    },
+    {
+      "t": "p",
+      "x": "Write the five on a single line before you open any tool. If one of them is still open, close it now rather than halfway through the edit, because the edit is the worst possible time to change your mind about the format."
+    },
+    {
+      "t": "h2",
+      "x": "The tools you need, and the ones you do not"
+    },
+    {
+      "t": "p",
+      "x": "For a first video you need three things: a way to play the recitation, a way to put text on a background, and a way to export. That is it. Colour grading, transitions, motion presets and stock footage are not part of a first video, and adding them is the most common way to lose the evening."
+    },
+    {
+      "t": "p",
+      "x": "Pick the tool you already have. A phone editor you know beats a desktop suite you are learning, and the difference in output for a first video is smaller than the difference in finishing it. Upgrade after video five, when you know what you actually keep reaching for."
+    },
+    {
+      "t": "p",
+      "x": "The rule is simple: a tool earns its place only if you can name the problem it solves for this specific video. If you cannot name it, close the tab."
+    },
+    {
+      "t": "h2",
+      "x": "Choosing the passage in fifteen minutes"
+    },
+    {
+      "t": "p",
+      "x": "Fifteen minutes is enough if you have a rule: choose a verse that makes sense alone, that you can read without stumbling, and that fits the time you have. Read three candidates aloud and keep the one that needs no explanation. Do not search for the perfect verse; you are not making your best video, you are making your first."
+    },
+    {
+      "t": "p",
+      "x": "Write the verse out by hand or type it carefully, then check it against a printed copy letter by letter. A single missing letter in a first video is the mistake that will be quoted back to you, and it takes two minutes to prevent."
+    },
+    {
+      "t": "h2",
+      "x": "Audio: the fifteen-minute rule"
+    },
+    {
+      "t": "p",
+      "x": "Take the recitation you already know and already have the right to use. Do not spend the first session comparing reciters; that is a decision for a day when nothing is being published. If you have no licensed file, choose a recording whose licence you can read in one place, and note where you read it."
+    },
+    {
+      "t": "p",
+      "x": "Trim the audio before you place it. Starting with an untrimmed file means every later adjustment fights the silence at the start, and the first two seconds are where viewers decide whether to stay."
+    },
+    {
+      "t": "h2",
+      "x": "The frame: what goes on screen"
+    },
+    {
+      "t": "p",
+      "x": "A first video needs three elements and no more: the text, a background that does not compete with it, and enough margin that nothing is hidden by the platform's own interface. Put the text high enough that a caption or a username does not cover it, and leave the bottom quiet."
+    },
+    {
+      "t": "p",
+      "x": "Choose one colour for the text and one for the background, and check the contrast on a phone in daylight. This is not a design taste question: text that is hard to read is skipped, whatever it says."
+    },
+    {
+      "t": "h2",
+      "x": "Export: the settings to write down"
+    },
+    {
+      "t": "p",
+      "x": "Export once, at the highest quality your tool offers in the format the platform expects. Then write the settings down: resolution, frame rate, and where the file is saved. You will need them for video two, and you will not remember them."
+    },
+    {
+      "t": "p",
+      "x": "Watch the exported file, not the preview. Previews hide timing problems and often hide audio problems too, and the exported file is the only thing a viewer will ever see."
+    },
+    {
+      "t": "h2",
+      "x": "Publishing: the part people skip"
+    },
+    {
+      "t": "p",
+      "x": "Publishing is not uploading. It is a title, a one-line description, a note of the source, and a decision about where the video points. Fifteen minutes is enough for all four if you write them before you open the upload screen, and not enough if you write them inside it."
+    },
+    {
+      "t": "p",
+      "x": "Write the description in your own words, one sentence, saying what the verse is about. Do not stuff it with keywords, and do not leave it empty. The description is the only place you can state the reciter and the licence, and it is the first thing you will want when you are asked."
+    },
+    {
+      "t": "h2",
+      "x": "After publishing: what to look at, and when"
+    },
+    {
+      "t": "p",
+      "x": "Do not check the numbers for a day. Then look at two things only: how many people watched to the end, and whether anyone asked a question. Those two tell you what to change; everything else tells you how the platform felt that afternoon."
+    },
+    {
+      "t": "p",
+      "x": "Write one line about what you would change, and start video two with that line in front of you. A first video is a calibration, and its value is the note you take afterwards, not the views it collects."
+    },
+    {
+      "t": "h2",
+      "x": "When the ninety minutes run over"
+    },
+    {
+      "t": "p",
+      "x": "They will run over the first time, and that is fine. What matters is where they ran over: if it was the editing, you will get faster; if it was the decisions, you skipped the five at the start; if it was the audio, you were looking for a file you should have chosen earlier."
+    },
+    {
+      "t": "p",
+      "x": "Note the overrun and its cause. By video three the same steps take less than an hour, and the note is what tells you which step to protect when your week gets busy."
+    },
+    {
+      "t": "p",
+      "x": "And if the first video takes four hours, publish it anyway. The second one is the one that teaches you the timing, and it only exists if the first one is out."
+    },
+    {
+      "t": "h2",
+      "x": "A first video for a channel, or for yourself"
+    },
+    {
+      "t": "p",
+      "x": "Decide this early, because it changes almost everything else. A video for yourself can be rough, long, and experimental. A video for a channel is a promise to a stranger that the next one will be worth their minute, and the first one sets the standard you will be held to."
+    },
+    {
+      "t": "p",
+      "x": "If it is for a channel, make the first one easy to repeat: same length, same format, same source of audio. You are not designing a video, you are designing a series of one. That is why the first video should be the simplest thing you would be happy to publish ten times."
+    },
+    {
+      "t": "h2",
+      "x": "Keep the project, not just the export"
+    },
+    {
+      "t": "p",
+      "x": "The exported file is what viewers see; the project file is what lets you change anything. Keep both, in a folder named for the verse, and keep the audio beside them. Six months from now, re-exporting from a project takes ten minutes and rebuilding from scratch takes an evening."
+    },
+    {
+      "t": "p",
+      "x": "The same folder should hold the note about the licence and the one line about what you would change. A single folder per video, with everything in it, is the difference between a body of work and a pile of files."
+    },
+    {
+      "t": "h2",
+      "x": "Titles that promise only what the video does"
+    },
+    {
+      "t": "p",
+      "x": "The most common title mistake is promising an answer the verse does not give. A title that says what the passage is about is safer and performs better over time than one that overstates it, because the people who stay are the people who got what they were told they would get."
+    },
+    {
+      "t": "p",
+      "x": "Keep the title short enough to read on a phone, and put the verse reference in the description rather than the title. The reference is for the people who want it, and the title is for the people deciding whether to watch."
+    },
+    {
+      "t": "h2",
+      "x": "One sitting or two"
+    },
+    {
+      "t": "p",
+      "x": "Two sittings work better than one for a first video: build and export in the first, watch and publish in the second. The gap gives you a viewer's eye, and it catches the errors you cannot see while you are still inside the timeline."
+    },
+    {
+      "t": "p",
+      "x": "If you only have one sitting, put the export at the end and watch it once with the sound on before publishing. That single viewing is worth more than another twenty minutes of adjusting a transition nobody will notice."
+    },
+    {
+      "t": "p",
+      "x": "Two sittings also give the export time to settle in your head. Most of the errors you catch in the second sitting are things you saw but talked yourself out of the first time."
+    },
+    {
+      "t": "h2",
+      "x": "What the second video should change"
+    },
+    {
+      "t": "p",
+      "x": "Change one thing, not five. The most useful single change after a first video is usually length: shorter by a few seconds, or the same length with the text appearing earlier. Change that, keep everything else, and you will know whether the change helped."
+    },
+    {
+      "t": "p",
+      "x": "If you change five things at once and the second video does better, you have learned nothing you can repeat. One change per video is slow for a week and fast for a year."
+    },
+    {
+      "t": "h2",
+      "x": "When the first video is good enough to publish"
+    },
+    {
+      "t": "p",
+      "x": "Good enough means four things: the verse is complete and correctly written, the text is readable on a phone, the audio is one you may publish, and the file plays to the end. Nothing about the design is on that list, because design is the part you can improve later without embarrassing anyone."
+    },
+    {
+      "t": "p",
+      "x": "Publish when those four hold, then improve the next one. A first video kept back for another week of polish teaches you nothing, and the polish it gains is usually invisible to the viewer seeing it for the first time."
+    },
+    {
       "t": "h2",
       "x": "What to fix on video two"
     },
@@ -158,6 +377,10 @@
     {
       "t": "p",
       "x": "The most common second-video fix is text timing. Set each line to appear slightly before the reciter reaches it, not with it. A viewer who reads a line a beat ahead follows the recitation; a viewer who reads it a beat behind is always catching up, and stops trying."
+    },
+    {
+      "t": "p",
+      "x": "Fix the thing that made you hesitate before publishing. That hesitation is the most accurate review you will get, because it comes from the same eye that will watch the next one."
     },
     {
       "t": "h2",
@@ -178,28 +401,58 @@
     {
       "t": "p",
       "x": "Fix those three and a first video will look deliberate. It will not look professional yet, and that is fine. Deliberate is what makes people watch the second one."
+    },
+    {
+      "t": "callout",
+      "title": "",
+      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "A fourth mistake belongs on the list: text that appears before the audio and leaves before the line is finished. It reads as a machine, and viewers notice it even when they cannot name it. Let the text follow the voice."
+    },
+    {
+      "t": "p",
+      "x": "20 to 40 seconds of recitation, roughly 15 to 25 words. Long enough to carry a complete meaning, short enough that you can finish the edit in one sitting."
+    },
+    {
+      "t": "p",
+      "x": "No, not without permission or a licence. Being publicly listenable is not permission to republish. Use your own recording, licensed audio, or audio you have written permission for, and keep the licence page saved."
+    },
+    {
+      "t": "p",
+      "x": "H.264 MP4, 1080 pixels on the short side, 30 fps, audio at 192 kbps or above. Skip 4K for a first upload."
+    },
+    {
+      "t": "p",
+      "x": "Usually the safe margins, not the font size. Platform captions and buttons cover the bottom of vertical video, so keep text 180 pixels clear of the top and bottom edges."
+    },
+    {
+      "t": "p",
+      "x": "No, and it is a bad idea. It competes with the recitation, and it also tends to trigger copyright claims on its own."
     }
   ],
   "faq": [
     [
       "How long should my first Quran video be?",
-      "20 to 40 seconds of recitation, roughly 15 to 25 words. Long enough to carry a complete meaning, short enough that you can finish the edit in one sitting."
+      ""
     ],
     [
       "Can I use a reciter's audio from YouTube?",
-      "No, not without permission or a licence. Being publicly listenable is not permission to republish. Use your own recording, licensed audio, or audio you have written permission for, and keep the licence page saved."
+      ""
     ],
     [
       "What export settings should I use?",
-      "H.264 MP4, 1080 pixels on the short side, 30 fps, audio at 192 kbps or above. Skip 4K for a first upload."
+      ""
     ],
     [
       "Why is my text unreadable on a phone?",
-      "Usually the safe margins, not the font size. Platform captions and buttons cover the bottom of vertical video, so keep text 180 pixels clear of the top and bottom edges."
+      ""
     ],
     [
       "Do I need music behind the recitation?",
-      "No, and it is a bad idea. It competes with the recitation, and it also tends to trigger copyright claims on its own."
+      ""
     ]
   ],
   "cta": {
