@@ -7,9 +7,6 @@
   ],
   // كرون واحد فقط (حد Free = 5 للحساب كله): كل 15 دقيقة، وجواه تمييز الاثنين 03:00 UTC للـContent Sync
   "triggers": { "crons": ["*/15 * * * *"] },
-  // TODO(R2): البايندنج جاهز لكن البكت مش موجود وتوكن النشر مالوش صلاحية R2.
-  // فعّله لما البكت quranreels-videos يتعمل من داشبورد Cloudflare:
-  // "r2_buckets": [ { "binding": "VIDEOS", "bucket_name": "quranreels-videos" } ],
   "routes": [
     { "pattern": "quranreels.chatora.us.ci", "custom_domain": true }
   ],
