@@ -216,7 +216,7 @@ function page(a, all) {
     '<link rel="icon" href="' + ICON + '">\n' +
     '<link rel="apple-touch-icon" href="/img/icon-192.png?v=2">\n' +
     '<link rel="stylesheet" href="/css/style.css?v=3">\n' +
-    '<link rel="stylesheet" href="/css/editorial.css?v=3">\n' +
+    '<link rel="stylesheet" href="/css/editorial.css?v=4">\n' +
     ldJson(a, loc, ogImg, readMin, wc) + "\n</head>\n<body>\n" + header(lang) +
     '<main class="ed-main"><div class="ed-wrap">' +
     '<nav class="ed-crumb"><a href="' + (lang === "en" ? "/en/" : "/") + '">' + t.home + '</a> ← <a href="' + base + '">' + t.library + "</a> ← " + a.h1 + "</nav>" +
