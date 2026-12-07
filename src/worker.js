@@ -6,13 +6,21 @@ import { handleAutopilot, runAutopilot } from "./autopilot/routes.mjs";
 // Autopilot (/api/autopilot, /api/oauth/*, /api/publish) is ported in src/autopilot/routes.mjs.
 // Not ported (need secrets, headless Chrome or cron): /api/gw, /api/social, /api/contact, /api/mcp.
 // They answer 503 so the site degrades cleanly.
-/* archive.org hosts the recitation catalogue (Dhikr Al-Huda App, CC BY 4.0) and
-   redirects downloads to ia-node/dn-node hosts, so the whole .archive.org tree is allowed. */
-const ALLOWED_HOSTS = new Set([
-  "archive.org", "www.archive.org", "api.alquran.cloud", "cdn.jsdelivr.net", "raw.githubusercontent.com",
-  "qurango.net", "overpass-api.de", "overpass.osm.ch", "overpass.kumi.systems", "lz4.overpass-api.de",
-  "api.aladhan.com", "nominatim.openstreetmap.org",
-]);
+/* /proxy بقى مسموح بمسارات محددة بس — السياسة في src/proxy_policy.mjs: كتالوجنا
+   بالاسم (public/proxy-items.json)، overpass لبحث المساجد، وكتاب حديث واحد على
+   jsdelivr. مفيش wildcard على أرشيف الإنترنت ومفيش نطاق عام: البروكسي ده اتقفل بعد
+   ما جوجل حطّت "Harmful downloads" و"Uncommon downloads" على الدومين (٧ ديسمبر ٢٠٢٦). */
+import { okTarget, typeAllowed, maxBytesFor, dispositionFor, PROXY_PER_MIN } from "./proxy_policy.mjs";
+import PROXY_ITEMS_JSON from "../public/proxy-items.json";
+const PROXY_ITEMS = new Set(PROXY_ITEMS_JSON);
+const proxyHits = new Map();
+function proxyLimited(ip) {
+  const now = Date.now();
+  const e = proxyHits.get(ip);
+  if (!e || now - e.t > 60000) { proxyHits.set(ip, { t: now, n: 1 }); if (proxyHits.size > 5000) proxyHits.clear(); return false; }
+  e.n++;
+  return e.n > PROXY_PER_MIN;
+}
 const MAX_BYTES = 25 * 1024 * 1024;
 const hits = new Map();
 function limited(ip) {
@@ -24,15 +32,6 @@ function limited(ip) {
 }
 const text = (status, body, extra) => new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-store", ...(extra || {}) } });
 const json = (status, obj, cache) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": cache || "no-store" } });
-const okHost = (u) => {
-  if (u.protocol !== "http:" && u.protocol !== "https:") return false;
-  const h = u.hostname.toLowerCase();
-  return ALLOWED_HOSTS.has(h) || h === "archive.org" || h.endsWith(".archive.org");
-};
-/* A full-surah m4a is far bigger than the 25 MB cap that suits page assets. */
-/* أرشيف الإنترنت بيستضيف ملفات سورة كاملة؛ أكبر ملف في الكتالوج 326 ميجا
-   (البقرة مجوّد)، فالسقف هنا 400 ميجا بدل 96. */
-const maxBytesFor = (u) => (/^(.+\.)?archive\.org$/i.test(u.hostname) ? 400 * 1024 * 1024 : MAX_BYTES);
 
 /* آيات آية-بآية من مضيفي Quran Foundation. القائمة عايشة هنا في الوركر بس:
    شروط الرخصة بتمنع نشر مسارات الصوت في ملف بيانات عام أو ريبو. */
@@ -198,13 +197,13 @@ async function proxy(request, url) {
   if (!target) return text(400, "missing url");
   let tp;
   try { tp = new URL(target); } catch { return text(400, "bad url"); }
-  if (!okHost(tp)) return text(403, "host not allowed");
+  if (!okTarget(tp, PROXY_ITEMS)) return text(403, "target not allowed");
   const range = request.headers.get("range");
   let cur = tp.toString(), r = null;
   for (let hop = 0; hop < 4; hop++) {
     let u;
     try { u = new URL(cur); } catch { return text(502, "upstream error: bad redirect"); }
-    if (!okHost(u)) return text(502, "upstream error: redirect to host not allowed");
+    if (!okTarget(u, PROXY_ITEMS)) return text(502, "upstream error: redirect not allowed");
     const h = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) QuranReels/1.0", Accept: "*/*" };
     /* Range must survive every redirect hop: archive.org/download answers 302 to a
        node host, and dropping Range there turns a 1 KB probe into the whole file. */
@@ -216,11 +215,15 @@ async function proxy(request, url) {
     break;
   }
   if (!r || (!r.ok && r.status !== 206)) return text(502, "upstream error: status " + (r ? r.status : "none"));
-  const len = parseInt(r.headers.get("content-length") || "0", 10);
-  if (len > maxBytesFor(tp)) return text(413, "response too large");
   let type = r.headers.get("content-type") || "application/octet-stream";
+  /* نوع مش مسموح = ملف تنزيل (zip/exe/torrent…) → 415 قبل أي بايت */
+  if (!typeAllowed(type)) return text(415, "content type not allowed");
   if (type.startsWith("text/html") && !type.includes("charset")) type += "; charset=utf-8";
-  const h = new Headers({ "content-type": type, "access-control-allow-origin": "*", "accept-ranges": "bytes" });
+  const len = parseInt(r.headers.get("content-length") || "0", 10);
+  if (len > maxBytesFor(type)) return text(413, "response too large");
+  const h = new Headers({ "content-type": type, "access-control-allow-origin": "*", "accept-ranges": "bytes", "x-robots-tag": "noindex, nofollow" });
+  const disp = dispositionFor(type, tp.pathname);
+  if (disp) h.set("content-disposition", disp);
   h.set("cache-control", r.status === 206 ? "public, max-age=600" : "public, max-age=3600, s-maxage=21600");
   const cr = r.headers.get("content-range"); if (cr) h.set("content-range", cr);
   if (r.headers.get("content-length")) h.set("content-length", r.headers.get("content-length"));
@@ -298,7 +301,7 @@ export default {
     if (p === "/api/ayah-audio") return ayahAudio(request, url, env);
     if (p === "/api/content-sync") return contentSyncRoute(request, url, env);
     if (p === "/proxy" || p === "/api/proxy") {
-      if (limited(request.headers.get("cf-connecting-ip") || "x")) return text(429, "rate limit");
+      if (proxyLimited(request.headers.get("cf-connecting-ip") || "x")) return text(429, "rate limit", { "retry-after": "60" });
       return proxy(request, url);
     }
     if (p === "/api/ip") return ip(request);
