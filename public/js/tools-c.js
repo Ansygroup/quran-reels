@@ -25,6 +25,15 @@ registerTool("zakat", {
               <input class="input" type="number" min="0" value="0" step="1" data-gold style="flex:1" placeholder="غرام">
               <input class="input" type="number" min="0" value="0" step="10" data-goldp placeholder="سعر/غرام" style="flex:1">
             </div>
+            <div class="label" style="margin-top:8px"><b>عيار الذهب</b></div>
+            <select class="select" data-karat>
+              <option value="24">عيار 24 (خالص)</option>
+              <option value="22">عيار 22</option>
+              <option value="21" selected>عيار 21</option>
+              <option value="18">عيار 18</option>
+              <option value="14">عيار 14</option>
+            </select>
+            <div class="hint" style="margin-top:6px">سعر الغرام اللي بتدخله لازم يكون لنفس العيار المختار.</div>
           </div>
           <div class="field"><div class="label"><b>قيمة الفضة (بالغرام)</b></div>
             <div class="row" style="gap:8px">
@@ -34,7 +43,13 @@ registerTool("zakat", {
           </div>
           <div class="field"><div class="label"><b>عروض التجارة والأسهم</b></div><input class="input" type="number" min="0" value="0" step="100" data-trade></div>
           <div class="field"><div class="label"><b>الديون المتوقعة التحصيل لك</b></div><input class="input" type="number" min="0" value="0" step="100" data-debt></div>
-          <div class="field"><div class="label"><b>نصاب الفضة (غ) — يُحسب تلقائيًا</b></div><input class="input" data-nisab readonly value="85 غ × السعر"></div>
+          <div class="field"><div class="label"><b>النصاب المعتمد</b></div>
+            <select class="select" data-nisabmode>
+              <option value="silver" selected>نصاب الفضة: 595 غ من الفضة</option>
+              <option value="gold">نصاب الذهب: 85 غ من الذهب الخالص</option>
+            </select>
+          </div>
+          <div class="field"><div class="label"><b>قيمة النصاب بالعملة — يُحسب تلقائيًا</b></div><input class="input" data-nisab readonly value="حدّد سعر الغرام"></div>
         </div>
         <div class="panel center" style="align-self:start;position:sticky;top:90px">
           <div class="muted" style="font-size:.9rem">إجمالي الوعاء الزكوي</div>
@@ -42,39 +57,52 @@ registerTool("zakat", {
           <div class="divider" style="border-top:1px dashed rgba(255,255,255,.12);margin:14px 0"></div>
           <div class="muted" style="font-size:.9rem">مقدار الزكاة (٢٫٥٪)</div>
           <div style="font-size:2.4rem;font-weight:800;color:var(--emerald)" data-zakat>0</div>
+          <div class="muted" style="font-size:.85rem;margin-top:12px">صافي الذهب الخالص: <b data-pure>0</b> غ</div>
           <div data-verdict style="margin-top:12px"></div>
-          <div class="hint" style="margin-top:14px">﴿ خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا ﴾<br>النصاب يعادل 85 جرام فضة (أو 85 جرام ذهب: 20 مثقالًا).</div>
+          <div class="hint" style="margin-top:14px">﴿ خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا ﴾<br>النصاب: 595 جرام فضة، أو 85 جرام ذهب خالص (20 مثقالًا). اختار اللي تحسب بيه، والحاسبة تقارن الوعاء بقيمته.</div>
         </div>
       </div>` });
     root.appendChild(shell);
     const $s = sel => shell.querySelector(sel);
     const saved = store.get("zakat", {});
-    ["cur","cash","gold","goldp","silver","silverp","trade","debt"].forEach(k => { if (saved[k] !== undefined) $s("[data-" + k + "]").value = saved[k]; });
+    ["cur","cash","gold","goldp","karat","silver","silverp","trade","debt","nisabmode"].forEach(k => { if (saved[k] !== undefined) $s("[data-" + k + "]").value = saved[k]; });
 
     const calc = () => {
       const cash = +$s("[data-cash]").value || 0;
-      const gold = (+$s("[data-gold]").value || 0) * (+$s("[data-goldp]").value || 0);
-      const silver = (+$s("[data-silver]").value || 0) * (+$s("[data-silverp]").value || 0);
+      const karat = +$s("[data-karat]").value || 24;
+      const goldGrams = +$s("[data-gold]").value || 0;
+      const goldGramPrice = +$s("[data-goldp]").value || 0;
+      const gold = goldGrams * goldGramPrice;
+      const silverGrams = +$s("[data-silver]").value || 0;
+      const silverPrice = +$s("[data-silverp]").value || 0;
+      const silver = silverGrams * silverPrice;
       const trade = +$s("[data-trade]").value || 0;
       const debt = +$s("[data-debt]").value || 0;
       const total = cash + gold + silver + trade + debt;
       const cur = $s("[data-cur]").value;
-      const silverPrice = (+$s("[data-silverp]").value || 0);
-      const nisab = silverPrice * 85;
-      $s("[data-nisab]").value = nisab ? `${toAr(85)} غ × ${silverPrice} = ${nisab.toLocaleString("en")} ${cur}` : "حدد سعر جرام الفضة";
+      const mode = $s("[data-nisabmode]").value;
+      /* سعر غرام الذهب الخالص (عيار 24) من سعر العيار المُدخل */
+      const gold24Price = karat ? goldGramPrice * 24 / karat : 0;
+      /* نصاب الفضة 595 غ، ونصاب الذهب 85 غ من الخالص */
+      const nisab = mode === "gold" ? (gold24Price ? gold24Price * 85 : 0) : (silverPrice ? silverPrice * 595 : 0);
+      const pureGold = karat ? goldGrams * karat / 24 : 0;
+      $s("[data-nisab]").value = mode === "gold"
+        ? (nisab ? `${toAr(85)} غ ذهب خالص × ${gold24Price.toLocaleString("en", { maximumFractionDigits: 2 })} = ${nisab.toLocaleString("en", { maximumFractionDigits: 2 })} ${cur}` : "أدخل سعر غرام الذهب")
+        : (nisab ? `${toAr(595)} غ فضة × ${silverPrice.toLocaleString("en")} = ${nisab.toLocaleString("en")} ${cur}` : "أدخل سعر غرام الفضة");
+      $s("[data-pure]").textContent = pureGold ? pureGold.toLocaleString("en", { maximumFractionDigits: 2 }) : "0";
       $s("[data-total]").textContent = `${total.toLocaleString("en")} ${cur}`;
       const zakat = total * 0.025;
       $s("[data-zakat]").textContent = `${zakat.toLocaleString("en", { maximumFractionDigits: 2 })} ${cur}`;
       const meets = nisab > 0 && total >= nisab;
       $s("[data-verdict]").innerHTML = nisab === 0
-        ? `<span class="badge warn">أدخل سعر جرام الفضة لحساب النصاب</span>`
+        ? `<span class="badge warn">أدخل سعر غرام ${mode === "gold" ? "الذهب" : "الفضة"} لحساب النصاب</span>`
         : meets
           ? `<span class="badge ok">✓ مالك بلغ النصاب — تجب عليك الزكاة</span>`
-          : `<span class="badge info">لم تبلغ النصاب (${nisab.toLocaleString("en")} ${cur}) — لا تجب الزكاة بعد</span>`;
+          : `<span class="badge info">لم يبلغ مالك النصاب (${nisab.toLocaleString("en", { maximumFractionDigits: 2 })} ${cur}) — لا زكاة</span>`;
       store.set("zakat", {
         cur, cash: $s("[data-cash]").value, gold: $s("[data-gold]").value, goldp: $s("[data-goldp]").value,
-        silver: $s("[data-silver]").value, silverp: $s("[data-silverp]").value,
-        trade: $s("[data-trade]").value, debt: $s("[data-debt]").value,
+        karat: $s("[data-karat]").value, silver: $s("[data-silver]").value, silverp: $s("[data-silverp]").value,
+        trade: $s("[data-trade]").value, debt: $s("[data-debt]").value, nisabmode: mode,
       });
     };
     shell.querySelectorAll("input,select").forEach(i => i.addEventListener("input", calc));

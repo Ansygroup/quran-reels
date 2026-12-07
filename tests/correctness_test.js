@@ -4,7 +4,7 @@
  *      (يكشف اعتماد الافتراضي الصامت «١ محرم ١٤٤٨» — عطل كمل#6)
  *   2) اتجاه القبلة: القاهرة/لندن/جاكرتا/نيويورك ± 1° + بعد كعكة ومسافات Haversine
  *   3) مواقيت الصلاة: timesFor أم القرى (القاهرة) ↔ Aladhan method=4 (Umm Al-Qura) ± 10 دقائق
- *   4) الزكاة عبر DOM: 2.5٪ حسابيًا + نصاب 85غ فضة + حكمان (بلغ/لم يبلغ)
+ *   4) الزكاة عبر DOM: 2.5٪ حسابيًا + نصاب 595غ فضة و85غ ذهب خالص + حكمان (بلغ/لم يبلغ)
  *   5) أدوات نصية: toAr · pad · fmtTime · normAr · hijriLabel
  * Usage:
  *   node correctness_test.js                      # محلي 127.0.0.1:8787
@@ -124,7 +124,8 @@ const hm2min = s => { const m = String(s || "").match(/(\d{1,2}):(\d{2})/); retu
     const z1 = await page.evaluate(() => {
       const set = (sel, v) => { const e = document.querySelector(`#toolMount ${sel}`); if (!e) return false; e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); return true; };
       if (!set("[data-silverp]", "100")) return { err: "no inputs" };
-      set("[data-cash]", "10000");
+      set("[data-nisabmode]", "silver");
+      set("[data-cash]", "100000");
       const txt = s => (document.querySelector(`#toolMount ${s}`)?.textContent || "").trim();
       const val = s => (document.querySelector(`#toolMount ${s}`)?.value || "").trim();
       return {
@@ -133,9 +134,9 @@ const hm2min = s => { const m = String(s || "").match(/(\d{1,2}):(\d{2})/); retu
       };
     });
     const znum = s => { const m = String(s).replace(/[^\d.]/g, ""); return m ? parseFloat(m) : NaN; };
-    results.push({ name: "zakat nisab = 85×100", pass: z1.nisab.includes("8,500") || z1.nisab.includes("8500"), detail: z1.nisab });
-    results.push({ name: "zakat total = 10,000", pass: znum(z1.total) === 10000, detail: z1.total });
-    results.push({ name: "zakat 2.5% = 250", pass: znum(z1.zakat) === 250, detail: z1.zakat });
+    results.push({ name: "zakat nisab = 595×100 = 59,500", pass: z1.nisab.includes("59,500") || z1.nisab.includes("59500"), detail: z1.nisab });
+    results.push({ name: "zakat total = 100,000", pass: znum(z1.total) === 100000, detail: z1.total });
+    results.push({ name: "zakat 2.5% = 2,500", pass: znum(z1.zakat) === 2500, detail: z1.zakat });
     results.push({ name: "zakat verdict ≥nisab", pass: /بلغ النصاب/.test(z1.verdict) && !/لم تبلغ/.test(z1.verdict), detail: z1.verdict.slice(0, 60) });
 
     const z2 = await page.evaluate(() => {
@@ -153,7 +154,7 @@ const hm2min = s => { const m = String(s || "").match(/(\d{1,2}):(\d{2})/); retu
       const txt = s => (document.querySelector(`#toolMount ${s}`)?.textContent || "").trim();
       return { total: txt("[data-total]"), verdict: txt("[data-verdict]") };
     });
-    results.push({ name: "zakat < nisab verdict", pass: /لم تبلغ النصاب/.test(z3.verdict), detail: `${z3.total} · ${z3.verdict.slice(0, 60)}` });
+    results.push({ name: "zakat < nisab verdict", pass: /لا زكاة|لم يبلغ مالك النصاب/.test(z3.verdict), detail: `${z3.total} · ${z3.verdict.slice(0, 60)}` });
   } catch (e) {
     results.push({ name: "zakat DOM block", pass: false, detail: String(e.message || e).slice(0, 120) });
   }

@@ -68,7 +68,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"لماذا الإدخال يدويًا؟","acceptedAnswer":{"@type":"Answer","text":"لا نستعمل API أسعار خارجي حتى لا تُرفع عادتك المالية — تفتح التطبيق وتضع السعر العادل لحظتها."}},
-{"@type":"Question","name":"ما أساس النصاب؟","acceptedAnswer":{"@type":"Answer","text":"قيمة85 غرامًا من الفضة بسعر بيعك لها اليوم — وهو أدنى للنصاب من الذهب فيتسنّى لمن لا يملكه الزكاة."}},
+{"@type":"Question","name":"ما أساس النصاب؟","acceptedAnswer":{"@type":"Answer","text":"٥٩٥ غرامًا من الفضة بسعر بيعك لها اليوم — وهو أدنى من نصاب الذهب (٨٥ غرامًا خالصًا) فيتسنّى لمن لا يملك نصاب الذهب أن يزكّي."}},
 {"@type":"Question","name":"هل الرصيد يُحفظ؟","acceptedAnswer":{"@type":"Answer","text":"لا — كل شيء داخل الذاكرة فقط."}}
 ]}
 </script>
@@ -92,7 +92,7 @@
 <main class="container">
   <section class="lp-hero">
     <h1>حاسبة زكاة العملات الرقمية (2.5%)</h1>
-    <p class="lead">أدخل رصيدك من العملة الرقمية وسعر وحدتها الآن بالعملة المحلية، فنحسب لك قيمة الرصيد ومقارنته بالنصاب (85غ فضة بقيمتها) ثم زكاة2.5% المستحقة — الحساب يجري في متصفحك ولا يُرفع رقمك.</p>
+    <p class="lead">أدخل رصيدك من العملة الرقمية وسعر وحدتها الآن بالعملة المحلية، فنحسب لك قيمة الرصيد ومقارنته بنصاب الفضة (٥٩٥ غرامًا بقيمتها) ثم زكاة2.5% المستحقة — الحساب يجري في متصفحك ولا يُرفع رقمك.</p>
     <div class="lp-cta"><a class="btn btn-em" href="/ar/zakat-calculator/">💰 حاسبة الزكاة العامة</a><a class="btn btn-em" href="#cz">🧮 احسب هنا (أدناه)</a></div>
     <div class="lp-cta" style="margin-top:14px"><span class="count-badge">2.5%</span><span class="count-badge">يدوي بلا أسعار حيّة</span><span class="count-badge">محلي 100%</span></div>
   </section>
@@ -102,19 +102,20 @@
     <div class="qa" style="padding:16px 18px">
       <p>كم وحدة تملك؟ <input id="czq" type="number" min="0" step="any" placeholder="0" style="width:120px;padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;color:var(--muted)"></p>
       <p>سعر الوحدة الواحدة (بعملتك): <input id="czp" type="number" min="0" step="any" placeholder="0" style="width:140px;padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;color:var(--muted)"></p>
-      <p>قيمة نصاب فضة85غ (بعملتك): <input id="czs" type="number" min="0" step="any" value="8500" style="width:140px;padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;color:var(--muted)"></p>
+      <p>سعر جرام الفضة (بعملتك): <input id="czg" type="number" min="0" step="any" placeholder="مثال: 100" style="width:140px;padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;color:var(--muted)"> ← نصاب الفضة ٥٩٥ غرامًا = <b id="czs">—</b></p>
       <p id="czr" style="font-weight:800;color:var(--gold-3)">أدخل الأرقام لترى النتيجة</p>
       <script>
       (function(){try{
-        var q=document.getElementById("czq"),p=document.getElementById("czp"),s=document.getElementById("czs"),r=document.getElementById("czr");
+        var q=document.getElementById("czq"),p=document.getElementById("czp"),g=document.getElementById("czg"),s=document.getElementById("czs"),r=document.getElementById("czr");
         function t(){
-          var v=(+q.value||0)*(+p.value||0), ns=+s.value||0;
+          var v=(+q.value||0)*(+p.value||0), ns=(+g.value||0)*595; s.textContent = ns? ns.toLocaleString() : "—";
           if(!q.value&&!p.value){r.textContent="أدخل الأرقام لترى النتيجة";return}
+          if(!ns){r.textContent="أدخل سعر جرام الفضة لحساب النصاب";return}
           if(v<=0){r.textContent="القيمة = 0";return}
           var zak=v>=ns? v*0.025 : 0;
           r.innerHTML = "قيمة الرصيد: <b>"+v.toLocaleString()+"</b> · " + (zak? "زكاتك (2.5%): <b>"+zak.toLocaleString()+"</b> — تجب بعد بلوغ النصاب" : "لم تبلغ النصاب بعد — لا تجب الزكاة في هذا المال") ;
         }
-        [q,p,s].forEach(function(el){el.oninput=t});
+        [q,p,g].forEach(function(el){el.oninput=t});
       }catch(e){}})();
       </script>
     </div>
@@ -123,7 +124,7 @@
   <section class="lp-sec">
     <h2>الأسئلة الشائعة</h2>
     <div class="qa"><h3>لماذا الإدخال يدويًا؟</h3><p>لا نستعمل API أسعار خارجي حتى لا تُرفع عادتك المالية — تفتح التطبيق وتضع السعر العادل لحظتها.</p></div>
-    <div class="qa"><h3>ما أساس النصاب؟</h3><p>قيمة85 غرامًا من الفضة بسعر بيعك لها اليوم — وهو أدنى للنصاب من الذهب فيتسنّى لمن لا يملكه الزكاة.</p></div>
+    <div class="qa"><h3>ما أساس النصاب؟</h3><p>٥٩٥ غرامًا من الفضة بسعر بيعك لها اليوم — وهو أدنى من نصاب الذهب (٨٥ غرامًا خالصًا) فيتسنّى لمن لا يملك نصاب الذهب أن يزكّي.</p></div>
     <div class="qa"><h3>هل الرصيد يُحفظ؟</h3><p>لا — كل شيء داخل الذاكرة فقط.</p></div>
   </section>
   <div class="lp-links">
