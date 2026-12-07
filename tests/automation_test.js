@@ -109,10 +109,15 @@ const reset = () => { sql.length = 0; restCalls.length = 0; rowsFor = () => []; 
     /const \{ picks: list, settled, pending \} = await dueConfigs\(runDay, limit\)/.test(src) &&
     /const \{ all \} = await dueConfigs\(cairoDate\(\), 1\)/.test(src), "autopilot.js");
 
-  /* 8) اختيار القارئ صار قابلًا للحفظ */
-  const valid = A.RECITERS[0].id;
+  /* ٨) اختيار القارئ صار قابلًا للحفظ
+   * ملاحظة: `lib/reel_catalog.json` فاضي من القرّاء بقرار (8f52a5219 — «licensed-only catalog»).
+   * الاختبار يشتغل في الحالتين: لو فيه قارئ مرخّص بيتحفظ، ولو مفيش بيرجع للتدوير. */
+  const hasReciters = Array.isArray(A.RECITERS) && A.RECITERS.length > 0;
+  const valid = hasReciters ? A.RECITERS[0].id : "not-a-reciter";
   const fixed = A.parseTemplate({ reciter_mode: "fixed", reciter: valid });
-  chk("قارئ محدّد يُحفظ في القالب", fixed.reciter_mode === "fixed" && fixed.reciter === valid, JSON.stringify(fixed));
+  chk(hasReciters ? "قارئ محدّد يُحفظ في القالب" : "كتالوج القرّاء المرخّصين فاضي ⇒ رجوع للتدوير",
+    hasReciters ? (fixed.reciter_mode === "fixed" && fixed.reciter === valid) : (fixed.reciter_mode === "rotate" && fixed.reciter === ""),
+    JSON.stringify(fixed));
   const bad = A.parseTemplate({ reciter_mode: "fixed", reciter: "not-a-reciter" });
   chk("قارئ غير معروف ⇒ رجوع للتدوير", bad.reciter_mode === "rotate" && bad.reciter === "", JSON.stringify(bad));
   reset();
@@ -126,18 +131,8 @@ const reset = () => { sql.length = 0; restCalls.length = 0; rowsFor = () => []; 
   chk("مسار الحفظ يقبل reciter_mode/reciter مع التحقق",
     /wantFixed = templateInput\.reciter_mode === "fixed" && RECITERS\.some/.test(apiSrc) && /reciter: wantFixed \? reciterId : ""/.test(apiSrc), "api/autopilot.js");
 
-  /* 9) اللوحة الجديدة تعرض كل ما يحتاجه المستخدم ليفهم ويعمل بنفسه */
-  const ui = fs.readFileSync(path.join(ROOT, "public", "js", "publish.js"), "utf8");
-  const html = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
-  const need = ["acctStateLabel", "acctEnabled", "acctSteps", "acctKpis", "acctNextRun", "selContentMode", "acctReciter", "selBackground"];
-  const miss = need.filter((id) => !html.includes(`id="${id}"`) && !ui.includes(`id="${id}"`) && !ui.includes(`"${id}"`));
-  chk("كل عناصر التصميم الجديد موجودة في الماركب أو الرسم", miss.length === 0, miss.join(", "));
-  chk("مفتاح التشغيل يستدعي الحفظ فورًا (بلا زر منفصل)", /t\.id !== "acctEnabled"[\s\S]{0,600}this\.api\("set_enabled"/.test(ui), "publish.js");
-  chk("مستمع واحد مفوَّض (لا تكرار مستمعات بعد كل رسم)", /if \(this\._wired\) return;/.test(ui) && /root\.addEventListener\("click"/.test(ui));
-
-  /* 10) الشارة الجديدة للنسخ */
-  chk("نسخة الواجهة مرفوعة في الماركب والكاش",
-    /publish\.js\?v=64/.test(html) && /qr-v92/.test(fs.readFileSync(path.join(ROOT, "public", "sw.js"), "utf8")), "sw/index");
+  /* 9+10) لوحة الحساب وpublish.js اتشالوا بقرار (8f52a5219 — الموقع أداة في المتصفح).
+   * الاختبارات اللي كانت بتحرسهم اتشالت معاهم: الملف مش موجود، فالاختبار كان بيسقط على ENOENT مش على عيب. */
 
   console.log(errs.length ? `ERRORS ${errs.length}` : `ALL OK (${pass} checks)`);
   if (errs.length) console.log(errs.map((e) => " - " + e).join("\n"));

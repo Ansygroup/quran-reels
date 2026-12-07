@@ -49,7 +49,12 @@ const articleDirs = fs.readdirSync(path.join(PUBLIC, "articles"), { withFileType
   .map((e) => e.name);
 const listed = new Set(urls.map((u) => decodeURIComponent(u.replace(/^https?:\/\/[^/]+/, "")).replace(/^\/|\/$/g, "")));
 const listedArticles = articleDirs.filter((d) => listed.has(`articles/${d}`));
-chk(`المقالات المُنتقاة فقط مُدرجة (${listedArticles.length} من ${articleDirs.length}؛ الباقي noindex)`, listedArticles.length === 300, "العدد: " + listedArticles.length);
+const KEEP_SET = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "keep-articles.json"), "utf8")));
+const keepMissing = articleDirs.filter((d) => KEEP_SET.has(d) && !listed.has(`articles/${d}`));
+const oldListed = listedArticles.filter((d) => !KEEP_SET.has(d));
+chk(`كل مقال مفهرس مدرج، ومفيش مقال قديم في السايت ماب (${listedArticles.length} من ${articleDirs.length}؛ الباقي noindex)`,
+  keepMissing.length === 0 && oldListed.length === 0,
+  "ناقص: " + keepMissing.slice(0, 3).join(",") + " · قديم مدرج: " + oldListed.slice(0, 3).join(","));
 
 /* 4) الأرقام المعلنة تطابق المخزون */
 const homepage = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8");
