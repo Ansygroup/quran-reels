@@ -91,7 +91,7 @@ function renderBlocks(blocks) {
     else if (b.t === "ul") out.push("<ul>" + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ul>");
     else if (b.t === "ol") out.push("<ol>" + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ol>");
     else if (b.t === "steps") out.push('<ol class="ed-steps">' + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ol>");
-    else if (b.t === "callout") out.push('<div class="ed-callout' + (b.kind === "tip" ? " tip" : "") + '"><h3>' + (b.title || "") + "</h3><p>" + b.x + "</p></div>");
+    else if (b.t === "callout") out.push('<div class="ed-callout' + (b.kind === "tip" ? " tip" : "") + '">' + (b.title ? "<h3>" + b.title + "</h3>" : "") + "<p>" + b.x + "</p></div>");
     else if (b.t === "quote") out.push('<blockquote class="ed-quote"><p>' + b.text + "</p>" + (b.cite ? "<cite>" + b.cite + "</cite>" : "") + "</blockquote>");
     else if (b.t === "table") {
       out.push('<div class="ed-table"><table>' + (b.caption ? "<caption>" + b.caption + "</caption>" : "") +
