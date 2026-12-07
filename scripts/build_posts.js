@@ -22,6 +22,12 @@ const PUB_ISO = "2026-10-30T09:00:00+02:00";
 const CLUSTERS = ["video", "reciters", "prayer", "hifz", "azkar", "seasons", "family", "publishing"];
 const TITLE_SUFFIX_RE = /\s*\|\s*قرآن ريلز$/;
 
+/* — الاستثناء الوحيد للفهرسة: نفس ملف public/keep-articles.json الذي يقرأه الوركر
+ *   وbuild_sitemap وapply_noindex. أي slug خارج القائمة يُبنى بـnoindex,follow
+ *   حتى لا تعود مشكلة أدسنس التي جاءت من صفحات القوالب. — */
+const KEEP = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "keep-articles.json"), "utf8")));
+const robotsFor = (slug) => (KEEP.has(slug) ? "index, follow" : "noindex, follow");
+
 /* — تحميل 19,500 من المحرك — */
 const OUT_DIR = path.join(__dirname, "..", "posts", "out");
 const NEW = [];
@@ -157,11 +163,16 @@ const HEADER = `<div class="topbar">☽ صدقة جارية على نبيّنا 
   </div>
 </header>`;
 
+/* — سطور الاعتماد (نفس نص الموقع) — كانت تُضاف بتمريرة خارجية، صارت هنا — */
+const ATTRIB = `<p class="muted" style="font-size:.8rem;margin:14px 0 0" dir="auto">التلاوات: <a href="https://archive.org/details/@ahmedhegazy2997" rel="noopener" target="_blank" style="color:var(--gold-3)">تطبيق ذكر الهدى (Dhikr Al-Huda App)</a> — <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" style="color:var(--gold-3)">رخصة CC BY 4.0</a></p>
+<p class="muted" style="font-size:.8rem;margin:4px 0 0" dir="ltr">Recitations: <a href="https://archive.org/details/@ahmedhegazy2997" rel="noopener" target="_blank" style="color:var(--gold-3)">Dhikr Al-Huda App</a> — <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" style="color:var(--gold-3)">CC BY 4.0</a></p>`;
+
 const FOOTER = `<footer class="footer" style="margin-top:30px">
   <div class="container foot-bottom">
     ${FOOT}
     <span>﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾</span>
   </div>
+${ATTRIB}
 </footer>`;
 
 const wordsOf = (s) => (s.replace(/<[^>]+>/g, " ").match(/[؀-ۿA-Za-z]+/g) || []).length;
@@ -328,7 +339,7 @@ function articlePage(spec, idx) {
 <title>${spec.title}</title>
 <meta name="description" content="${spec.desc}">
 <meta name="keywords" content="${spec.kw}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${robotsFor(spec.slug)}">
 <link rel="canonical" href="${loc}">
 ${AR2EN.has(spec.slug) ? `<link rel="alternate" hreflang="ar" href="${loc}">\n<link rel="alternate" hreflang="en" href="${ORIGIN}/en/articles/${AR2EN.get(spec.slug)}/">` : ""}
 <meta name="google-site-verification" content="${VERIF}">
