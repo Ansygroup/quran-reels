@@ -4,8 +4,10 @@ import KEEP_ARTICLES_JSON from "../public/keep-articles.json";
 // Ported: /proxy (allow-listed CORS proxy with Range support), /api/ip, /api/app-config.
 // Not ported (need secrets, headless Chrome or cron): /api/gw, /api/autopilot, /api/oauth, /api/social,
 // /api/publish, /api/contact, /api/mcp. They answer 503 so the site degrades cleanly.
+/* archive.org hosts the recitation catalogue (Dhikr Al-Huda App, CC BY 4.0) and
+   redirects downloads to ia*/dn* nodes, so the whole .archive.org tree is allowed. */
 const ALLOWED_HOSTS = new Set([
-  "everyayah.com", "www.everyayah.com", "api.alquran.cloud", "cdn.jsdelivr.net", "raw.githubusercontent.com",
+  "archive.org", "www.archive.org", "everyayah.com", "www.everyayah.com", "api.alquran.cloud", "cdn.jsdelivr.net", "raw.githubusercontent.com",
   "qurango.net", "overpass-api.de", "overpass.osm.ch", "overpass.kumi.systems", "lz4.overpass-api.de",
   "api.aladhan.com", "nominatim.openstreetmap.org",
 ]);
@@ -20,7 +22,13 @@ function limited(ip) {
 }
 const text = (status, body, extra) => new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-store", ...(extra || {}) } });
 const json = (status, obj, cache) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": cache || "no-store" } });
-const okHost = (u) => (u.protocol === "http:" || u.protocol === "https:") && ALLOWED_HOSTS.has(u.hostname.toLowerCase());
+const okHost = (u) => {
+  if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+  const h = u.hostname.toLowerCase();
+  return ALLOWED_HOSTS.has(h) || h === "archive.org" || h.endsWith(".archive.org");
+};
+/* A full-surah m4a is far bigger than the 25 MB cap that suits page assets. */
+const maxBytesFor = (u) => (/^(.+\.)?archive\.org$/i.test(u.hostname) ? 96 * 1024 * 1024 : MAX_BYTES);
 
 async function proxy(request, url) {
   if (request.method !== "GET" && request.method !== "HEAD") return text(405, "method not allowed", { allow: "GET, HEAD" });
@@ -45,7 +53,7 @@ async function proxy(request, url) {
   }
   if (!r || (!r.ok && r.status !== 206)) return text(502, "upstream error: status " + (r ? r.status : "none"));
   const len = parseInt(r.headers.get("content-length") || "0", 10);
-  if (len > MAX_BYTES) return text(413, "response too large");
+  if (len > maxBytesFor(tp)) return text(413, "response too large");
   let type = r.headers.get("content-type") || "application/octet-stream";
   if (type.startsWith("text/html") && !type.includes("charset")) type += "; charset=utf-8";
   const h = new Headers({ "content-type": type, "access-control-allow-origin": "*", "accept-ranges": "bytes" });
