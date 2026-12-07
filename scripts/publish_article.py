@@ -156,6 +156,9 @@ def main():
         path, st, words, art.count("<h2"), art.count("<h3"), len(re.findall(r"<a ", art)),
         (re.search(r'name="robots" content="([^"]+)"', s) or [None, "none"])[1] if re.search(r'name="robots"', s) else "none",
         (re.search(r"<html[^>]*>", s) or ["?"])[0]))
+    # الـhrefs بالحرف — الاقتباس المفرد والزوجي الاتنين، عشان مايتقريش غلط
+    body_links = re.findall(r"<a\s[^>]*href=[\"']([^\"']+)[\"']", art)
+    print("IN-BODY HREFS " + str(len(body_links)) + ": " + " ".join(body_links))
     for img in ["/img/articles/%s.jpg" % slug, "/img/articles/%s-og.jpg" % slug]:
         statuses = []
         for _ in range(5):
