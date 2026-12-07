@@ -5,6 +5,13 @@ const path = require("path");
 const SITE = "https://quranreels.chatora.us.ci";
 const OUT = path.join(__dirname, "..", "public");
 const SPECS = require("../posts/en.js");
+/* — الفهرس الإنجليزي يعرض المقالات المفهرسة فقط (نفس keep-articles.json) — */
+const KEEP = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "keep-articles.json"), "utf8")));
+const EN_SPECS = fs.readdirSync(path.join(__dirname, "..", "content", "articles"))
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "articles", f), "utf8")); } catch { return null; } })
+  .filter((a) => a && a.slug && a.lang === "en" && KEEP.has(a.slug))
+  .map((a) => ({ slug: a.slug, title: a.title, short: a.cardTitle || a.title, desc: a.cardNote || a.desc || "" }));
 /* كمل#22: resolve {t} placeholders before render (html + JSON-LD) */
 for (const s of SPECS) {
   const T = s.short || "Quran Reels";
@@ -149,15 +156,15 @@ function hubPage(){
       {"@type":"ListItem","position":1,"name":"Home","item":`${SITE}/en/`},
       {"@type":"ListItem","position":2,"name":"Library","item":url}]}
   ]}).replace(/</g,"\\u003c");
-  const head = `<title>Quran Reels Library — ${SPECS.length} Guides in English</title>
-<meta name="description" content="Practical English guides on Quran videos, recitation, prayer times and publishing: ${SPECS.length} complete guides from Quran Reels.">
+  const head = `<title>Quran Reels Library — ${EN_SPECS.length} Guides in English</title>
+<meta name="description" content="Practical English guides on Quran videos, recitation, prayer times and publishing: ${EN_SPECS.length} complete guides from Quran Reels.">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="ar" href="${SITE}/articles/">
 <link rel="alternate" hreflang="en" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${SITE}/articles/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quran Reels Library — Guides in English">
-<meta property="og:description" content="${SPECS.length} practical English guides on Quran videos, recitation and publishing.">
+<meta property="og:description" content="${EN_SPECS.length} practical English guides on Quran videos, recitation and publishing.">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Quran Reels">
 <meta property="og:image" content="${SITE}/img/og-cover.jpg">
@@ -171,7 +178,7 @@ function hubPage(){
 <link rel="preload" href="/css/style.css" as="style">
 <script type="application/ld+json">${ld}</script>
 ${HEAD_EXTRA}`;
-  const cards = SPECS.map((s,i)=>`<li class="hub-card"><a href="/en/articles/${s.slug}/" title="${esc(s.title)}"><img src="${ogImg(s)}" alt="${esc(s.short)}" width="640" height="360" loading="lazy" decoding="async"><div class="hub-body"><span class="hub-tag">Guide ${i+1}</span><h3>${esc(s.short)}</h3><p>${esc(s.desc.slice(0,140))}…</p></div></a></li>`).join("\n");
+  const cards = EN_SPECS.map((s,i)=>`<li class="hub-card"><a href="/en/articles/${s.slug}/" title="${esc(s.title)}"><img src="${ogImg(s)}" alt="${esc(s.short)}" width="640" height="360" loading="lazy" decoding="async"><div class="hub-body"><span class="hub-tag">Guide ${i+1}</span><h3>${esc(s.short)}</h3><p>${esc(s.desc.slice(0,140))}…</p></div></a></li>`).join("\n");
   const FOOT = `${GENERATED}<footer class="foot" role="contentinfo">
   <div class="foot-grid">
     <nav aria-label="Footer">
