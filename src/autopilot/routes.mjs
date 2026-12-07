@@ -175,6 +175,14 @@ async function autopilotApi(request, env, url) {
     return json(200, { settings: out.settings });
   }
 
+  if (body.action === "delete_all") {
+    /* Self-serve deletion behind the privacy promise: needs an explicit confirmation
+     * string so a stray click cannot wipe a user's library. */
+    if (body.confirm !== "DELETE") return json(400, { error: 'للتأكيد اكتب confirm:"DELETE"' });
+    const out = await S.purgeUser(env, uid);
+    return json(200, { ok: true, ...out });
+  }
+
   if (body.action === "disconnect") {
     await S.dropConnection(env.KV, uid);
     await S.forceSettings(env.KV, uid, { enabled: false });
@@ -385,6 +393,16 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         await S.notify(env.KV, uid, { kind: "failed", slot: due.key, text: `فشل رفع الفيديو: ${message}` });
         summary.failed++;
       }
+    }
+  }
+
+  /* Retention runs once a day (first cron pass after 03:00 UTC). */
+  if (now.getUTCHours() === 3) {
+    const flag = `ap:retention:${now.toISOString().slice(0, 10)}`;
+    if (!(await env.KV.get(flag))) {
+      await env.KV.put(flag, "1", { expirationTtl: 60 * 60 * 48 });
+      try { summary.retention = await S.retentionSweep(env, now); }
+      catch (e) { summary.retention_error = String(e && e.message || e).slice(0, 120); }
     }
   }
 

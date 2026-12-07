@@ -4,9 +4,10 @@ import * as S from "../src/autopilot/store.mjs";
 
 class FakeKV {
   constructor() { this.map = new Map(); }
-  async get(k) { return this.map.has(k) ? this.map.get(k) : null; }
-  async put(k, v) { this.map.set(k, String(v)); }
-  async delete(k) { this.map.delete(k); }
+  #key(k) { if (typeof k !== "string") throw new Error(`KV key must be a string, got ${typeof k}`); return k; }
+  async get(k) { k = this.#key(k); return this.map.has(k) ? this.map.get(k) : null; }
+  async put(k, v) { this.map.set(this.#key(k), String(v)); }
+  async delete(k) { this.map.delete(this.#key(k)); }
 }
 
 test("the library drains oldest first and never repeats a used video", async () => {

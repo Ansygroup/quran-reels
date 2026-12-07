@@ -10,6 +10,7 @@ import { normalizeSettings } from "./schedule.mjs";
 
 export const K = {
   index: "ap:index",
+  users: "ap:users",
   conn: uid => `yt:conn:${uid}`,
   settings: uid => `ap:set:${uid}`,
   library: uid => `ap:lib:${uid}`,
@@ -50,8 +51,36 @@ export async function removeFromIndex(kv, uid) {
   if (list.includes(uid)) await putJson(kv, K.index, list.filter(x => x !== uid));
 }
 
+/** Every user who has ever stored data, including ones who later disabled autopilot. */
+export async function listUsers(kv) {
+  const list = await getJson(kv, K.users, []);
+  return Array.isArray(list) ? list : [];
+}
+
+export async function addToUsers(kv, uid) {
+  const list = await listUsers(kv);
+  if (!list.includes(uid)) await putJson(kv, K.users, [...list, uid]);
+}
+
+export async function removeFromUsers(kv, uid) {
+  const list = await listUsers(kv);
+  if (list.includes(uid)) await putJson(kv, K.users, list.filter(x => x !== uid));
+}
+
+/** KV list() with pagination, used for prefix sweeps (slot logs). */
+export async function listKeys(kv, prefix) {
+  const names = [];
+  let cursor;
+  do {
+    const page = await kv.list({ prefix, cursor });
+    for (const k of page.keys || []) names.push(k.name);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return names;
+}
+
 export async function getSettings(kv, uid) {
-  const stored = await getJson(kv, K.settings, null);
+  const stored = await getJson(kv, K.settings(uid), null);
   const settings = normalizeSettings(stored || {});
   return { ...settings, revision: stored?.revision || null, updated_at: stored?.updated_at || null };
 }
@@ -64,7 +93,7 @@ export async function saveSettings(kv, uid, patch, expectedRevision) {
   }
   const merged = normalizeSettings({ ...current, ...patch });
   const next = { ...merged, revision: newRevision(), updated_at: new Date().toISOString() };
-  await putJson(kv, K.settings, next);
+  await putJson(kv, K.settings(uid), next);
   if (next.enabled) await addToIndex(kv, uid);
   else await removeFromIndex(kv, uid);
   return { ok: true, settings: next };
@@ -78,18 +107,19 @@ export async function forceSettings(kv, uid, patch) {
   const current = await getSettings(kv, uid);
   const merged = normalizeSettings({ ...current, ...patch });
   const next = { ...merged, revision: newRevision(), updated_at: new Date().toISOString() };
-  await putJson(kv, K.settings, next);
+  await putJson(kv, K.settings(uid), next);
   if (next.enabled) await addToIndex(kv, uid);
   else await removeFromIndex(kv, uid);
   return next;
 }
 
 export async function getConnection(kv, uid) {
-  return getJson(kv, K.conn, null);
+  return getJson(kv, K.conn(uid), null);
 }
 
 export async function saveConnection(kv, uid, conn) {
-  await putJson(kv, K.conn, conn);
+  await putJson(kv, K.conn(uid), conn);
+  await addToUsers(kv, uid);
   return conn;
 }
 
@@ -99,7 +129,7 @@ export async function dropConnection(kv, uid) {
 }
 
 export async function getLibrary(kv, uid) {
-  const list = await getJson(kv, K.library, []);
+  const list = await getJson(kv, K.library(uid), []);
   return Array.isArray(list) ? list : [];
 }
 
@@ -119,7 +149,8 @@ export async function addToLibrary(kv, uid, item) {
   };
   if (!entry.r2_key) throw new Error("r2_key مطلوب");
   const next = [entry, ...list].slice(0, MAX_LIBRARY);
-  await putJson(kv, K.library, next);
+  await putJson(kv, K.library(uid), next);
+  await addToUsers(kv, uid);
   return entry;
 }
 
@@ -132,7 +163,7 @@ export function pickNextVideo(list) {
 export async function markVideoUsed(kv, uid, videoId, usedAt = new Date().toISOString()) {
   const list = await getLibrary(kv, uid);
   const next = list.map(v => (v.id === videoId ? { ...v, used_at: usedAt } : v));
-  await putJson(kv, K.library, next);
+  await putJson(kv, K.library(uid), next);
   return next;
 }
 
@@ -157,17 +188,73 @@ export async function putSlot(kv, uid, slotKey, record) {
   const map = await getDaySlots(kv, uid, day);
   map[hour] = { ...record, slot: slotKey, updated_at: new Date().toISOString() };
   await putJson(kv, K.slot(uid, day), map);
+  await addToUsers(kv, uid); // so the retention sweep can find this user's slot logs
+
   return map[hour];
 }
 
 export async function notify(kv, uid, entry) {
-  const list = await getJson(kv, K.notif, []);
+  const list = await getJson(kv, K.notif(uid), []);
   const next = [{ at: new Date().toISOString(), ...entry }, ...(Array.isArray(list) ? list : [])].slice(0, MAX_NOTIFICATIONS);
-  await putJson(kv, K.notif, next);
+  await putJson(kv, K.notif(uid), next);
   return next;
 }
 
 export async function getNotifications(kv, uid) {
-  const list = await getJson(kv, K.notif, []);
+  const list = await getJson(kv, K.notif(uid), []);
   return Array.isArray(list) ? list : [];
+}
+
+/**
+ * Deletes everything we hold for one user: R2 objects, library, slot logs,
+ * notifications, connection and settings. Used by the self-serve "delete my data"
+ * button, so the promise on the privacy page has a real path behind it.
+ */
+export async function purgeUser(env, uid) {
+  const kv = env.KV;
+  const library = await getLibrary(kv, uid);
+  let objects = 0;
+  for (const v of library) {
+    if (!v.r2_key) continue;
+    try { await env.VIDEOS.delete(v.r2_key); objects++; } catch { /* object may be gone */ }
+  }
+  const slotKeys = await listKeys(kv, `ap:slots:${uid}:`);
+  for (const k of slotKeys) await kv.delete(k);
+  await kv.delete(K.library(uid));
+  await kv.delete(K.notif(uid));
+  await kv.delete(K.conn(uid));
+  await kv.delete(K.settings(uid));
+  await removeFromIndex(kv, uid);
+  await removeFromUsers(kv, uid);
+  return { videos: library.length, objects, slotDays: slotKeys.length };
+}
+
+/**
+ * Enforces the retention the privacy page states: library videos are removed from
+ * storage 30 days after they were published, and slot logs older than 12 months are
+ * deleted. Safe to run repeatedly.
+ */
+export async function retentionSweep(env, now = new Date(), { videoTtlDays = 30, logTtlDays = 365 } = {}) {
+  const kv = env.KV;
+  const out = { users: 0, objects: 0, slotDays: 0 };
+  const cutoff = now.getTime() - videoTtlDays * 86400000;
+  const logCutoff = new Date(now.getTime() - logTtlDays * 86400000).toISOString().slice(0, 10);
+  for (const uid of await listUsers(kv)) {
+    out.users++;
+    const library = await getLibrary(kv, uid);
+    const kept = [];
+    let changed = false;
+    for (const v of library) {
+      if (v.used_at && Date.parse(v.used_at) < cutoff) {
+        try { await env.VIDEOS.delete(v.r2_key); out.objects++; } catch { /* ignore */ }
+        changed = true;
+      } else kept.push(v);
+    }
+    if (changed) await putJson(kv, K.library(uid), kept);
+    for (const key of await listKeys(kv, `ap:slots:${uid}:`)) {
+      const day = key.slice(`ap:slots:${uid}:`.length);
+      if (day < logCutoff) { await kv.delete(key); out.slotDays++; }
+    }
+  }
+  return out;
 }

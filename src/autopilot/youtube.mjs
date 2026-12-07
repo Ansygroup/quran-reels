@@ -102,7 +102,9 @@ export async function refreshAccessToken({ refreshToken, clientId, clientSecret,
 }
 
 export async function fetchChannel({ accessToken, fetchImpl = fetch }) {
-  const u = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true";
+  /* fields=items(id,snippet/title) so the request returns the channel id and title
+   * and nothing else — the privacy page claims exactly that. */
+  const u = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true&fields=items(id,snippet/title)";
   const r = await fetchImpl(u, { headers: { authorization: `Bearer ${accessToken}` } });
   if (!r.ok) throw new UploadError("auth", `قراءة القناة فشلت (${r.status})`, { phase: "meta", status: r.status });
   const j = await r.json();

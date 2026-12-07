@@ -102,3 +102,17 @@ test("a 200 with no video id is not treated as success", async () => {
     (e) => e.kind === "unknown",
   );
 });
+
+test("the channel read asks for the id and title only", async () => {
+  const calls = [];
+  const impl = async (url) => {
+    calls.push(String(url));
+    return new Response(JSON.stringify({ items: [{ id: "c1", snippet: { title: "قناة" } }] }), { status: 200 });
+  };
+  const { fetchChannel } = await import("../src/autopilot/youtube.mjs");
+  const out = await fetchChannel({ accessToken: "at", fetchImpl: impl });
+  assert.equal(out.id, "c1");
+  assert.equal(out.title, "قناة");
+  assert.ok(calls[0].includes("fields=items(id,snippet/title)"), calls[0]);
+  assert.ok(calls[0].includes("mine=true"));
+});

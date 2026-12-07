@@ -39,6 +39,7 @@ const T = {
   tagsField: "وسوم (#quran #shorts)",
   send: "أضف للمكتبة",
   disconnect: "فصل القناة",
+  purge: "حذف بياناتي",
   loginFirst: "سجّل الدخول الأول عشان تستخدم الأتمتة.",
   ok: "تم",
 };
@@ -136,6 +137,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         <div class="lp-cta" style="margin:12px 0">
           <button class="btn btn-em" data-act="toggle">${esc(settings.enabled ? T.disable : T.enable)}</button>
           <button class="btn btn-em" data-act="disconnect">${esc(T.disconnect)}</button>
+          <button class="btn btn-em" data-act="purge">${esc(T.purge)}</button>
         </div>
         <label>${esc(T.perDay)}
           <select data-field="per_day">
@@ -205,6 +207,13 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       if (!confirm("فصل القناة هيوقف النشر التلقائي فورًا. نكمل؟")) return;
       try {
         await call("/autopilot", { method: "POST", token: await getToken(), body: { action: "disconnect" } });
+        await render();
+      } catch (e) { alert(e.message); }
+    });
+    body.querySelector('[data-act="purge"]')?.addEventListener("click", async () => {
+      if (!confirm("ده هيمسح فيديوهاتك من التخزين وسجل النشر والإعدادات وربط القناة نهائيًا. نكمل؟")) return;
+      try {
+        await call("/autopilot", { method: "POST", token: await getToken(), body: { action: "delete_all", confirm: "DELETE" } });
         await render();
       } catch (e) { alert(e.message); }
     });
