@@ -33,7 +33,7 @@
   --grad-gold:linear-gradient(135deg,#f7e6b0,#d4af37 55%,#b8912b);
   --grad-em:linear-gradient(135deg,#2dd4a0,#0e9f6e);
   --font-ui:'Tajawal',system-ui,'Segoe UI',sans-serif;
-  --font-quran:'AmiriQuran','Amiri','Scheherazade',serif;
+  --font-quran:'Scheherazade','AmiriQuran','Amiri',serif;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}

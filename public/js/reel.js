@@ -572,14 +572,14 @@ class ReelRenderer {
     let size = basePx;
     const min = basePx * 0.4;
     while (size > min) {
-      const font = `${size}px AmiriQuran, Amiri, serif`;
+      const font = `${size}px Scheherazade, AmiriQuran, Amiri, serif`;
       const { lines } = this._wrap(text, font, maxW);
       const lh = size * 2.35;
       const widest = lines.reduce((m, ln) => Math.max(m, this.ctx.measureText(ln).width), 0);
       if (lines.length * lh <= maxH && widest * 1.06 <= maxW) return { lines, size, lh };
       size *= 0.92;
     }
-    const font = `${min}px AmiriQuran, Amiri, serif`;
+    const font = `${min}px Scheherazade, AmiriQuran, Amiri, serif`;
     const { lines } = this._wrap(text, font, maxW);
     return { lines, size: min, lh: min * 2.3 };
   }
@@ -617,7 +617,7 @@ class ReelRenderer {
       const dur = (typeof AyahPlayer !== "undefined" && AyahPlayer.ayahDuration) ? AyahPlayer.ayahDuration(st.index) : 0;
       if (dur > 0) cur = this._wordIndex(words, st.ayahElapsed / dur);
     }
-    c.font = `${fit.size}px AmiriQuran, Amiri, serif`;
+    c.font = `${fit.size}px Scheherazade, AmiriQuran, Amiri, serif`;
     const spaceW = c.measureText(" ").width;
     const byLine = fit.lines.map(() => []);
     words.forEach((w, i) => { const li = lineOf[i]; if (li != null) byLine[li].push(i); });
@@ -789,7 +789,7 @@ class ReelRenderer {
       c.shadowColor = "rgba(0,0,0,0.5)"; c.shadowBlur = 10 * S;
     }
     const startY = cardY + 75 * S + fit.lh / 2;
-    c.font = `${fit.size}px AmiriQuran, Amiri, serif`;
+    c.font = `${fit.size}px Scheherazade, AmiriQuran, Amiri, serif`;
     if (st.style === "word") {
       // كلمة-بكلمة (كمل#14): إبراز الكلمة الحالية داخل الآية متزامنًا مع التلاوة
       this._drawWords(c, text, fit, maxTextW, W, startY, st, S, ACC);
@@ -806,7 +806,7 @@ class ReelRenderer {
        لليسار فنهاية السطر على الشمال) — كانت بتطلع لوحدها تحت النص. */
     const lastY = startY + (fit.lines.length - 1) * fit.lh;
     const lastLine = fit.lines[fit.lines.length - 1] || "";
-    c.font = `${fit.size}px AmiriQuran, Amiri, serif`;
+    c.font = `${fit.size}px Scheherazade, AmiriQuran, Amiri, serif`;
     const lw = c.measureText(lastLine).width;
     const mx = W / 2 - lw / 2 - numR - 12 * S;
     const numY = lastY;
