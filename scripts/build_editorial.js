@@ -1,0 +1,219 @@
+"use strict";
+/* build_editorial.js — يبني صفحات الـ٤٠ مقالًا التحريرية من content/articles/*.json
+   عربي → public/articles/<slug>/index.html · إنجليزي → public/en/articles/<slug>/index.html
+   لا يلمس أي صفحة قديمة. التشغيل: node scripts/build_editorial.js [slug] */
+const fs = require("fs");
+const path = require("path");
+const { hdrNav } = require("./site_nav.js");
+
+const ROOT = path.join(__dirname, "..");
+const PUBLIC = path.join(ROOT, "public");
+const CONTENT = path.join(ROOT, "content", "articles");
+const ORIGIN = "https://quranreels.chatora.us.ci";
+const VERIF = "IHmoe5QFrC77PbZdh2O0MeZFLIKwg-saA50td32AcQo";
+const ICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026A16%2016%200%201%201%2044%2014z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const words = (s) => (strip(s).match(/[A-Za-z0-9\u0621-\u064A\u0600-\u06FF]+/g) || []).length;
+
+function loadAll() {
+  if (!fs.existsSync(CONTENT)) return [];
+  return fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).map((f) => {
+    const p = path.join(CONTENT, f);
+    const a = JSON.parse(fs.readFileSync(p, "utf8"));
+    a.__file = p;
+    return a;
+  });
+}
+
+const L = {
+  ar: {
+    dir: "rtl", htmlLang: "ar", site: "قرآن ريلز", lib: "مكتبة المقالات",
+    home: "الرئيسية", library: "المكتبة", toc: "في هذا المقال", faq: "الأسئلة الشائعة",
+    refs: "المراجع", related: "مقالات ذات صلة", read: "دقائق قراءة", by: "بقلم",
+    updated: "آخر تحديث", ctaBtn: "ابدأ الآن", more: "كل المقالات",
+  },
+  en: {
+    dir: "ltr", htmlLang: "en", site: "Quran Reels", lib: "Articles",
+    home: "Home", library: "Articles", toc: "In this article", faq: "FAQ",
+    refs: "References", related: "Related articles", read: "min read", by: "By",
+    updated: "Updated", ctaBtn: "Start now", more: "All articles",
+  },
+};
+
+const LOGO_AR = '<span class="brand-logo"><svg viewBox="0 0 64 64" fill="none"><path d="M46 10a22 22 0 1 0 7 30A17.5 17.5 0 1 1 46 10z" fill="#1d1403"/><circle cx="49" cy="19" r="3.4" fill="#1d1403"/></svg></span>';
+
+function header(lang) {
+  const t = L[lang];
+  if (lang === "en") {
+    return '<header class="hdr"><div class="container header-in"><a class="brand" href="/en/"><img src="/img/icon-192.png" width="110" height="110" alt="Quran Reels" decoding="async"></a>' +
+      '<nav class="hdr-nav" aria-label="Site"><a href="/en/quran-video-maker/">Video maker</a><a href="/en/tools/">Tools</a><a href="/en/articles/">Articles</a></nav>' +
+      '<a class="btn btn-em" href="/en/quran-video-maker/">Make a video</a></div></header>';
+  }
+  return '<header class="hdr"><div class="container header-in"><a class="brand" href="/">' + LOGO_AR + '<span>' + t.site + '<small>' + t.lib + '</small></span></a>' +
+    hdrNav("ar") + '<a class="btn btn-em" href="/#/">🎬 ابدأ الآن</a></div></header>';
+}
+
+function footer(lang) {
+  const t = L[lang];
+  const links = lang === "en"
+    ? '<a href="/en/">Home</a> · <a href="/en/quran-video-maker/">Video maker</a> · <a href="/en/articles/">Articles</a> · <a href="/en/tools/">Tools</a>'
+    : '<a href="/">الصفحة الرئيسية</a> · <a href="/ar/quran-video-maker/">صانع الفيديو</a> · <a href="/articles/">المكتبة</a> · <a href="/ar/islamic-tools/">الأدوات</a>';
+  return '<footer class="footer" style="margin-top:40px"><div class="container foot-bottom"><span>© 2026 ' + t.site + ' — ' + links + '</span></div></footer>';
+}
+
+function renderBlocks(blocks) {
+  const out = [], toc = [];
+  for (const b of blocks) {
+    if (b.t === "h2") {
+      const id = "s" + (toc.length + 1);
+      toc.push([id, b.x]);
+      out.push('<h2 id="' + id + '">' + b.x + "</h2>");
+    } else if (b.t === "h3") out.push("<h3>" + b.x + "</h3>");
+    else if (b.t === "p") out.push("<p>" + b.x + "</p>");
+    else if (b.t === "lead") out.push('<p class="ed-lead">' + b.x + "</p>");
+    else if (b.t === "ul") out.push("<ul>" + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ul>");
+    else if (b.t === "ol") out.push("<ol>" + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ol>");
+    else if (b.t === "steps") out.push('<ol class="ed-steps">' + b.items.map((x) => "<li>" + x + "</li>").join("") + "</ol>");
+    else if (b.t === "callout") out.push('<div class="ed-callout' + (b.kind === "tip" ? " tip" : "") + '"><h3>' + (b.title || "") + "</h3><p>" + b.x + "</p></div>");
+    else if (b.t === "quote") out.push('<blockquote class="ed-quote"><p>' + b.text + "</p>" + (b.cite ? "<cite>" + b.cite + "</cite>" : "") + "</blockquote>");
+    else if (b.t === "table") {
+      out.push('<div class="ed-table"><table>' + (b.caption ? "<caption>" + b.caption + "</caption>" : "") +
+        "<thead><tr>" + b.head.map((h) => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>" +
+        b.rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("") +
+        "</tbody></table></div>");
+    } else if (b.t === "figure") out.push('<figure class="ed-figure"><img src="' + b.src + '" alt="' + esc(b.alt || "") + '" loading="lazy" decoding="async">' + (b.caption ? "<figcaption>" + b.caption + "</figcaption>" : "") + "</figure>");
+    else if (b.t === "hr") out.push("<hr>");
+    else throw new Error("unknown block type: " + b.t);
+  }
+  return { html: out.join("\n"), toc };
+}
+
+function ldJson(a, loc, img, readMin, wc) {
+  const art = {
+    "@context": "https://schema.org", "@type": "Article",
+    headline: a.h1, description: a.desc, image: [ORIGIN + img],
+    datePublished: a.published, dateModified: a.updated || a.published,
+    inLanguage: a.lang, wordCount: wc, timeRequired: "PT" + readMin + "M",
+    keywords: a.kw || "",
+    author: { "@type": "Organization", name: a.lang === "en" ? "Quran Reels" : "قرآن ريلز", url: ORIGIN + (a.lang === "en" ? "/en/" : "/") },
+    publisher: { "@type": "Organization", name: a.lang === "en" ? "Quran Reels" : "قرآن ريلز", logo: { "@type": "ImageObject", url: ORIGIN + "/img/icon-192.png" } },
+    isPartOf: { "@type": "CollectionPage", "@id": ORIGIN + (a.lang === "en" ? "/en/articles/" : "/articles/") },
+    mainEntityOfPage: { "@type": "WebPage", "@id": loc },
+  };
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: a.lang === "en" ? "Home" : "الرئيسية", item: ORIGIN + (a.lang === "en" ? "/en/" : "/") },
+    { "@type": "ListItem", position: 2, name: a.lang === "en" ? "Articles" : "المكتبة", item: ORIGIN + (a.lang === "en" ? "/en/articles/" : "/articles/") },
+    { "@type": "ListItem", position: 3, name: a.h1, item: loc },
+  ];
+  const parts = [
+    JSON.stringify(art),
+    JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }),
+  ];
+  if (a.faq && a.faq.length) {
+    parts.push(JSON.stringify({
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: a.faq.map(([q, x]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(x) } })),
+    }));
+  }
+  return parts.map((p) => '<script type="application/ld+json">' + p.replace(/</g, "\\u003c") + "</script>").join("\n");
+}
+
+function page(a, all) {
+  const lang = a.lang === "en" ? "en" : "ar";
+  const t = L[lang];
+  const base = lang === "en" ? "/en/articles/" : "/articles/";
+  const loc = ORIGIN + base + a.slug + "/";
+  const { html, toc } = renderBlocks(a.blocks);
+  const bodyText = [a.dek, html].join(" ") + " " + (a.faq || []).map((x) => x.join(" ")).join(" ");
+  const wc = words(bodyText);
+  const readMin = Math.max(3, Math.round(wc / (lang === "en" ? 220 : 190)));
+  const img = a.hero.src;
+  const ogImg = a.hero.og || img;
+  const tocHtml = toc.length >= 3
+    ? '<nav class="ed-toc" aria-label="' + t.toc + '"><h2>' + t.toc + "</h2><ol>" + toc.map(([id, x]) => '<li><a href="#' + id + '">' + x + "</a></li>").join("") + "</ol></nav>"
+    : "";
+  const faqHtml = (a.faq && a.faq.length)
+    ? '<section class="ed-faq-sec"><h2 id="faq">' + t.faq + '</h2><div class="ed-faq">' + a.faq.map(([q, x]) => "<details><summary>" + q + "</summary><p>" + x + "</p></details>").join("") + "</div></section>"
+    : "";
+  const refsHtml = (a.refs && a.refs.length)
+    ? '<section class="ed-refs"><h2>' + t.refs + "</h2><ol>" + a.refs.map((r) => "<li>" + r + "</li>").join("") + "</ol></section>"
+    : "";
+  const ctaHtml = a.cta
+    ? '<div class="ed-cta"><p>' + a.cta.text + '</p><a class="btn btn-em" href="' + a.cta.href + '">' + a.cta.label + "</a></div>"
+    : "";
+  const rel = (a.related || []).map((s) => all.find((x) => x.slug === s && x.lang === lang)).filter(Boolean).slice(0, 3);
+  const relHtml = rel.length
+    ? '<section class="ed-related"><h2>' + t.related + "</h2><div class=\"ed-related-grid\">" + rel.map((r) => '<a href="' + base + r.slug + '/">' + r.cardTitle + "<span>" + (r.cardNote || "") + "</span></a>").join("") + "</div></section>"
+    : "";
+  const metaLine = [
+    "<span>" + t.by + " <b>" + (lang === "en" ? "Quran Reels editorial" : "تحرير قرآن ريلز") + "</b></span>",
+    '<span><time datetime="' + a.published + '">' + (a.publishedHuman || a.published) + "</time></span>",
+    "<span>" + readMin + " " + t.read + "</span>",
+    a.updated && a.updated !== a.published ? "<span>" + t.updated + " <time datetime=\"" + a.updated + "\">" + (a.updatedHuman || a.updated) + "</time></span>" : "",
+  ].filter(Boolean).join("");
+
+  return '<!DOCTYPE html>\n<html lang="' + t.htmlLang + '" dir="' + t.dir + '">\n<head>\n<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n' +
+    "<title>" + esc(a.title) + "</title>\n" +
+    '<meta name="description" content="' + esc(a.desc) + '">\n' +
+    '<meta name="keywords" content="' + esc(a.kw || "") + '">\n' +
+    '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
+    '<link rel="canonical" href="' + loc + '">\n' +
+    (a.twin ? '<link rel="alternate" hreflang="ar" href="' + ORIGIN + "/articles/" + a.twin + '/">\n<link rel="alternate" hreflang="en" href="' + ORIGIN + "/en/articles/" + a.twin + '/">\n' : "") +
+    '<meta name="google-site-verification" content="' + VERIF + '">\n' +
+    '<meta property="og:type" content="article">\n' +
+    '<meta property="og:site_name" content="' + t.site + '">\n' +
+    '<meta property="og:locale" content="' + (lang === "en" ? "en_US" : "ar_AR") + '">\n' +
+    '<meta property="og:title" content="' + esc(a.title) + '">\n' +
+    '<meta property="og:description" content="' + esc(a.desc) + '">\n' +
+    '<meta property="og:url" content="' + loc + '">\n' +
+    '<meta property="og:image" content="' + ORIGIN + ogImg + '">\n' +
+    '<meta property="article:published_time" content="' + a.published + '">\n' +
+    '<meta property="article:modified_time" content="' + (a.updated || a.published) + '">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta name="twitter:title" content="' + esc(a.title) + '">\n' +
+    '<meta name="twitter:description" content="' + esc(a.desc) + '">\n' +
+    '<meta name="twitter:image" content="' + ORIGIN + ogImg + '">\n' +
+    '<meta name="theme-color" content="#050f0c">\n' +
+    '<link rel="icon" href="' + ICON + '">\n' +
+    '<link rel="apple-touch-icon" href="/img/icon-192.png?v=2">\n' +
+    '<link rel="stylesheet" href="/css/style.css?v=3">\n' +
+    '<link rel="stylesheet" href="/css/editorial.css?v=1">\n' +
+    ldJson(a, loc, ogImg, readMin, wc) + "\n</head>\n<body>\n" + header(lang) +
+    '<main class="ed-main"><div class="ed-wrap">' +
+    '<nav class="ed-crumb"><a href="' + (lang === "en" ? "/en/" : "/") + '">' + t.home + '</a> ← <a href="' + base + '">' + t.library + "</a> ← " + a.h1 + "</nav>" +
+    '<header class="ed-head">' +
+    (a.kicker ? '<span class="ed-kicker">' + a.kicker + "</span>" : "") +
+    '<h1 class="ed-h1">' + a.h1 + "</h1>" +
+    '<p class="ed-dek">' + a.dek + "</p>" +
+    '<div class="ed-meta">' + metaLine + "</div></header>" +
+    '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="1200" height="1200" fetchpriority="high" decoding="async">' +
+    (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
+    tocHtml +
+    '<article class="ed-body">' + html + "</article>" +
+    faqHtml + ctaHtml + refsHtml + relHtml +
+    "</div></main>" + footer(lang) + "\n</body>\n</html>\n";
+}
+
+function main() {
+  const all = loadAll();
+  const only = process.argv[2];
+  let n = 0;
+  for (const a of all) {
+    if (only && a.slug !== only) continue;
+    const lang = a.lang === "en" ? "en" : "ar";
+    const dir = path.join(PUBLIC, lang === "en" ? "en/articles" : "articles", a.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const html = page(a, all);
+    fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
+    const wc = words([a.dek, renderBlocks(a.blocks).html].join(" "));
+    console.log("✓ " + (lang === "en" ? "/en/articles/" : "/articles/") + a.slug + "/  (" + wc + " كلمة)");
+    n++;
+  }
+  console.log("built " + n + " article page(s)");
+}
+
+if (require.main === module) main();
+module.exports = { page, loadAll };

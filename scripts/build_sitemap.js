@@ -73,9 +73,8 @@ if (fs.existsSync(MAP)) {
 
 /* SEO: only the first ARTICLE_KEEP hand-written articles (articles-index.json order) stay indexable;
    the template-generated rest carry X-Robots-Tag noindex (src/worker.js) and are left out of the sitemap. */
-const ARTICLE_KEEP = 300;
-const articleDirsOnDisk = new Set(fs.readdirSync(path.join(PUBLIC, "articles")));
-const keepArticles = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "articles-index.json"), "utf8")).map((x) => x[0]).filter((s) => articleDirsOnDisk.has(s)).slice(0, ARTICLE_KEEP));
+/* مصدر واحد: نفس ملف public/keep-articles.json الذي يقراه الوركر. */
+const keepArticles = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "keep-articles.json"), "utf8")));
 const pages = walk(PUBLIC).filter(indexable);
 const entries = [];
 for (const file of pages) {

@@ -1,0 +1,110 @@
+{
+  "slug": "quran-video-maker-free-guide",
+  "lang": "en",
+  "kicker": "Choosing a tool",
+  "title": "Quran video maker free: what free actually costs you | Quran Reels",
+  "h1": "Quran video maker free: what free actually costs you",
+  "desc": "Every free Quran video maker is free in a different way. A practical guide to the five limits that decide whether a free tool is worth your channel, and how to test one in ten minutes.",
+  "kw": "quran video maker free, free quran video maker, quran video editor free, quran reels maker",
+  "published": "2026-12-07T14:10:00+02:00",
+  "publishedHuman": "December 7, 2026",
+  "cardTitle": "Quran video maker free",
+  "cardNote": "What the word free really covers",
+  "hero": {
+    "src": "/img/articles/quran-video-maker-free-guide.jpg",
+    "og": "/img/articles/quran-video-maker-free-guide-og.jpg",
+    "alt": "A smartphone clamped in a small desktop tripod beside a clip-on ring light on a wooden desk in a dim room, warm lamp light from one side",
+    "caption": "Free tools rarely fail at the edit. They fail at the export, the licence, or the third video."
+  },
+  "dek": "Search for a Quran video maker and half the results say free. They mean different things: free to try, free with a watermark, free up to three exports, or free because someone else paid for the assets. This guide separates those meanings and gives you five questions that settle the choice before you build anything.",
+  "blocks": [
+    { "t": "p", "x": "A free tool costs you nothing to open. That is the only promise the word makes. Everything after it, the export, the resolution, the music, the licence for the recitation you just dropped into the timeline, is a separate decision that the landing page usually leaves out." },
+    { "t": "p", "x": "This matters more for religious content than for other video. A watermark on a travel clip is annoying. A watermark on a verse is a distraction sitting next to the words people came to read, and a recitation used without permission can take down an account that took a year to build." },
+
+    { "t": "h2", "x": "Three different things people mean by free" },
+    { "t": "p", "x": "When a tool says free, it is usually running one of five business models. Knowing which one you are looking at tells you where the limit will appear, long before you hit it." },
+    { "t": "table",
+      "head": ["What the site says", "What it usually means", "Where the limit shows up", "How to spot it early"],
+      "rows": [
+        ["Free", "Free to try, paid to export", "The download button", "Look for a price near the export step, not the homepage"],
+        ["Free with watermark", "Free, but your video carries their brand", "Every published clip", "Preview a real export, not a demo reel"],
+        ["Free tier", "A cap on exports, length, or resolution", "The fourth video, or minute two", "Read the pricing page, not the hero section"],
+        ["Free assets", "The editor is free, the audio and images are not", "When you publish and get a claim", "Check the licence of each asset you add"],
+        ["Free and open", "The code or the media is openly licensed", "Nowhere, but quality varies", "Look for a named licence, not the word free"]
+      ],
+      "caption": "Most complaints about free tools are really complaints about a limit the site never named." },
+
+    { "t": "h2", "x": "Five questions to ask before you upload a single verse" },
+    { "t": "p", "x": "Ask these in order. The first one that fails ends the test, and you save the twenty minutes you would have spent building a video you cannot publish." },
+    { "t": "steps", "items": [
+      "Does the export carry a watermark? If yes, decide now whether you accept a brand mark sitting under a verse, because you cannot remove it later without re-editing.",
+      "What does the export actually produce? Resolution, aspect ratio, and file format. A tool that exports 720p square is not the same product as one that exports 1080 by 1920 vertical.",
+      "Where does the rendering happen? In your browser, on their server, or on your phone. Browser rendering is instant and private but tied to your device. Server rendering queues you behind other users.",
+      "What is the licence for the recitation? A tool can give you a beautiful audio track and no rights to publish it. Ask which recordings are cleared for reuse and which are only for personal listening.",
+      "What happens at video number four? Free tiers usually limit the third or fourth export, or add a wait. Check the pricing page before you plan a week of content."
+    ]},
+    { "t": "callout", "kind": "tip", "title": "The ten-second test", "x": "Open the tool, pick any short verse, and go straight to export without touching the design. Whatever blocks you at that moment is the real product. Everything before it is marketing." },
+
+    { "t": "h2", "x": "What our free tier does, and what it does not" },
+    { "t": "p", "x": "It is fair to be specific about the tool this site runs, since the same questions apply to it. The maker runs in the browser, needs no account to start, and exports without adding a watermark or a logo of ours to your video. You pick the surah or a verse range, the reciter, the background, the text style and colour, and you preview the result before you commit." },
+    { "t": "ul", "items": [
+      "Vertical 1080 by 1920 export, built for Shorts, Reels and WhatsApp status.",
+      "MP4 or WebM depending on what your browser supports; MP4 is the safer choice for publishing.",
+      "A licensed recitation is marked as licensed for publishing and monetisation, with the licence name shown in the tool.",
+      "Other reciters are available to preview, and their licensing stays your responsibility. The tool does not grant rights it does not hold.",
+      "No daily export cap is advertised, but rendering happens on your device, so a long video on an old phone will be slow."
+    ]},
+    { "t": "p", "x": "What it does not do: it does not edit footage you already shot, it does not add music, and it does not render on a server while you close the laptop. If your workflow needs any of those, this is the wrong tool and no amount of free makes it right." },
+
+    { "t": "h2", "x": "The cost nobody lists: the assets" },
+    { "t": "p", "x": "The editor is the cheap part. The expensive part is what you put inside it: the recitation, the translation, the background image, and the font. Each of those has an owner, and free tools are quiet about that because they cannot give you what they do not own." },
+    { "t": "p", "x": "Recitation is the usual trap. A beautiful recording on a video platform is not a licence to reuse it. Platforms grant you a way to watch, not a right to republish. If a tool offers a reciter without saying anything about the licence, assume you have none, and check the terms page or ask before you build a channel on it." },
+    { "t": "p", "x": "Quran text has its own rules. Projects such as Tanzil publish an explicit text licence that separates personal use from redistribution, and Quran.com publishes terms of use. Reading one page of terms takes four minutes and settles a question that otherwise comes back as a copyright claim months later." },
+    { "t": "p", "x": "Backgrounds are the third cost. A photograph of a mosque from a stock site may be free for personal use and paid for commercial use, and a monetised channel is commercial. A generated background avoids the problem entirely, which is why a tool that ships its own backgrounds is worth more than one that asks you to upload yours." },
+
+    { "t": "h2", "x": "Why a watermark matters more on religious content" },
+    { "t": "p", "x": "On most video, a watermark is a small tax on attention. On a verse, it competes with the words themselves. The viewer came for one line of text, and the frame now contains two: the verse and a brand." },
+    { "t": "p", "x": "There is a practical side too. Clips with a third-party watermark are harder to reuse when you change tools, harder to submit to a client, and impossible to sell. If you plan to build a library of a hundred clips, the watermark decision you make today will still be visible in all of them." },
+
+    { "t": "h2", "x": "Export settings that survive re-encoding" },
+    { "t": "p", "x": "Every platform re-encodes what you upload. What survives is the contrast, the font weight, and the framing, not the bitrate. Three settings do most of the work:" },
+    { "t": "ul", "items": [
+      "Aspect ratio 9:16 at 1080 by 1920. YouTube documents the vertical format for Shorts, and the same frame works on Reels and status.",
+      "Large, heavy text with a contrast ratio of at least 4.5 to 1 against the background, which is the WCAG minimum for normal text. Black backgrounds make this easy; thin fonts break it anyway.",
+      "Keep every line inside the middle of the frame. Platform buttons sit on the lower third and the right edge, and they cover text that was visible in your editor."
+    ]},
+
+    { "t": "h2", "x": "When free is the wrong choice" },
+    { "t": "p", "x": "Free is the right choice when you are testing an idea, publishing a few clips a month, and the export is clean. It is the wrong choice in three situations: when you need a specific reciter whose licence you do not hold, when you need a server to render while you work, and when the free tier's export cap is lower than your publishing schedule." },
+    { "t": "p", "x": "In each of those cases, paying is cheaper than the workaround. A month of a paid tool usually costs less than the afternoon you spend removing a watermark, re-exporting a batch, or recovering an account from a claim." },
+
+    { "t": "h2", "x": "A ten-minute test drive" },
+    { "t": "p", "x": "Do this before you commit to any tool, including this one. Pick a short verse you know well, build one clip, export it, and watch the file on a phone rather than a laptop. Then answer four questions: is the text readable at arm's length, is the audio the recitation you chose, is there anything in the frame you did not put there, and can you say out loud where the audio licence comes from." },
+    { "t": "p", "x": "If all four answers are clean, the tool is worth your time. If one is not, you have found the limit in ten minutes instead of ten videos, which is the entire point of a free tier." },
+
+    { "t": "h2", "x": "Bottom line" },
+    { "t": "p", "x": "Free is a starting condition, not a feature. The tool that serves you is the one whose limits you can name before you start: export quality, watermark, rendering place, and the licence behind every asset in the frame. Name those four and the word free stops being a promise and becomes a fact you can plan around." }
+  ],
+  "faq": [
+    ["Is a free Quran video maker really free?", "Free usually means free to try. Check the export step for a watermark, a resolution cap, or an export limit, because that is where the cost appears."],
+    ["Can I monetise videos made with a free tool?", "Only if every part of the video is cleared for commercial use: the recitation, the background, the translation, and the tool's own terms. Monetisation turns personal use into commercial use."],
+    ["What resolution should a Quran video be?", "1080 by 1920 vertical for Shorts, Reels and status. Platforms re-encode everything, so contrast and font weight matter more than a higher bitrate."],
+    ["Do I need an account to make a video?", "Not on this site: the maker runs in the browser and you can build and preview a clip without signing in. Accounts are for saving work and for the khatma tools."],
+    ["Why do some tools put a watermark on the video?", "Because the free tier is funded by the brand mark. It is a legitimate model, but it changes what you can publish, so decide before you build a library."],
+    ["Is it safe to use any recitation I find online?", "No. Being able to watch a recording is not a licence to republish it. Use recitations marked as licensed, or get written permission from the rights holder."]
+  ],
+  "cta": {
+    "text": "Build one clip in the browser, preview it, and export it clean. No account needed to start.",
+    "href": "/en/quran-video-maker/",
+    "label": "Open the maker"
+  },
+  "related": ["quran-video-export-specs", "quran-reels-generator-guide", "quran-copyright-explained"],
+  "refs": [
+    "YouTube. (2026). <i>Video resolution &amp; aspect ratios</i>. YouTube Help. <a href='https://support.google.com/youtube/answer/6375112'>https://support.google.com/youtube/answer/6375112</a>",
+    "YouTube. (2026). <i>Get started creating YouTube Shorts</i>. YouTube Help. <a href='https://support.google.com/youtube/answer/10059070'>https://support.google.com/youtube/answer/10059070</a>",
+    "W3C. (2023). <i>Understanding Success Criterion 1.4.3: Contrast (Minimum)</i>. Web Accessibility Initiative. <a href='https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html'>https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html</a>",
+    "Creative Commons. (n.d.). <i>Attribution 4.0 International (CC BY 4.0)</i>. <a href='https://creativecommons.org/licenses/by/4.0/'>https://creativecommons.org/licenses/by/4.0/</a>",
+    "Tanzil. (n.d.). <i>Text license</i>. Tanzil Documents. <a href='https://tanzil.net/docs/text_license'>https://tanzil.net/docs/text_license</a>",
+    "Quran.com. (2026). <i>Terms and conditions</i>. <a href='https://quran.com/terms-and-conditions'>https://quran.com/terms-and-conditions</a>"
+  ]
+}
