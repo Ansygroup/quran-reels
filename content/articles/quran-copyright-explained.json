@@ -134,6 +134,10 @@
       "x": "If the licence text is longer than a page, search it for the word commercial and read that paragraph twice. That single word decides more channel disputes than any other clause, and it is usually the one people skip. And if it does not use the word at all, assume the answer is no. A licence that avoids the question is not permission, it is silence. Read it as a publisher would read it, not as a fan."
     },
     {
+      "t": "p",
+      "x": "A licence you cannot read in a minute is usually a licence you have not read. The practical test is to find three things in the text: what you may do, whether credit is required, and whether commercial use is excluded. Where the licence sits relative to the translation on screen is a separate question, and <a href='/en/articles/quran-translation-video-guide/'>the translation guide</a> handles it alongside the layout. What you export is governed by the same terms, so read <a href='/en/articles/quran-video-export-specs/'>the export settings</a> after the licence, not before. And the phone route, where most of this work happens, is covered in <a href='/en/articles/quran-video-editing-capcut/'>the phone-editing notes</a>."
+    },
+    {
       "t": "h2",
       "x": "Practical decisions for a channel"
     },
@@ -242,6 +246,10 @@
     {
       "t": "p",
       "x": "Start the library with the files you already use. For each one, write down the source, the licence, and where the attribution goes. What you find in that exercise will tell you more about your channel's risk than any general guide can."
+    },
+    {
+      "t": "p",
+      "x": "Once the library exists, the risk moves from the licence to the process: a batch tool can reuse the same file fifty times before anyone notices the terms changed. That is the argument for reading <a href='/en/articles/quran-reels-generator-guide/'>what a generator decides for you</a> before you let it near a batch. The same question of hidden defaults applies to free tiers, which <a href='/en/articles/quran-video-maker-free-guide/'>the free-tier breakdown</a> sets out line by line. And if you are starting from nothing, <a href='/en/articles/quran-video-how-to-first-video/'>the first-video walkthrough</a> builds the habit in the right order: licence first, file second."
     },
     {
       "t": "h2",

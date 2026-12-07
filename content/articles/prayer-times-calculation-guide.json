@@ -214,6 +214,10 @@
       "x": "If you want to see the difference yourself, pick a day in June and compute Asr in the same city under both conventions. The gap will be large enough that no amount of rounding explains it. That is the clearest demonstration available that Asr is a juristic question wearing the clothes of a calculation."
     },
     {
+      "t": "p",
+      "x": "The calculation method is only half of the disagreement between two apps: the other half is the direction they assume and the elevation they use. <a href='/en/articles/qibla-compass-accuracy/'>The compass article</a> explains why a bearing computed for the sphere and a bearing measured on a map differ by a few degrees. Once the times are right, the practice that depends on them starts at Fajr, and <a href='/en/articles/morning-adhkar-english/'>the morning adhkar routine</a> shows what to do with the window. The night end of the same schedule is in <a href='/en/articles/witr-prayer-guide/'>the witr guide</a>."
+    },
+    {
       "t": "h2",
       "x": "Maghrib and Isha: degrees or minutes"
     },
@@ -315,6 +319,10 @@
       "x": "The seventh step is the one almost nobody does, and it is the one that settles the matter. A single evening spent watching the western horizon teaches more than a month of comparing apps, because after it you have a reference of your own."
     },
     {
+      "t": "p",
+      "x": "A prayer time is also a deadline in law, which is why the calendar question is not cosmetic: the lunar year runs about eleven days shorter, and that changes when a zakat year ends. <a href='/en/articles/zakat-gold-savings-guide/'>The zakat on gold guide</a> works through the haul with that calendar in view. The same calendar logic sits behind estate questions, where a death date decides which heirs inherit, and <a href='/en/articles/islamic-inheritance-calculator-guide/'>the inheritance guide</a> explains why the order of rights comes first. And the practical starting point for anyone new to all of this is <a href='/en/articles/new-muslim-first-surahs/'>the first-surahs route</a>."
+    },
+    {
       "t": "h2",
       "x": "Common mistakes, in order of how often they cause trouble"
     },
@@ -414,5 +422,9 @@
     "IslamWeb. (2009). Ruling on praying Asr when the shadow of a thing equals its length (Fatwa No. 117832). <a href=\"https://www.islamweb.net/ar/fatwa/117832/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/117832/</a>",
     "IslamWeb. (2004). Praying Isha early in lands where twilight disappears late (Fatwa No. 50117). <a href=\"https://www.islamweb.net/ar/fatwa/50117/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/50117/</a>",
     "IslamWeb. (2014). A resident outside his country and how to know prayer times (Fatwa No. 275260). <a href=\"https://www.islamweb.net/ar/fatwa/275260/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/275260/</a>"
-  ]
+  ],
+  "alt": {
+    "ar": "prayer-times-by-location-ar",
+    "en": "prayer-times-calculation-guide"
+  }
 }

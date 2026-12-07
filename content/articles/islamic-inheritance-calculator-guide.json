@@ -204,6 +204,10 @@
       "x": "There is also blocking, where one heir prevents another from inheriting at all, and partial blocking, where an heir is moved from a larger portion to a smaller one. The categories are well documented in the books of fiqh, and they are exactly where a self-service calculation goes wrong."
     },
     {
+      "t": "p",
+      "x": "The order of rights comes before the arithmetic, and the arithmetic comes before any calculator: debts, then the will, then the shares. A calculator that skips the first two produces a number that looks authoritative and is wrong, which is why <a href='/en/articles/zakat-gold-savings-guide/'>the zakat guide</a> follows the same order for a different obligation. The calendar question underneath both is in <a href='/en/articles/prayer-times-calculation-guide/'>the calculation guide</a>, because a lunar year and a solar year do not end on the same day. And the daily habits that hold a family together through the process are in <a href='/en/articles/morning-adhkar-english/'>the morning routine</a>."
+    },
+    {
       "t": "h2",
       "x": "The cases that must not be computed automatically"
     },
@@ -279,6 +283,10 @@
     {
       "t": "p",
       "x": "With those eight items on one page, a scholar or a recognised fatwa body can answer in a session. Without them, the answer will be conditional, and conditions are where disputes live."
+    },
+    {
+      "t": "p",
+      "x": "Most disputes in an estate are not about the shares but about who was told what and when, and the record you keep decides the argument. That is the same discipline as keeping a written plan for worship: <a href='/en/articles/witr-prayer-guide/'>the witr guide</a> and <a href='/en/articles/quran-copyright-explained/'>the rights article</a> both depend on a written record rather than memory. If the estate includes a recording or a channel built on someone's recitation, the ownership question is answered there, not in the shares table. And if you are documenting the process on video for the family, <a href='/en/articles/quran-video-maker-free-guide/'>the free-tier comparison</a> keeps it cheap."
     },
     {
       "t": "h2",
@@ -362,5 +370,9 @@
     "IslamWeb. (2010). How the remainder of the estate is divided after the fixed-share holders (Fatwa No. 140532). <a href=\"https://www.islamweb.net/ar/fatwa/140532/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/140532/</a>",
     "IslamWeb. (2012). The question of al-awl in inheritance (Fatwa No. 177043). <a href=\"https://www.islamweb.net/ar/fatwa/177043/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/177043/</a>",
     "IslamWeb. (2010). The asaba in inheritance (Fatwa No. 133406). <a href=\"https://www.islamweb.net/ar/fatwa/133406/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/133406/</a>"
-  ]
+  ],
+  "alt": {
+    "ar": "islamic-inheritance-steps-ar",
+    "en": "islamic-inheritance-calculator-guide"
+  }
 }

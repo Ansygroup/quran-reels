@@ -224,6 +224,10 @@
       "x": "Trim the audio before you place it. Starting with an untrimmed file means every later adjustment fights the silence at the start, and the first two seconds are where viewers decide whether to stay."
     },
     {
+      "t": "p",
+      "x": "The audio decision is the one that survives every later edit: if the recitation is wrong for the passage, no amount of trimming fixes it. A browser tool will let you pick a reciter and a verse range and export in a few minutes, which is enough for a first file, and <a href='/en/articles/quran-video-maker-free-guide/'>what that free tier does and does not do</a> is worth knowing before you rely on it. The numbers to export with are in <a href='/en/articles/quran-video-export-specs/'>the export specification</a>, and the phone route is in <a href='/en/articles/quran-video-editing-capcut/'>the phone-editing notes</a>."
+    },
+    {
       "t": "h2",
       "x": "The frame: what goes on screen"
     },
@@ -270,6 +274,10 @@
     {
       "t": "p",
       "x": "Write one line about what you would change, and start video two with that line in front of you. A first video is a calibration, and its value is the note you take afterwards, not the views it collects."
+    },
+    {
+      "t": "p",
+      "x": "The second video is where most channels either find a rhythm or quit, and the rhythm is usually a template rather than inspiration. If the file will carry a translation, plan the two-language layout before you record anything: <a href='/en/articles/quran-translation-video-guide/'>the translation guide</a> covers the timing and the rights together. If the recitation is not yours, settle that first in <a href='/en/articles/quran-copyright-explained/'>the rights article</a>. And if you would rather produce ten files in an evening than one, <a href='/en/articles/quran-reels-generator-guide/'>the batch workflow</a> is the honest description of what that costs."
     },
     {
       "t": "h2",

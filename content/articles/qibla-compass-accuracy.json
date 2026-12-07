@@ -204,6 +204,10 @@
       "x": "Paper compasses also beat phones in one specific situation: when you need a reading and the phone is dead, or when the phone's sensor has been corrupted by a magnetic mount. A cheap compass in a bag has saved more than one traveller from a doubtful prayer direction."
     },
     {
+      "t": "p",
+      "x": "A bearing is a number, and a number is only useful if the clock behind it is right: the qibla decides which way you stand, the prayer time decides when, and the two are calculated from the same coordinates. <a href='/en/articles/prayer-times-calculation-guide/'>The calculation guide</a> covers the second half. Once the direction is settled, the first thing you do with it is pray Fajr, and <a href='/en/articles/morning-adhkar-english/'>the morning adhkar routine</a> is what follows. The night prayer has its own direction and timing questions, answered in <a href='/en/articles/witr-prayer-guide/'>the witr guide</a>."
+    },
+    {
       "t": "h2",
       "x": "Why the local mosque is a better reference than your phone"
     },
@@ -270,6 +274,10 @@
     {
       "t": "p",
       "x": "If you want to put the extra certainty to use, the hour after Fajr is the best memorization window most people have, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is a practical way to build a routine around it. If you are still choosing whose voice to learn from, the notes on <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> will save you months. And if you would rather listen than read while you commute, <a href=\"/en/articles/memorize-quran-fast-guide/\">a faster memorization routine</a> explains how listening fits into repetition."
+    },
+    {
+      "t": "p",
+      "x": "If you are checking a direction for someone else, the useful thing to hand them is the number, not the arrow. That is the same logic as teaching a short surah: give a thing that can be repeated. <a href='/en/articles/new-muslim-first-surahs/'>The first-surahs route</a> is built that way, and <a href='/en/articles/surah-mulk-before-sleep/'>the before-sleep reading</a> attaches one to a daily habit. If you would rather record the result on video than explain it twice, <a href='/en/articles/quran-video-maker-free-guide/'>the free-tier comparison</a> is the cheapest way to try it."
     },
     {
       "t": "h2",
@@ -344,5 +352,9 @@
     "IslamWeb. (2023). He prayed opposite the qibla based on an app, then learned it was inaccurate (Fatwa No. 469183). <a href=\"https://www.islamweb.net/ar/fatwa/469183/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/469183/</a>",
     "IslamWeb. (2002). Deviation from the qibla and its effect on the validity of prayer (Fatwa No. 23757). <a href=\"https://www.islamweb.net/ar/fatwa/23757/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/23757/</a>",
     "National Centers for Environmental Information. (2025). World Magnetic Model (WMM). <a href=\"https://www.ncei.noaa.gov/products/world-magnetic-model\" target=\"_blank\" rel=\"noopener\">https://www.ncei.noaa.gov/products/world-magnetic-model</a>"
-  ]
+  ],
+  "alt": {
+    "ar": "qibla-from-my-location-ar",
+    "en": "qibla-compass-accuracy"
+  }
 }

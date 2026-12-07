@@ -123,6 +123,10 @@
       "x": "What it does not do: it does not edit footage you already shot, it does not add music, and it does not render on a server while you close the laptop. If your workflow needs any of those, this is the wrong tool and no amount of free makes it right."
     },
     {
+      "t": "p",
+      "x": "The honest way to compare free tiers is to list what each one refuses to do. Watermarks, resolution caps, batch limits and export length are the four usual levers, and a tool that removes all four is usually selling something else: your time, your data, or a subscription later. If you are weighing a browser tool against a batch generator, <a href='/en/articles/quran-reels-generator-guide/'>the generator workflow</a> describes the trade honestly. If you are weighing it against editing by hand on a phone, <a href='/en/articles/quran-video-editing-capcut/'>the phone-editing notes</a> are the realistic baseline. Either way the file has to pass <a href='/en/articles/quran-video-export-specs/'>the export checks</a>."
+    },
+    {
       "t": "h2",
       "x": "The cost nobody lists: the assets"
     },
@@ -221,6 +225,10 @@
     {
       "t": "p",
       "x": "The safe assumption is that any audio you did not create and cannot find a licence for is not usable. For Quran videos the practical answer is simpler: no background audio under the recitation, and one recitation you have checked. That removes the library question entirely."
+    },
+    {
+      "t": "p",
+      "x": "Free audio is where free stops being free: a library can be free to listen to and not free to publish, and a recitation can be open in one country and claimed in another. The difference between listening, downloading and publishing is set out in <a href='/en/articles/quran-copyright-explained/'>the rights article</a>, and it is the one to read before a batch. If the file will carry a translation, the layout and the translation's own terms are in <a href='/en/articles/quran-translation-video-guide/'>the translation guide</a>. And if you are building the whole thing from scratch, <a href='/en/articles/quran-video-how-to-first-video/'>the first-video walkthrough</a> keeps the order right."
     },
     {
       "t": "h2",

@@ -340,6 +340,10 @@
       "x": "Do not put intentions in the planner, only records. A planner that says I will memorize more is a diary; a planner that says I memorized eleven lines is a tool. The difference shows up in the audit, where only one of them can be counted."
     },
     {
+      "t": "p",
+      "x": "A planner only works if the daily number was chosen from the real page time rather than from ambition. <a href='/en/articles/memorize-quran-fast-guide/'>The speed guide</a> gives the arithmetic: pages per hour, lines per page, and the revision ratio that keeps old material alive. If the plan has a fixed end date, <a href='/en/articles/quran-khatma-30-days/'>the thirty-day khatma</a> is the same arithmetic with a deadline attached. And the voice you repeat after changes how many passes a page needs, which is the subject of <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a>."
+    },
+    {
       "t": "h2",
       "x": "A worked example of a real week"
     },
@@ -402,6 +406,10 @@
     {
       "t": "p",
       "x": "Keep the child's plan visibly separate from yours. Two planners on one page become a comparison, and comparison is what makes a slower child decide they cannot do it. The structure for children is set out in <a href=\"/en/articles/new-muslim-first-surahs/\">the order a beginner learns in</a>, applied with smaller portions."
+    },
+    {
+      "t": "p",
+      "x": "The first month of any plan is the one that gets abandoned, and the reason is usually that the plan assumed a habit that did not exist yet. <a href='/en/articles/new-muslim-first-surahs/'>The first-surahs route</a> builds the habit before the volume. Reading before sleep is the cheapest slot to add, as <a href='/en/articles/surah-mulk-before-sleep/'>the before-sleep routine</a> shows. And if you would rather see the plan than read it, <a href='/en/articles/quran-video-how-to-first-video/'>the first-video walkthrough</a> is a template for making the recording once and reusing it."
     },
     {
       "t": "h2",

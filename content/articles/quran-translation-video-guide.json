@@ -115,6 +115,10 @@
       "x": "Check the publisher's terms before you build a series on one translation. If the terms are unclear, write and ask, or choose a translation that states its permissions explicitly. This is the same discipline as audio: read the licence, keep the page."
     },
     {
+      "t": "p",
+      "x": "The translation you display is a published work with its own terms, and the recitation underneath it is a second work with different terms. That is why the layout question and the rights question have to be answered in the same sitting: <a href='/en/articles/quran-copyright-explained/'>the three layers</a> separates the text, the recitation and the recording. Once both layers are clear, the next decision is technical, and it is covered in <a href='/en/articles/quran-video-export-specs/'>the export specification</a>. If you are assembling the file on a phone, <a href='/en/articles/quran-video-editing-capcut/'>the phone-editing notes</a> describe where Arabic shaping breaks."
+    },
+    {
       "t": "h2",
       "x": "Layout that works on a phone"
     },
@@ -390,6 +394,10 @@
     {
       "t": "p",
       "x": "Line length matters too. English lines that run the full width under a short Arabic line look unbalanced, and lines that are too narrow break in the middle of a clause. Aim for lines of similar visual width to the Arabic above them, not similar word counts."
+    },
+    {
+      "t": "p",
+      "x": "Burned-in text cannot be turned off, and that changes who can watch the video: a viewer who does not want a translation has no way to remove it. Uploaded subtitles are a separate track and a separate file, which is also the reason they survive a re-upload better. The rest of the pipeline, from the first export to the third platform, is in <a href='/en/articles/quran-reels-generator-guide/'>the generator workflow</a> and <a href='/en/articles/quran-video-how-to-first-video/'>the first-video walkthrough</a>. If you are still choosing software, <a href='/en/articles/quran-video-maker-free-guide/'>what a free tier includes</a> decides most of it for you."
     },
     {
       "t": "h2",

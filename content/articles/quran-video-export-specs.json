@@ -132,6 +132,10 @@
       "x": "Bitrate is the budget the encoder has per second, and text is where a small budget shows first. If your platform lets you choose, take the higher option for a video that is mostly text on a flat background, and do not compensate by adding texture behind the words."
     },
     {
+      "t": "p",
+      "x": "Two things cause most of the visible damage, and neither is bitrate. Text placed too close to the frame edge gets cropped by the platform's own overlay, and a font that looked crisp on a laptop turns soft after re-encoding. If you are editing on a phone, the text limits are different enough to be worth reading before you choose a size: <a href='/en/articles/quran-video-editing-capcut/'>Arabic text that survives a phone screen</a>. If the video carries a second language, the safe margins tighten further, as <a href='/en/articles/quran-translation-video-guide/'>the two-language timing guide</a> shows. And if the audio is someone else's recording, export settings are the least of the problem until the licence question is settled in <a href='/en/articles/quran-copyright-explained/'>the three layers of rights</a>."
+    },
+    {
       "t": "h2",
       "x": "Frame rate: 30 is enough"
     },
@@ -257,6 +261,10 @@
     {
       "t": "p",
       "x": "Keep one master export at the highest quality you can afford. When a platform changes its preference, re-export from the project rather than upscaling an old file, because upscaling never recovers detail that compression already removed."
+    },
+    {
+      "t": "p",
+      "x": "Exporting once and posting everywhere is where most of the quality is lost. A batch tool will hand you one file per verse and a hidden default for everything else, which is why <a href='/en/articles/quran-reels-generator-guide/'>the export settings a generator hides</a> is worth checking before you trust a batch. If this is your first file at all, start from <a href='/en/articles/quran-video-how-to-first-video/'>the ninety-minute first video</a> rather than from a spec sheet. And if you are choosing between a free browser tool and paid software, <a href='/en/articles/quran-video-maker-free-guide/'>what the free tier actually sells</a> explains where the real cost sits."
     },
     {
       "t": "h2",

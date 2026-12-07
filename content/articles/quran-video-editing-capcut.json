@@ -126,6 +126,10 @@
       "x": "A line should appear just before it is recited and stay until the next line begins. If the text arrives with the voice, the reader is always behind; if it arrives long before, they read ahead and stop listening. Half a second of lead is usually right, and it is worth setting by ear rather than by rule."
     },
     {
+      "t": "p",
+      "x": "Timing is where a phone edit either holds or falls apart, and the settings you export with decide whether the work survives the upload. The numbers that matter after the edit are in <a href='/en/articles/quran-video-export-specs/'>the export specification</a>, and the one people skip is audio bitrate. If a second language is involved, the line breaks change before the timing does, as <a href='/en/articles/quran-translation-video-guide/'>the two-language layout guide</a> explains. And the sequence from raw audio to a published file is laid out in <a href='/en/articles/quran-video-how-to-first-video/'>the first-video walkthrough</a>."
+    },
+    {
       "t": "h2",
       "x": "Export settings on a phone"
     },
@@ -338,6 +342,10 @@
     {
       "t": "p",
       "x": "The two real constraints are storage and heat. Clear old exports before a session, and export one video at a time. A phone that overheats will interrupt an export, and an interrupted export can leave a file that looks complete and is not."
+    },
+    {
+      "t": "p",
+      "x": "A phone is enough for one video and painful for twenty, and that is the point where a batch tool starts to look attractive. Before you hand a batch to a generator, read <a href='/en/articles/quran-reels-generator-guide/'>what a generator automates and what it decides for you</a>, because the decisions it makes silently are the ones you cannot undo in the edit. If the recitation came from somewhere other than your own recording, <a href='/en/articles/quran-copyright-explained/'>the rights layer</a> comes before the timeline. And if you are still deciding which tool to edit in at all, <a href='/en/articles/quran-video-maker-free-guide/'>the free-tier comparison</a> is the cheaper place to start than a subscription."
     },
     {
       "t": "h2",

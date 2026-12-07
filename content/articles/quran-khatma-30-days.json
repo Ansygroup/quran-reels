@@ -183,6 +183,10 @@
       "x": "Third, decide the recovery rule before you need it. A simple one: any day with fewer than half the pages gets made up within the same week, and any week that ends more than two parts behind triggers a recalculation of the daily target rather than a push. Rules made in advance get followed; rules invented at midnight on day twenty do not."
     },
     {
+      "t": "p",
+      "x": "A thirty-day khatma is an arithmetic problem before it is a spiritual one: twenty pages a day, split into two sittings, with a catch-up rule for the day that goes wrong. <a href='/en/articles/quran-memorization-planner/'>The planner</a> turns that into a written schedule. The pace itself is worth understanding, because the same page takes different times at different stages, as <a href='/en/articles/memorize-quran-fast-guide/'>the speed guide</a> explains. And the reciter you follow shapes how fast you can read along, which is <a href='/en/articles/reciters-for-memorization/'>the memorization-reciter question</a>."
+    },
+    {
       "t": "h2",
       "x": "Reading, listening, and what counts"
     },
@@ -277,6 +281,10 @@
       "x": "What does not work is pretending the tension is not there. A person who begins a 30-day khatma expecting to understand everything will feel behind within a week and stop; a person who begins it expecting to read the whole book, with understanding built separately, usually finishes."
     },
     {
+      "t": "p",
+      "x": "If the khatma keeps collapsing on the same day every week, the problem is usually the sitting you chose, not the intention. Moving the reading to the night is the common fix, and <a href='/en/articles/surah-mulk-before-sleep/'>the before-sleep routine</a> shows how to keep it short enough to survive. For a reader starting from almost nothing, <a href='/en/articles/new-muslim-first-surahs/'>the first-surahs route</a> is a gentler first month than twenty pages a day. And the morning slot that many people find easiest is described in <a href='/en/articles/morning-adhkar-english/'>the morning adhkar routine</a>."
+    },
+    {
       "t": "h2",
       "x": "Common mistakes"
     },
@@ -357,5 +365,9 @@
     "IslamWeb. (2021). The ruling on delaying the completion of the Quran beyond forty days (Fatwa No. 440122). <a href=\"https://www.islamweb.net/ar/fatwa/440122/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/440122/</a>",
     "IslamWeb. (2004). The basis on which the Quran was divided into parts, groups and quarters (Fatwa No. 51626). <a href=\"https://www.islamweb.net/ar/fatwa/51626/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/51626/</a>",
     "IslamWeb. (2004). Dua after completing the Quran and gathering people for it is recommended (Fatwa No. 57078). <a href=\"https://www.islamweb.net/ar/fatwa/57078/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/57078/</a>"
-  ]
+  ],
+  "alt": {
+    "ar": "khatma-plan-30-days-ar",
+    "en": "quran-khatma-30-days"
+  }
 }

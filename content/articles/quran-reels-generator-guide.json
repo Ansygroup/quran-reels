@@ -117,6 +117,10 @@
       "x": "Generators rarely display the licence of the audio they ship with, and some ship with music they have no right to redistribute. If your channel grows, that is the first thing a rights holder will find, and it is the one problem you cannot fix by re-exporting."
     },
     {
+      "t": "p",
+      "x": "The licence question a generator raises is not about the tool, it is about the audio it will happily attach. If the tool pulls recitations from a library, the terms of that library are yours to check, and <a href='/en/articles/quran-copyright-explained/'>the three layers of rights</a> is the shortest route to knowing which layer you are standing on. The layout a generator produces also fixes your text decisions, so read <a href='/en/articles/quran-translation-video-guide/'>the two-language layout guide</a> before you accept a template. And one file made by hand is worth making before any batch, as <a href='/en/articles/quran-video-how-to-first-video/'>the ninety-minute walkthrough</a> argues."
+    },
+    {
       "t": "h2",
       "x": "Text timing: the one thing to check by hand"
     },
@@ -232,6 +236,10 @@
     {
       "t": "p",
       "x": "Keep the settings you chose in a note, because the next update may reset them. A two-line note with resolution, frame rate and bitrate saves you from discovering a soft batch after you have published ten videos."
+    },
+    {
+      "t": "p",
+      "x": "Every generator has a default it does not show: a resolution, a frame rate, a bitrate, and a decision about whether text is burned in. Those four decide how the file looks after the platform re-encodes it, and <a href='/en/articles/quran-video-export-specs/'>the export specification</a> names the numbers to check. If you plan to repair the output afterwards, the repair happens in an editor, and <a href='/en/articles/quran-video-editing-capcut/'>the phone-editing notes</a> cover what a phone can and cannot fix. If the batch is bigger than one evening, the cost comparison in <a href='/en/articles/quran-video-maker-free-guide/'>the free-tier article</a> decides whether the tool pays for itself."
     },
     {
       "t": "h2",

@@ -330,6 +330,10 @@
       "x": "Scholars have differed on which to use when they diverge, and the position cited above takes the lower of the two for cash. Whatever you follow, follow one consistently, so that your year-to-year figures are comparable."
     },
     {
+      "t": "p",
+      "x": "Zakat on gold is a calendar problem before it is a percentage problem: the haul is a lunar year, so the date moves about eleven days earlier each year. <a href='/en/articles/prayer-times-calculation-guide/'>The calculation guide</a> explains where the lunar count comes from. The other obligation that starts from a fixed amount of wealth is inheritance, and <a href='/en/articles/islamic-inheritance-calculator-guide/'>the inheritance guide</a> shows how the same valuation work feeds a different set of rules. If the intention is to give the zakat away in a consistent routine, <a href='/en/articles/morning-adhkar-english/'>the morning routine</a> is where people usually attach it."
+    },
+    {
       "t": "h2",
       "x": "Inherited gold and mixed sets"
     },
@@ -464,6 +468,10 @@
       "x": "So do the reconstruction once. Open the box, sort by karat, weigh, convert, write the page, and set a Hijri date in your calendar for next year with the nisab calculation already in the note. Then the obligation becomes a habit instead of an annual crisis."
     },
     {
+      "t": "p",
+      "x": "The mistake that costs money is paying on the price of the jewellery rather than on the weight of pure gold, and the second mistake is paying twice in one haul. <a href='/en/articles/witr-prayer-guide/'>The witr guide</a> is a useful contrast: a small, fixed obligation done consistently beats a large one done once. If the gold came with a recording, a channel, or a published recitation attached to the family, <a href='/en/articles/quran-copyright-explained/'>the rights article</a> covers what is owned and what is licensed. And if you are checking a direction or a price on a phone, <a href='/en/articles/qibla-compass-accuracy/'>the compass article</a> explains the same indoor error that makes a phone number untrustworthy."
+    },
+    {
       "t": "h2",
       "x": "How to read a gold price without guessing"
     },
@@ -545,5 +553,9 @@
     "IslamWeb. (2025, June 19). The correct view is that the nisab of gold is 85 grams of 24-karat gold (Fatwa No. 514738). <a href=\"https://www.islamweb.net/ar/fatwa/514738/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/514738/</a>",
     "IslamWeb. (2012, February 26). How to calculate zakat on gold (Fatwa No. 174299). <a href=\"https://www.islamweb.net/ar/fatwa/174299/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/174299/</a>",
     "IslamWeb. (2003, December 22). The amount of nisab in gold and silver (Fatwa No. 41547). <a href=\"https://www.islamweb.net/ar/fatwa/41547/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/41547/</a>"
-  ]
+  ],
+  "alt": {
+    "ar": "zakat-egp-calculator",
+    "en": "zakat-gold-savings-guide"
+  }
 }
