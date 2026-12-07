@@ -41,22 +41,46 @@ const Creator = {
   _chapterInfo() {
     return (typeof CHAPTER_RECITERS !== "undefined" && CHAPTER_RECITERS[Selection.reciter]) || null;
   },
+  /* إسناد القارئ المختار: اسم القارئ والمصدر والرخصة ورابط التسجيل، ظاهرين
+     تحت القائمة نفسها لكل قارئ مرخّص (ذكر الهدى أو عاقب عزيز). */
+  _chapterLicense(ch, surah) {
+    if (!ch) return "";
+    if (typeof ch.surahLicense === "function") return ch.surahLicense(surah) || "";
+    if (ch.licenses) return ch.licenses[String(surah)] || "";
+    return "";
+  },
+  _renderRightsNotice(ch) {
+    const notice = $("#reciterRightsNotice");
+    if (!notice) return;
+    if (!this._rightsDefault) this._rightsDefault = notice.innerHTML;
+    if (!ch) { notice.innerHTML = this._rightsDefault; notice.classList.remove("ok"); return; }
+    const c = ch.credit || {};
+    const lic = this._chapterLicense(ch, Selection.surah);
+    notice.innerHTML = "";
+    const add = (tag, text, attrs) => {
+      const n = document.createElement(tag);
+      if (text) n.textContent = text;
+      Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+      notice.appendChild(n);
+      return n;
+    };
+    add("span", "قارئ مرخّص — يشغّل السورة كاملة. التلاوة: ");
+    add("b", c.name || "—");
+    add("span", " · المصدر: ");
+    if (c.sourceUrl) add("a", c.source || "المصدر", { href: c.sourceUrl, target: "_blank", rel: "noopener" });
+    else add("span", c.source || "");
+    add("span", " · الرخصة: ");
+    add("a", lic || c.lic || "", { href: c.licUrl || "/terms/", target: "_blank", rel: "license noopener" });
+    if (c.item) { add("span", " · "); add("a", "صفحة التسجيل", { href: c.item, target: "_blank", rel: "noopener" }); }
+    add("span", ". يلزم ذكر المصدر والرخصة عند النشر. ");
+    add("a", "تفاصيل الاستخدام", { href: "/terms/" });
+    notice.classList.add("ok");
+  },
   _applyChapterReciterLock() {
     const ch = this._chapterInfo();
     const ids = ["#txtFrom", "#txtTo", "#stepFromP", "#stepFromM", "#stepToP", "#stepToM"];
     ids.forEach(id => { const x = $(id); if (x) x.disabled = !!ch; });
-    const notice = $("#reciterRightsNotice");
-    if (notice) {
-      if (!this._rightsDefault) this._rightsDefault = notice.innerHTML;
-      if (ch) {
-        const lic = ch.licenses[String(Selection.surah)] || "CC BY-SA 4.0";
-        notice.innerHTML = "هذه التلاوة مرخّصة للنشر وتحقيق الربح — التلاوة: عاقب عزيز (" + lic + "، المصدر: ويكيميديا كومنز). " + (lic === "CC0" ? "النسب مستحسن وليس إلزاميًا." : "يلزم ذكر «Aaqib Azeez, CC BY-SA 4.0» عند النشر.") + ' <a href="/terms/">تفاصيل الاستخدام</a>';
-        notice.classList.add("ok");
-      } else {
-        notice.innerHTML = this._rightsDefault;
-        notice.classList.remove("ok");
-      }
-    }
+    this._renderRightsNotice(ch);
     if (!ch) return;
     const count = Quran.ayahCount(Selection.surah);
     Selection.from = 1;
@@ -64,12 +88,12 @@ const Creator = {
     const fromEl = $("#txtFrom"), toEl = $("#txtTo");
     if (fromEl) fromEl.value = 1;
     if (toEl) toEl.value = count;
-    const lic = ch.licenses[String(Selection.surah)];
+    const lic = this._chapterLicense(ch, Selection.surah);
     this._audioIssue = lic
       ? ""
       : "تلاوة هذه السورة غير متاحة بعد لهذا القارئ (سورة القصص قيد إعادة التسجيل).";
     toast(lic
-      ? "قارئ مرخّص: يشغّل السورة كاملة — التلاوة: عاقب عزيز (" + lic + ")"
+      ? "قارئ مرخّص: يشغّل السورة كاملة — " + ((ch.credit && ch.credit.name) || "") + " (" + lic + ")"
       : this._audioIssue, 4500);
   },
 
@@ -81,12 +105,30 @@ const Creator = {
       sel.appendChild(el("option", { value: s.n }, `${toAr(s.n)}. ${s.name.replace(/^سُورَةُ?\s*/, "")} — ${toAr(s.count)} آية`));
     }
   },
+  /* القائمة مقسّمة بمصدر التلاوة، وكل قارئ مرخّص جنبه إسناده ورخصته. */
   _populateReciters() {
     const sel = $("#selReciter");
     sel.innerHTML = "";
-    RECITERS.forEach((r, i) => {
-      sel.appendChild(el("option", { value: r.folder }, r.n + (r.tag ? ` — ${r.tag}` : "") + (r.chapter ? "" : " — حقوق غير موثّقة، للاستخدام الشخصي")));
+    const groups = [
+      { label: "قرّاء مرخّصون — كتالوج ذكر الهدى (CC BY 4.0)", pick: r => r.src === "dhikr" },
+      { label: "قارئ مرخّص — عاقب عزيز (CC0 / CC BY-SA 4.0)", pick: r => r.id === "aaqib-azeez-murattal" },
+      { label: "EveryAyah — حقوق غير موثّقة، للاستخدام الشخصي", pick: r => !r.src && r.id !== "aaqib-azeez-murattal" },
+    ];
+    groups.forEach(g => {
+      const list = RECITERS.filter(g.pick);
+      if (!list.length) return;
+      const og = el("optgroup", { label: g.label });
+      list.forEach(r => {
+        let label;
+        if (r.src === "dhikr") label = r.n + (r.dis ? ` (${r.dis})` : "") + " — ذكر الهدى · CC BY 4.0";
+        else if (r.id === "aaqib-azeez-murattal") label = r.n + " — CC0 / CC BY-SA 4.0";
+        else label = r.n + (r.tag ? ` — ${r.tag}` : "") + " — حقوق غير موثّقة";
+        og.appendChild(el("option", { value: r.folder }, label));
+      });
+      sel.appendChild(og);
     });
+    const count = $("#reciterCount");
+    if (count) count.textContent = toAr(RECITERS.length);
   },
   _populateTranslations() {
     const sel = $("#selTrans");

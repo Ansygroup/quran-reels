@@ -28,7 +28,9 @@ const okHost = (u) => {
   return ALLOWED_HOSTS.has(h) || h === "archive.org" || h.endsWith(".archive.org");
 };
 /* A full-surah m4a is far bigger than the 25 MB cap that suits page assets. */
-const maxBytesFor = (u) => (/^(.+\.)?archive\.org$/i.test(u.hostname) ? 96 * 1024 * 1024 : MAX_BYTES);
+/* أرشيف الإنترنت بيستضيف ملفات سورة كاملة؛ أكبر ملف في الكتالوج 326 ميجا
+   (البقرة مجوّد)، فالسقف هنا 400 ميجا بدل 96. */
+const maxBytesFor = (u) => (/^(.+\.)?archive\.org$/i.test(u.hostname) ? 400 * 1024 * 1024 : MAX_BYTES);
 
 /* آيات آية-بآية من مضيفي Quran Foundation. القائمة عايشة هنا في الوركر بس:
    شروط الرخصة بتمنع نشر مسارات الصوت في ملف بيانات عام أو ريبو. */
