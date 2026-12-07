@@ -8,7 +8,14 @@ for(const q of ld.mainEntity){assert(visible.has(q.name),`structured FAQ is abse
 const get=q=>{assert(visible.has(q),q);return visible.get(q)};
 assert.match(get('هل أحتاج تسجيل حساب أو تثبيت برنامج؟'),/جدولة.*غير متاحة/);
 assert.match(get('على أي منصات أنشر الفيديو؟'),/تيليجرام وواتساب غير متاح/);
-assert.match(get('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟'),/04:15 UTC/);
+/* المواعيد مش رقم ثابت: بتتحسب من per_day وstart_hour وtz — نقراها من نفس مصدر الحقيقة */
+const sched=fs.readFileSync('src/autopilot/schedule.mjs','utf8');
+for(const k of ['per_day','start_hour','tz','slotHours'])assert(sched.includes(k),`schedule source must define ${k}`);
+const auto=get('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟');
+assert.match(auto,/بتوقيتك/, 'answer must say slots follow the user timezone');
+assert.match(auto,/عدد الفيديوهات في اليوم/,'answer must say slots come from per_day');
+assert.match(auto,/وقت البداية/,'answer must say slots come from start_hour');
+assert.match(auto,/كل ١٥ دقيقة/,'answer must say the check runs every quarter hour');
 assert.match(get('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟'),/النشر غير مضمون/);
 assert.match(get('كيف أربط قناتي بيوتيوب أو المنصات؟'),/قد يؤدي الربط إلى تفعيل الأتمتة/);
 assert.match(get('هل ربط حساباتي آمن؟'),/لا ينبغي افتراض نجاح حذفها/);
