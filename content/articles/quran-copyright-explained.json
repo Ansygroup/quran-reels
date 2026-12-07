@@ -31,6 +31,10 @@
       "x": "Three layers, three different answers"
     },
     {
+      "t": "p",
+      "x": "<i>Most disputes are about the third row, argued with language from the first.</i>"
+    },
+    {
       "t": "table",
       "head": [
         "Layer",
@@ -58,8 +62,11 @@
           "Its translator or publisher",
           "Separate rights; check the publisher's terms"
         ]
-      ],
-      "caption": "Most disputes are about the third row, argued with language from the first."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "A useful test for any file: ask which of the three layers you are actually using. If you are typing the verse yourself, you are using the text. If you are recording your own voice, you are using the recitation and creating the recording. If you are downloading a file, you are using all three at once, and each has its own answer."
     },
     {
       "t": "h2",
@@ -79,9 +86,13 @@
     },
     {
       "t": "callout",
-      "kind": "tip",
-      "title": "The one-line version",
-      "x": "Listening is not owning. Permission to hear a file is not permission to republish it, and the sharia reasoning and the licence both point the same way."
+      "title": "",
+      "x": "<b>The one-line version</b> Listening is not owning. Permission to hear a file is not permission to republish it, and the sharia reasoning and the licence both point the same way.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "The scholarship on authors' and publication rights treats a person's effort and benefit as something worth protecting, which is why copying a work against its owner's stated terms is not treated as a neutral act. This is the religious layer, and it stands apart from what a platform will or will not enforce."
     },
     {
       "t": "h2",
@@ -94,6 +105,10 @@
     {
       "t": "p",
       "x": "So run both checks. Legally: do I have a licence or permission for this exact file, for this exact use, including commercial use if my channel earns? Religiously: is the recitation sound and attributed correctly, and am I presenting it without distortion?"
+    },
+    {
+      "t": "p",
+      "x": "The licensing layer answers a different question: what has the owner permitted, in writing. A file can be religiously permissible to use and still be restricted by its publisher, and the reverse is also true. Keeping the two questions separate is what stops the argument from going in circles."
     },
     {
       "t": "h2",
@@ -114,11 +129,19 @@
       "x": "Text corpora have their own terms. Tanzil publishes a text licence that distinguishes personal use from redistribution, and Quran.com publishes terms of service. If you are building an app or a channel that reproduces the Arabic text, read both pages rather than assuming the text's public nature covers the file."
     },
     {
+      "t": "p",
+      "x": "Read for four things and ignore the rest: may I reuse it, must I credit someone, may I use it commercially, and may I modify it. Those four cover almost every situation a channel meets, and a licence that does not answer them clearly is a licence to avoid."
+    },
+    {
+      "t": "p",
+      "x": "If the licence text is longer than a page, search it for the word commercial and read that paragraph twice. That single word decides more channel disputes than any other clause, and it is usually the one people skip. And if it does not use the word at all, assume the answer is no. A licence that avoids the question is not permission, it is silence. Read it as a publisher would read it, not as a fan."
+    },
+    {
       "t": "h2",
       "x": "Practical decisions for a channel"
     },
     {
-      "t": "steps",
+      "t": "ol",
       "items": [
         "Decide the source of every audio track before you edit, not after.",
         "Save the licence page or the written permission next to the project file.",
@@ -130,6 +153,166 @@
     {
       "t": "p",
       "x": "That log is the single most useful asset a small channel can keep. When a claim arrives, the difference between resolving it in a day and losing the account is whether you can produce the source and the licence in one message."
+    },
+    {
+      "t": "p",
+      "x": "For a channel, three decisions cover most of the risk: use one or two audio sources you can prove, avoid background music entirely, and put the attribution where the licence asks for it. Those three are boring, and boring is what a channel needs to keep publishing."
+    },
+    {
+      "t": "h2",
+      "x": "The text: why a modern printed page is not free to copy"
+    },
+    {
+      "t": "p",
+      "x": "The words of the Quran are not anyone's property, but a particular digital text file is a work of editing: someone chose the orthography, the verse numbering, the diacritics, and the encoding. That editorial work is what the licence covers, and it is why copying a whole file into an app is different from reciting from memory."
+    },
+    {
+      "t": "p",
+      "x": "This distinction explains a confusion that catches people out: they assume that because the text is sacred and public, every file of it is free. The safe habit is to know which file you are using and what its terms say, and to credit it where the terms ask for credit."
+    },
+    {
+      "t": "h2",
+      "x": "The recitation: performance rights"
+    },
+    {
+      "t": "p",
+      "x": "A recitation is a performance, and a recording of a performance is a separate work with its own rights. A reciter who allows his recitations to be streamed has not thereby allowed them to be downloaded and republished, and a studio that produced the recording may hold rights of its own in it."
+    },
+    {
+      "t": "p",
+      "x": "This is the layer that produces most claims on channels. It is also the layer people assume is settled by good intentions. It is not: the question is what the recording's publisher permits, and where that permission is written down."
+    },
+    {
+      "t": "h2",
+      "x": "The recording: who owns the file"
+    },
+    {
+      "t": "p",
+      "x": "A recording has a producer, an engineer, a room and a master. Even when the reciter is generous, the file may not be his to give away, and the master may belong to a studio or a label. This is why the same reciter can have one recording you may use and another you may not."
+    },
+    {
+      "t": "p",
+      "x": "When you cannot tell who holds the rights to a file, treat it as unusable for publishing and find another. That is not pessimism; it is the only position that survives a claim."
+    },
+    {
+      "t": "h2",
+      "x": "Public domain, open licence, and everything else"
+    },
+    {
+      "t": "p",
+      "x": "Three categories cover almost every file you will meet: public domain, which you may use freely; open licences such as Creative Commons, which allow use under stated conditions; and everything else, which is all rights reserved by default. The middle category is the one people misread, because the conditions are specific and they are not optional."
+    },
+    {
+      "t": "p",
+      "x": "An open licence is a grant with terms, not an absence of terms. If the terms require attribution, the attribution is part of the permission. If they forbid commercial use, a channel with advertising is commercial use, whatever the channel's intentions are."
+    },
+    {
+      "t": "h2",
+      "x": "Attribution that actually satisfies a licence"
+    },
+    {
+      "t": "p",
+      "x": "Attribution is not a thank-you line. It is the specific information the licence asks for, in the place it asks for it: usually the title, the creator, the licence, and a link to the licence text. Putting the reciter's name in the video description without the licence name may not satisfy the licence at all."
+    },
+    {
+      "t": "p",
+      "x": "Keep a record for every file: where you got it, what the licence said, and where you displayed the attribution. That record is what turns an accusation into a conversation, and it takes a minute per file."
+    },
+    {
+      "t": "h2",
+      "x": "What a claim costs even when you are right"
+    },
+    {
+      "t": "p",
+      "x": "A claim is not only a legal event; it is an interruption. A video can be blocked, a channel can lose the ability to publish for a period, and the appeal takes days you would rather spend making the next video. Being right does not restore the lost week."
+    },
+    {
+      "t": "p",
+      "x": "That asymmetry is the argument for caution: the cost of using a file you are unsure about is much higher than the cost of choosing a different file, and the difference in the finished video is usually invisible to the viewer."
+    },
+    {
+      "t": "h2",
+      "x": "Building a library you can prove"
+    },
+    {
+      "t": "p",
+      "x": "The long-term solution is a small library of files you have checked, with the evidence kept beside them. Ten files you can prove are better than a hundred you cannot, because the ten support every video you make and the hundred support a permanent low-level worry."
+    },
+    {
+      "t": "p",
+      "x": "Start the library with the files you already use. For each one, write down the source, the licence, and where the attribution goes. What you find in that exercise will tell you more about your channel's risk than any general guide can."
+    },
+    {
+      "t": "h2",
+      "x": "Reciters who publish their own work"
+    },
+    {
+      "t": "p",
+      "x": "Some reciters and publishers state plainly what they allow: free use with attribution, no commercial use, or no reuse at all. Those statements are the most useful thing you can find, because they settle the question at its source rather than through a third party's summary."
+    },
+    {
+      "t": "p",
+      "x": "Look for them on the publisher's own site rather than in a video description reposted by someone else. A statement copied by a fan page is not the publisher's statement, and it will not help you if a claim arrives."
+    },
+    {
+      "t": "h2",
+      "x": "Where licence information usually lives"
+    },
+    {
+      "t": "p",
+      "x": "Licence information is rarely where you would expect. It is often in a site's terms page, in a footer link called legal or licensing, in a metadata field of the file, or in a line on the download page. When none of those exist, the absence is the answer: no stated licence means all rights reserved."
+    },
+    {
+      "t": "p",
+      "x": "This is why the sixty-second check in this article is a check of the page you downloaded from, not of the file. The file can tell you what it is; only the publisher can tell you what you may do with it."
+    },
+    {
+      "t": "h2",
+      "x": "Background audio: music, nasheed and ambient sound"
+    },
+    {
+      "t": "p",
+      "x": "The rules for background audio are the same as for recitation, and the risk is higher because music is more aggressively monitored. A nasheed is not automatically free, an ambient loop from a stock library is not free outside its licence, and a track labelled no copyright may still be someone's work with a misleading title."
+    },
+    {
+      "t": "p",
+      "x": "For Quran videos the simplest position is also the best one: no background audio under the recitation. It removes a whole category of claims, and it usually sounds better, as the section on mixing in <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a> explains."
+    },
+    {
+      "t": "h2",
+      "x": "Images, thumbnails and screenshots"
+    },
+    {
+      "t": "p",
+      "x": "A photograph of a mosque, a page of a printed mushaf, or a screenshot of an app is a work with an owner. Using one as a thumbnail is publishing it. The safe sources are your own photographs, files with a stated licence, and images whose licence you have recorded."
+    },
+    {
+      "t": "p",
+      "x": "Screenshots deserve a special note: a screenshot of a website includes the site's design, its text and possibly its images. It is fine for commentary and risky as decoration, and the difference is whether the screenshot is the subject of what you are saying."
+    },
+    {
+      "t": "h2",
+      "x": "When a claim arrives"
+    },
+    {
+      "t": "p",
+      "x": "Do three things in this order: stop publishing that file, find your record of where it came from, and respond with that record rather than with an argument. A claim handled with evidence in the first day is usually resolved; a claim handled with indignation is usually escalated."
+    },
+    {
+      "t": "p",
+      "x": "Then replace the file, not the video, if the platform allows it. Rebuilding a video around a licensed recording is an afternoon; losing the video entirely is a permanent gap in a series you were building."
+    },
+    {
+      "t": "h2",
+      "x": "What to tell someone starting a channel"
+    },
+    {
+      "t": "p",
+      "x": "Tell them the three-layer distinction first, because it prevents most of the confusion: the text, the recitation, and the recording are separate. Then tell them the one habit that matters: keep a record of the licence for every file, at the moment you download it."
+    },
+    {
+      "t": "p",
+      "x": "And tell them the honest part: this is not legal advice, it is a way to make decisions you can defend. For a specific dispute, a lawyer's hour costs less than a strike on a channel you spent a year building."
     },
     {
       "t": "h2",
@@ -144,6 +327,10 @@
       "x": "The honest position is simple: the words are free, the performance and the recording are not, and the only durable way to publish is with permission you can show."
     },
     {
+      "t": "p",
+      "x": "There is one more uncomfortable thing worth saying: most people who run channels never read a licence, and most of them are never caught. That does not make the practice safe; it makes it common. The channels that last are the ones that can answer the question when it arrives."
+    },
+    {
       "t": "h2",
       "x": "The fair-use misunderstanding"
     },
@@ -156,6 +343,10 @@
       "x": "For a Quran channel, the practical answer is simpler than the legal theory: do not rely on fair use for the audio. A thirty-second clip of a recitation is the whole point of the recitation, not a quotation of it, and the market effect is direct."
     },
     {
+      "t": "p",
+      "x": "Fair use is a defence argued after the fact, not a permission granted in advance, and it is narrower than the internet believes. A short clip is not automatically fair use, and a non-commercial channel is not automatically exempt. If you are relying on fair use, you are relying on an argument you may have to make."
+    },
+    {
       "t": "h2",
       "x": "What a claim actually looks like"
     },
@@ -166,6 +357,10 @@
     {
       "t": "p",
       "x": "Repeat claims escalate. A channel with several unresolved claims loses features before it loses the account, and losing features is often the quieter problem: fewer recommendations, limited uploads, no monetization."
+    },
+    {
+      "t": "p",
+      "x": "A claim usually arrives as a notification from the platform, naming the work and the claimant, and offering options: remove, replace, or dispute. Read which of the three the platform is offering before you click anything, because the default option is often the one that costs you the video."
     },
     {
       "t": "h2",
@@ -186,28 +381,62 @@
     {
       "t": "p",
       "x": "Keep the log even when nothing goes wrong, especially then. It costs a line per video and it is the only thing that turns a claim into a ten-minute task instead of a bad week."
+    },
+    {
+      "t": "callout",
+      "title": "",
+      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "The design that avoids claims is simple: one source per video that you have checked, no third-party images, no background music, and an attribution line you copy from your own record. It costs ten minutes per video and removes the category of problem that interrupts channels."
+    },
+    {
+      "t": "p",
+      "x": "If you want the practical side of sourcing and downloading, <a href='/articles/quran-audio-download-rights/'>the guide to audio download rights</a> goes through it step by step, and the cost of free tools, including what their libraries allow, is covered in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs you</a>."
+    },
+    {
+      "t": "p",
+      "x": "The revealed text is not owned by anyone. A reciter's performance and the specific recording are separate, and those are where rights exist."
+    },
+    {
+      "t": "p",
+      "x": "No. Public availability is not a licence. You need your own recording, a licence that permits your use, or written permission."
+    },
+    {
+      "t": "p",
+      "x": "Dar al-Ifta's 1984 fatwa on authors' rights holds that a creator's right is protected and that using a work without permission is not permitted. It concerns books, but the principle is about effort and property, not about the medium."
+    },
+    {
+      "t": "p",
+      "x": "Credit satisfies attribution requirements in some licences and does nothing for licences that forbid reuse. It is necessary in most cases and sufficient in none by itself."
+    },
+    {
+      "t": "p",
+      "x": "Yes. A translation is a separate creative work with its own translator and publisher, so check their terms independently of the Arabic text."
     }
   ],
   "faq": [
     [
       "Is the Quran copyrighted?",
-      "The revealed text is not owned by anyone. A reciter's performance and the specific recording are separate, and those are where rights exist."
+      ""
     ],
     [
       "Can I use any recitation I find online?",
-      "No. Public availability is not a licence. You need your own recording, a licence that permits your use, or written permission."
+      ""
     ],
     [
       "Does Islamic law recognise copyright?",
-      "Dar al-Ifta's 1984 fatwa on authors' rights holds that a creator's right is protected and that using a work without permission is not permitted. It concerns books, but the principle is about effort and property, not about the medium."
+      ""
     ],
     [
       "What if I credit the reciter?",
-      "Credit satisfies attribution requirements in some licences and does nothing for licences that forbid reuse. It is necessary in most cases and sufficient in none by itself."
+      ""
     ],
     [
       "Do translations have separate rights?",
-      "Yes. A translation is a separate creative work with its own translator and publisher, so check their terms independently of the Arabic text."
+      ""
     ]
   ],
   "cta": {

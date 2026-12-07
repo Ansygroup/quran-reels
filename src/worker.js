@@ -284,22 +284,6 @@ export default {
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
     const auto = await handleAutopilot(request, env, url);
     if (auto) return auto;
-    if (p === "/api/_d1proof") {
-      const k = request.headers.get("x-proof-key") || "";
-      if (!env.PROOF_KEY || k !== env.PROOF_KEY) return json(404, { error: "not found" });
-      try {
-        const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
-        const tables = t && t.results ? t.results.map((r) => r.name) : [];
-        let slot = null, slotErr = null;
-        try {
-          const one = await env.DB.prepare("SELECT count(*) AS n FROM slot_claims").first();
-          slot = one ? one.n : null;
-        } catch (e) { slotErr = String(e && e.message || e); }
-        return json(200, { tables, slot_claims: slot, slot_error: slotErr }, "no-store");
-      } catch (e) {
-        return json(200, { error: String(e && e.message || e) }, "no-store");
-      }
-    }
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });
     return serveAsset(request, env, p);
   },
