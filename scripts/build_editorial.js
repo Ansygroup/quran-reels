@@ -172,6 +172,9 @@ function page(a, all) {
   const hubHtml = cluster && cluster.hub
     ? '<p class="ed-hub-link" style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">' + (lang === "en" ? "This article is part of the path: " : "هذا المقال جزء من مسار: ") + '<a href="' + cluster.hub.href + '" style="color:var(--gold-3);font-weight:700">' + esc(cluster.hub.name) + "</a></p>"
     : "";
+  const clusterTop = cluster && cluster.hub
+    ? '<a class="ed-cluster" href="' + cluster.hub.href + '"><span>' + (lang === "en" ? "Part of the path" : "ضمن المسار") + '</span><b>' + esc(cluster.hub.name) + '</b><i>' + (lang === "en" ? "See the whole cluster" : "شوف العنقود كامل") + "</i></a>"
+    : "";
   const toolHref = cluster ? (cluster.tool[lang] || cluster.tool.ar) : "";
   const toolName = cluster ? (cluster.toolName[lang] || cluster.toolName.ar) : "";
   const toolHtml = toolHref
@@ -213,7 +216,7 @@ function page(a, all) {
     '<link rel="icon" href="' + ICON + '">\n' +
     '<link rel="apple-touch-icon" href="/img/icon-192.png?v=2">\n' +
     '<link rel="stylesheet" href="/css/style.css?v=3">\n' +
-    '<link rel="stylesheet" href="/css/editorial.css?v=1">\n' +
+    '<link rel="stylesheet" href="/css/editorial.css?v=2">\n' +
     ldJson(a, loc, ogImg, readMin, wc) + "\n</head>\n<body>\n" + header(lang) +
     '<main class="ed-main"><div class="ed-wrap">' +
     '<nav class="ed-crumb"><a href="' + (lang === "en" ? "/en/" : "/") + '">' + t.home + '</a> ← <a href="' + base + '">' + t.library + "</a> ← " + a.h1 + "</nav>" +
@@ -221,7 +224,7 @@ function page(a, all) {
     (a.kicker ? '<span class="ed-kicker">' + a.kicker + "</span>" : "") +
     '<h1 class="ed-h1">' + a.h1 + "</h1>" +
     '<p class="ed-dek">' + a.dek + "</p>" +
-    '<div class="ed-meta">' + metaLine + "</div></header>" +
+    '<div class="ed-meta">' + metaLine + "</div></header>" + clusterTop +
     '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="' + heroW + '" height="' + heroH + '" style="aspect-ratio:' + heroW + '/' + heroH + '" fetchpriority="high" decoding="async">' +
     (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
     tocHtml +
