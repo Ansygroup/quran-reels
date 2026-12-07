@@ -207,6 +207,10 @@
       "x": "Name the layers if the app allows it. When you come back to a project after a week, named layers tell you which line is which, and unnamed ones make you re-watch the whole clip to find the one you need to nudge."
     },
     {
+      "t": "p",
+      "x": "If the video carries a translation as well, the layer rules change: two languages on one line is the fastest way to make both unreadable on a phone. The arrangement that survives a small screen is in <a href='/en/articles/quran-translation-video-guide/'>the translation video guide</a>."
+    },
+    {
       "t": "h2",
       "x": "Font, size and the Arabic shaping problem"
     },
