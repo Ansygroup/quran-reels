@@ -5,6 +5,9 @@
   "kv_namespaces": [
     { "binding": "KV", "id": "dd82da751dee4191a82383f1574d472d" }
   ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "quranreels-autopilot", "database_id": "7fe7b342-a240-44cf-9a8c-afb98ad535a6" }
+  ],
   // كرون واحد فقط (حد Free = 5 للحساب كله): كل 15 دقيقة، وجواه تمييز الاثنين 03:00 UTC للـContent Sync
   "triggers": { "crons": ["*/15 * * * *"] },
   "routes": [
