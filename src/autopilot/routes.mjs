@@ -12,6 +12,11 @@ import { dueSlot, nextSlot, missedSlots, localDayKey, shiftDay } from "./schedul
 import { reserveUpload, releaseUpload, readUsage, readMinuteUsage, projectOf, quotaDayKey, DAILY_UPLOAD_CAP, MINUTE_UPLOAD_CAP, MAX_ACCOUNTS_PER_PROJECT } from "./quota.mjs";
 import { seal, open, b64urlEncode, b64urlDecode } from "./tokens.mjs";
 import { requireUser } from "./firebase-auth.mjs";
+
+/* خطاف للاختبار المحلي فقط (tests/oauth_harness): الإنتاج مبيندهوش أبدًا،
+   فمفيش أي طريقة من الشبكة تتحكم في التحقق من المستخدم. */
+let verifyUser = (request, env) => requireUser(request, env);
+export function __setUserVerifierForTests(fn) { verifyUser = fn; }
 import * as YT from "./youtube.mjs";
 import * as S from "./store.mjs";
 import { blobs, BLOB_MAX_BYTES, oversizeMessage, sizeLabel } from "./blobstore.mjs";
@@ -71,7 +76,7 @@ function redirectUri(env, url) {
  * works for a caller that already has a session cookie.
  */
 async function oauthStart(request, env, url) {
-  const uid = await requireUser(request, env);
+  const uid = await verifyUser(request, env);
   if (!uid) return json(401, { error: "سجل الدخول أولًا" });
   if (!env.GOOGLE_CLIENT_ID || !env.OAUTH_STATE_KEY) return json(503, { error: "إعداد جوجل غير مكتمل على الخادم" });
   const state = await signState(env, { uid, exp: Date.now() + 10 * 60 * 1000, n: crypto.randomUUID() });
@@ -180,7 +185,7 @@ async function warnMissingLock(env, now) {
 }
 
 async function autopilotApi(request, env, url) {
-  const uid = await requireUser(request, env);
+  const uid = await verifyUser(request, env);
   if (!uid) return json(401, { error: "سجل الدخول أولًا" });
 
   if (request.method === "GET") {
@@ -260,7 +265,7 @@ async function autopilotApi(request, env, url) {
 /* -------------------------------------------------------------------- library */
 
 async function publishApi(request, env) {
-  const uid = await requireUser(request, env);
+  const uid = await verifyUser(request, env);
   if (!uid) return json(401, { error: "سجل الدخول أولًا" });
   if (request.method !== "POST") return json(405, { error: "method" });
 

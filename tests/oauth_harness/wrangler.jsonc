@@ -1,0 +1,11 @@
+{
+  "name": "oauth-harness",
+  "main": "entry.mjs",
+  "compatibility_date": "2026-11-01",
+  "kv_namespaces": [{ "binding": "KV", "id": "oauth-harness-local-only" }],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "harness-client-id.apps.googleusercontent.com",
+    "GOOGLE_CLIENT_SECRET": "harness-client-secret",
+    "OAUTH_STATE_KEY": "harness-state-key-32-bytes-long-aaaa"
+  }
+}
