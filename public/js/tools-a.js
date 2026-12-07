@@ -650,7 +650,7 @@ registerTool("sawm", {
           <div class="panel-title"><span class="ic">📊</span> إحصاءات الشهر</div>
           <table class="tbl">
             <tr><td>أيام الصيام الكاملة</td><td class="gold" data-s1>0</td></tr>
-            <tr><td>أيام البيض (الاثنين/الخميس/السبت)</td><td class="gold" data-s2>0</td></tr>
+            <tr><td>أيام البيض (١٣ و١٤ و١٥ من الشهر الهجري)</td><td class="gold" data-s2>0</td></tr>
             <tr><td>أيام القضاء المنجزة</td><td class="gold" data-s3>0</td></tr>
             <tr><td>إجمالي الأيام المعلّمة</td><td class="gold" data-s4>0</td></tr>
           </table>
@@ -731,7 +731,7 @@ registerTool("qada", {
           <div class="panel-title"><span class="ic">✅</span> سجّل قضاءك</div>
           <div class="row-2">
             <div class="field"><div class="label"><b>الصلاة</b></div><select class="select" data-p>${PR.map(p => `<option value="${p.k}">${p.n}</option>`).join("")}</select></div>
-            <div class="field"><div class="label"><b>عدد الركعات/الصلوات</b></div><input class="input" type="number" min="1" value="1" data-c></div>
+            <div class="field"><div class="label"><b>عدد الصلوات المقضية</b></div><input class="input" type="number" min="1" value="1" data-c></div>
           </div>
           <div class="field"><div class="label"><b>ملاحظة (اختياري)</b></div><input class="input" data-note placeholder="مثال: صيام يوم…" data-x></div>
           <button class="btn btn-em btn-block" data-add>✓ سجّل قضاءًا (يُخصم من الرصيد)</button>
