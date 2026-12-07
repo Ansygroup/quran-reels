@@ -96,6 +96,9 @@ const Creator = {
     const rFrom = $("#rngFrom"), rTo = $("#rngTo");
     if (rFrom) { rFrom.max = count; rFrom.value = Selection.from; }
     if (rTo) { rTo.max = count; rTo.value = Selection.to; }
+    const tf = $("#txtFrom"), tt = $("#txtTo");
+    if (tf) tf.value = toAr(Selection.from);
+    if (tt) tt.value = toAr(Selection.to);
     const info = $("#segInfo");
     if (info) info.textContent = `المقطع: الآيات ${toAr(Selection.from)}–${toAr(Selection.to)} من ${toAr(count)}.`;
     const lic = this._chapterLicense(ch, Selection.surah);
@@ -218,23 +221,29 @@ const Creator = {
       this._syncVerses();
       save();
     });
+    /* الأرقام عربية في كل الواجهة، فبنقرا المدخل العربي كمان. */
+    const arNum = (v) => {
+      const s2 = String(v == null ? "" : v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g, "");
+      const n = parseInt(s2, 10);
+      return isFinite(n) ? n : 0;
+    };
     const rangeChanged = () => {
       const count = Quran.ayahCount(Selection.surah);
-      let f = Math.max(1, Math.min(count, parseInt($("#txtFrom").value) || 1));
-      let t = Math.max(1, Math.min(count, parseInt($("#txtTo").value) || 1));
+      let f = Math.max(1, Math.min(count, arNum($("#txtFrom").value) || 1));
+      let t = Math.max(1, Math.min(count, arNum($("#txtTo").value) || 1));
       if (t < f) [f, t] = [t, f];
       if (t - f + 1 > 40) t = f + 39;
       Selection.from = f; Selection.to = t;
-      $("#txtFrom").value = f; $("#txtTo").value = t;
+      $("#txtFrom").value = toAr(f); $("#txtTo").value = toAr(t);
       this._syncVerses();
       save();
     };
     $("#txtFrom").addEventListener("change", rangeChanged);
     $("#txtTo").addEventListener("change", rangeChanged);
-    $("#stepFromM").addEventListener("click", () => { $("#txtFrom").value = Math.max(1, Selection.from - 1); rangeChanged(); });
-    $("#stepFromP").addEventListener("click", () => { $("#txtFrom").value = Selection.from + 1; rangeChanged(); });
-    $("#stepToM").addEventListener("click", () => { $("#txtTo").value = Math.max(1, Selection.to - 1); rangeChanged(); });
-    $("#stepToP").addEventListener("click", () => { $("#txtTo").value = Selection.to + 1; rangeChanged(); });
+    $("#stepFromM").addEventListener("click", () => { $("#txtFrom").value = toAr(Math.max(1, Selection.from - 1)); rangeChanged(); });
+    $("#stepFromP").addEventListener("click", () => { $("#txtFrom").value = toAr(Selection.from + 1); rangeChanged(); });
+    $("#stepToM").addEventListener("click", () => { $("#txtTo").value = toAr(Math.max(1, Selection.to - 1)); rangeChanged(); });
+    $("#stepToP").addEventListener("click", () => { $("#txtTo").value = toAr(Selection.to + 1); rangeChanged(); });
 
     /* سلايدر المقطع (للقُرّاء أصحاب ملف السورة الكامل) */
     const syncSeg = (which) => {
@@ -245,7 +254,7 @@ const Creator = {
       f = Math.max(1, Math.min(f, count));
       t = Math.max(f, Math.min(t, count));
       $("#rngFrom").value = f; $("#rngTo").value = t;
-      $("#txtFrom").value = f; $("#txtTo").value = t;
+      $("#txtFrom").value = toAr(f); $("#txtTo").value = toAr(t);
       $("#txtFrom").dispatchEvent(new Event("change"));
       const info = $("#segInfo");
       if (info) info.textContent = `المقطع: الآيات ${toAr(f)}–${toAr(t)} من ${toAr(count)}.`;
@@ -255,7 +264,7 @@ const Creator = {
     $("#btnWholeSurah")?.addEventListener("click", () => {
       const count = Quran.ayahCount(Selection.surah);
       $("#rngFrom").value = 1; $("#rngTo").value = count;
-      $("#txtFrom").value = 1; $("#txtTo").value = count;
+      $("#txtFrom").value = toAr(1); $("#txtTo").value = toAr(count);
       $("#txtFrom").dispatchEvent(new Event("change"));
       const info = $("#segInfo");
       if (info) info.textContent = `السورة كاملة: ${toAr(count)} آية.`;

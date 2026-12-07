@@ -544,7 +544,9 @@ class ReelRenderer {
     let line = "";
     for (const w of words) {
       const test = line ? line + " " + w : w;
-      if (c.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+      /* هامش أمان ٦٪: عرض التقدّم في الأميري بيقلّ عن عرض الحروف والحَرَكات
+         المرسومة، فبلا الهامش كان السطر يلمس حافة الكارت. */
+      if (c.measureText(test).width * 1.06 > maxW && line) { lines.push(line); line = w; }
       else line = test;
     }
     if (line) lines.push(line);
@@ -553,14 +555,28 @@ class ReelRenderer {
     return val;
   }
 
+  /* حجم خط واحد لكل آيات المقطع، محسوب على أطول آية فيه: كان الحجم واحد
+     للكل فالنص الطويل كان بيخرج بره الكارت ويُقطع (شوف 2026-12-07). */
+  _segmentFontSize(verses, maxW, maxH, basePx) {
+    const key = "seg|" + Math.round(maxW) + "|" + Math.round(maxH) + "|" + Math.round(basePx) + "|" + verses.map(v => v.text).join("\u0001");
+    if (this._segSizeCache && this._segSizeCache.key === key) return this._segSizeCache.size;
+    let size = basePx;
+    for (const v of verses) {
+      const f = this._fitAyah(v.text, maxW, maxH, basePx);
+      if (f.size < size) size = f.size;
+    }
+    this._segSizeCache = { key, size };
+    return size;
+  }
   _fitAyah(text, maxW, maxH, basePx) {
     let size = basePx;
-    const min = basePx * 0.55;
+    const min = basePx * 0.4;
     while (size > min) {
       const font = `${size}px AmiriQuran, Amiri, serif`;
       const { lines } = this._wrap(text, font, maxW);
       const lh = size * 1.9;
-      if (lines.length * lh <= maxH) return { lines, size, lh };
+      const widest = lines.reduce((m, ln) => Math.max(m, this.ctx.measureText(ln).width), 0);
+      if (lines.length * lh <= maxH && widest * 1.06 <= maxW) return { lines, size, lh };
       size *= 0.92;
     }
     const font = `${min}px AmiriQuran, Amiri, serif`;
@@ -644,8 +660,10 @@ class ReelRenderer {
     if (st.motion) st.startedAt = st.startedAt || now;
     const t = (now - (st._t0 || (st._t0 = now))) / 1000;
     if (this.bgImg) {
-      const scale = st.motion ? 1.05 + 0.07 * prog : 1.05;
-      const drift = st.motion ? Math.sin(prog * Math.PI) * H * 0.015 : 0;
+      /* زووم بطيء واضح على طول الفيديو + انزياح رأسي خفيف: الحركة كانت شبه
+         معدومة (٧٪) فالفيديو كان شكله صورة ثابتة. */
+      const scale = st.motion ? 1.02 + 0.16 * prog : 1.05;
+      const drift = st.motion ? Math.sin(prog * Math.PI) * H * 0.02 : 0;
       this._cover(this.bgImg, W, H, scale, drift);
     } else if (this.bgGrad) {
       const g = c.createLinearGradient(0, 0, W, H);
@@ -705,8 +723,12 @@ class ReelRenderer {
     const cardX = W * 0.065, cardW = W * 0.87;
     const basePx = Math.min(W * 0.066, H * 0.042) * (st.fontSize / 100);
     const maxTextH = vertical ? H * 0.34 : H * 0.42;
-    const maxTextW = cardW - 120 * S;
-    const fit = this._fitAyah(text, maxTextW, maxTextH, basePx);
+    /* بادينج داخلي ثابت ٨٠px لكل جنب + مساحة ميدالية رقم الآية، فمفيش نص
+       بيلمس حافة الكارت ولا يتقطع. */
+    const numR = 26 * S;
+    const maxTextW = cardW - 210 * S - (2 * numR + 20 * S);
+    const segSize = this._segmentFontSize(st.verses, maxTextW, maxTextH, basePx);
+    const fit = this._fitAyah(text, maxTextW, maxTextH, segSize);
 
     /* الترجمة */
     let transLines = [];
@@ -721,7 +743,7 @@ class ReelRenderer {
     const lineTotH = fit.lines.length * fit.lh;
     const transH = transLines.length ? transLines.length * (fit.size * 0.42 * 1.55) + 26 * S : 0;
     const contentH = lineTotH + transH;
-    const cardH = contentH + 150 * S;
+    const cardH = contentH + 176 * S;
     const cardY = (vertical ? H * 0.44 : H * 0.42) - cardH / 2 + rise;
 
     if (st.style === "banner") {
@@ -780,22 +802,27 @@ class ReelRenderer {
     }
     c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
 
-    /* رقم الآية المедالية */
-    const numY = startY + (fit.lines.length - 1) * fit.lh + fit.lh * 0.62 + 6 * S;
-    const numR = 26 * S;
-    c.beginPath(); c.arc(W / 2, numY + (transH ? 0 : 4 * S), numR, 0, Math.PI * 2);
+    /* رقم الآية في ميدالية على آخر سطر، ملتصقة بآخر كلمة (العربية من اليمين
+       لليسار فنهاية السطر على الشمال) — كانت بتطلع لوحدها تحت النص. */
+    const lastY = startY + (fit.lines.length - 1) * fit.lh;
+    const lastLine = fit.lines[fit.lines.length - 1] || "";
+    c.font = `${fit.size}px AmiriQuran, Amiri, serif`;
+    const lw = c.measureText(lastLine).width;
+    const mx = W / 2 - lw / 2 - numR - 12 * S;
+    const numY = lastY;
+    c.beginPath(); c.arc(mx, numY, numR, 0, Math.PI * 2);
     c.fillStyle = "rgba(4,14,10,0.85)"; c.fill();
     c.strokeStyle = ACC.a; c.lineWidth = 2.2 * S; c.stroke();
     c.fillStyle = ACC.a;
     c.font = `700 ${24 * S}px Tajawal, sans-serif`;
-    c.fillText(toAr(verse.a), W / 2, numY + (transH ? 0 : 4 * S) + 1 * S);
+    c.fillText(toAr(verse.a), mx, numY + 1 * S);
 
     /* الترجمة */
     if (transLines.length) {
       c.fillStyle = "rgba(235,245,240,0.92)";
       const tf = Math.max(20 * S, fit.size * 0.42);
       c.font = `${tf}px Tajawal, sans-serif`;
-      const tStart = numY + 44 * S;
+      const tStart = lastY + fit.lh * 0.8;
       transLines.forEach((ln, i) => c.fillText(ln, W / 2, tStart + i * tf * 1.55));
     }
     c.globalAlpha = 1;
