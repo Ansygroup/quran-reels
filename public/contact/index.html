@@ -152,20 +152,18 @@
     if (Date.now() - t0 < 2500) { msg.textContent = "ثوانٍ قليلة فقط…"; return; }
     msg.textContent = "جارٍ الإرسال…";
     try {
-      const r = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: "1128afa4-84e3-42d1-85fd-d543b4283c42",
-          subject: "رسالة جديدة من نموذج قرآن ريلز",
-          from_name: name.slice(0, 100),
-          name: name.slice(0, 100),
-          email: email.slice(0, 200),
-          message: message.slice(0, 3000)
-        })
-      });
+      // multipart/form-data keeps this a "simple" request, so the browser sends no
+      // CORS preflight; api.web3forms.com answers OPTIONS with 403.
+      const fd = new FormData();
+      fd.append("access_key", "1128afa4-84e3-42d1-85fd-d543b4283c42");
+      fd.append("subject", "رسالة جديدة من نموذج قرآن ريلز");
+      fd.append("from_name", name.slice(0, 100));
+      fd.append("name", name.slice(0, 100));
+      fd.append("email", email.slice(0, 200));
+      fd.append("message", message.slice(0, 3000));
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
       const jr = await r.json().catch(() => ({}));
-      if (!r.ok || jr.success === false) throw new Error(String(r.status));      if (!r.ok) throw new Error(r.status);
+      if (!r.ok || jr.success === false) throw new Error(String(r.status) + " " + (jr.message || ""));
       f.reset(); msg.textContent = "وصلتنا رسالتك — شكرًا لك!";
     } catch { msg.textContent = "تعذّر الإرسال الآن؛ جرّب بعد قليل من فضلك."; }
   });
