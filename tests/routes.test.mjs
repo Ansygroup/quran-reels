@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { setPublishConsent } from "../src/autopilot/consent.mjs";
 import { quotaDayKey } from "../src/autopilot/quota.mjs";
 import { FakeD1 } from "./helpers/fake-d1.mjs";
 
@@ -63,6 +64,8 @@ async function setup({ enabled = true, perDay = 3, startHour = 8, quota } = {}) 
     platform: "youtube", channel_id: "c1", channel_title: "قناة تجريبية",
     refresh_token: await seal(tokenKey, "refresh-token"), status: "connected",
   });
+  await setPublishConsent(kv, "u1", { channel_title: "قناة تجريبية", per_day: 3, visibility: "private" });
+  await kv.put(`ap:autopilot:${"u1"}`, "1");
   await S.addToLibrary(kv, "u1", { blob_key: "u/u1/a.mp4", title: "فيديو ١", caption: "وصف", hashtags: "#quran" });
   VIDEOS.store.set("u/u1/a.mp4", new Uint8Array([1, 2, 3, 4]).buffer);
   if (quota !== undefined) await kv.put(`ap:quota:unset:${quotaDayKey(SLOT_NOW)}`, String(quota));

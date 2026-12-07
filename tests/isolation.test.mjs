@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { handleAutopilot, runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { setPublishConsent } from "../src/autopilot/consent.mjs";
 import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 const PROJECT = "booming-banner-477420-h3";
@@ -77,6 +78,8 @@ async function seed(kv, r2, uid, { channel, video, publishedAgoDays = 0 } = {}) 
     platform: "youtube", channel_id: `ch-${uid}`, channel_title: channel,
     refresh_token: await seal(TOKEN_KEY, `refresh-${uid}`), status: "connected",
   });
+  await setPublishConsent(kv, uid, { channel_title: "قناة تجريبية", per_day: 3, visibility: "private" });
+  await kv.put(`ap:autopilot:${uid}`, "1");
   const item = await S.addToLibrary(kv, uid, { blob_key: `u/${uid}/v.mp4`, title: video });
   await r2.put(item.blob_key, new Uint8Array([1, 2, 3]));
   if (publishedAgoDays) {

@@ -19,6 +19,10 @@ let verifyUser = (request, env) => requireUser(request, env);
 export function __setUserVerifierForTests(fn) { verifyUser = fn; }
 import * as YT from "./youtube.mjs";
 import * as S from "./store.mjs";
+import {
+  autoUploadGate, visibilityFor, uploadedCount, logUpload, readKillSwitch,
+  readUploadLog, getPublishConsent, setPublishConsent, setKillSwitch, setAutopilotSwitch, readAutopilotSwitch, consentId,
+} from "./consent.mjs";
 import { blobs, BLOB_MAX_BYTES, oversizeMessage, sizeLabel } from "./blobstore.mjs";
 
 const MAX_BODY = 8 * 1024 * 1024; // metadata only; the video bytes go to R2
@@ -208,6 +212,10 @@ async function autopilotApi(request, env, url) {
       },
       health: healthOf(env),
       missed: await missedForDay(env.KV, uid, settings, now),
+      consent: await getPublishConsent(env.KV, uid),
+      autopilot_switch: await readAutopilotSwitch(env.KV, uid),
+      kill_switch: await readKillSwitch(env.KV),
+      uploads: await readUploadLog(env.KV, uid),
       notifications: await S.getNotifications(env.KV, uid),
     });
   }
@@ -233,6 +241,32 @@ async function autopilotApi(request, env, url) {
     const out = await S.saveSettings(env.KV, uid, { enabled: body.enabled }, body.expected_revision ?? null);
     if (!out.ok) return json(409, { code: "revision_required", error: "حدّث الصفحة قبل الحفظ", settings: out.current });
     return json(200, { settings: out.settings });
+  }
+
+  if (body.action === "set_publish_consent") {
+    const conn = await S.getConnection(env.KV, uid);
+    if (!conn || conn.status !== "connected") return json(409, { error: "اربط قناة يوتيوب الأول" });
+    const out = await setPublishConsent(env.KV, uid, {
+      channel_title: body.channel_title || conn.channel_title,
+      per_day: body.per_day,
+      visibility: body.visibility,
+      now: new Date(),
+    });
+    if (!out.ok) return json(400, { code: out.reason, error: "موافقة النشر غير مكتملة" });
+    return json(200, { consent: out.consent });
+  }
+
+  if (body.action === "set_autopilot") {
+    if (typeof body.on !== "boolean") return json(400, { error: "حالة الأتمتة غير صالحة" });
+    const out = await setAutopilotSwitch(env.KV, uid, body.on);
+    if (!out.ok) return json(409, { code: out.reason, error: "محتاج موافقة نشر الأول" });
+    return json(200, { autopilot_switch: out.on });
+  }
+
+  if (body.action === "set_kill_switch") {
+    if (typeof body.on !== "boolean") return json(400, { error: "حالة مفتاح الإيقاف غير صالحة" });
+    const out = await setKillSwitch(env.KV, body.on, { by: uid });
+    return json(200, { kill_switch: out });
   }
 
   if (body.action === "save") {
@@ -313,8 +347,12 @@ async function publishApi(request, env) {
   if (!reserved.ok) return json(429, { error: "حصة الرفع اليومية خلصت — جرّب بكرة" });
 
   try {
-    const out = await uploadOne(env, uid, conn, video, new Date(now.getTime() + 60 * 1000));
-    return json(200, { ok: true, ...out });
+    // نفس قاعدة أول ٣ رفعات بتنطبق على النشر اليدوي كمان
+    const consent = (await getPublishConsent(env.KV, uid)) || { visibility: "private" };
+    const visibility = visibilityFor(consent, await uploadedCount(env.KV, uid));
+    const out = await uploadOne(env, uid, conn, video, new Date(now.getTime() + 60 * 1000), visibility);
+    await logUpload(env.KV, uid, { video_id: out.videoId, url: out.url, visibility, consent_id: await consentId(consent), title: video.title, at: now.toISOString(), slot: "manual" }, { now });
+    return json(200, { ok: true, visibility, ...out });
   } catch (e) {
     await releaseUpload(env.KV, now, { projectId: projectOf(env) });
     return json(502, { error: String(e.message || e).slice(0, 200), kind: e.kind || "unknown" });
@@ -323,7 +361,7 @@ async function publishApi(request, env) {
 
 /* --------------------------------------------------------------------- upload */
 
-async function uploadOne(env, uid, conn, video, publishAt, fetchImpl = fetch) {
+async function uploadOne(env, uid, conn, video, publishAt, visibility, fetchImpl = fetch) {
   const key = S.blobKeyOf(video);
   const object = key ? await blobs(env).get(key) : null;
   if (!object) {
@@ -337,6 +375,7 @@ async function uploadOne(env, uid, conn, video, publishAt, fetchImpl = fetch) {
   const bytes = await object.arrayBuffer();
   const accessToken = await accessTokenFor(env, conn, fetchImpl);
   const out = await YT.uploadVideo({
+    visibility,
     accessToken,
     bytes,
     mimeType: video.mime || "video/mp4",
@@ -433,9 +472,28 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
     const video = S.pickNextVideo(library);
     if (!video) {
       await S.notify(env.KV, uid, { kind: "empty_library", text: "المكتبة فاضية — أنشئ فيديوهات جديدة عشان الأتمتة تكمل." });
+      await logUpload(env.KV, uid, { skipped: true, reason: "empty_library", slot: due.key }, { now });
       summary.skipped++;
       continue;
     }
+
+    /* بوابات النشر: مفتاح إيقاف عام، مفتاح تشغيل لكل حساب، وموافقة نشر مكتوبة.
+     * كل تخطي بيتسجل بسببه في سجل النشر — صفر صفوف مش إجابة. */
+    const gate = await autoUploadGate(env.KV, uid, { enabled: !!settings.enabled });
+    if (!gate.ok) {
+      await logUpload(env.KV, uid, { skipped: true, reason: gate.reason, slot: due.key, video_id: video.id, title: video.title }, { now });
+      if (gate.reason === "kill_switch") summary.killed = (summary.killed || 0) + 1;
+      else summary.gated = (summary.gated || 0) + 1;
+      if (gate.reason === "consent_required") {
+        const ch = conn?.channel_title || "قناتك";
+        await S.notify(env.KV, uid, {
+          kind: "action_required", needs: "publish_consent", slot: due.key,
+          text: `محتاج موافقة نشر على القناة «${ch}» — من غيرها مفيش رفع تلقائي. الموافقة بتتاخد مرة واحدة: القناة، عدد الفيديوهات في اليوم، والظهور.`,
+        });
+      }
+      continue;
+    }
+    const visibility = visibilityFor(gate.consent, await uploadedCount(env.KV, uid));
 
     /* One atomic claim per slot: a second cron invocation at the same instant
      * cannot claim it, so the slot is uploaded exactly once. */
@@ -459,12 +517,13 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
     });
 
     try {
-      const out = await uploadOne(env, uid, conn, video, due.at, fetchImpl);
+      const out = await uploadOne(env, uid, conn, video, due.at, visibility, fetchImpl);
       await S.putSlot(env.KV, uid, due.key, {
         state: "done", video_id: video.id, attempts: attempts + 1,
         yt_id: out.videoId, url: out.url, publish_at: due.at.toISOString(), at: now.toISOString(),
       });
-      await S.notify(env.KV, uid, { kind: "uploaded", slot: due.key, url: out.url, text: `تم رفع فيديو وجدولته \u2066${due.key.replace("T", " ")}\u2069` });
+      await logUpload(env.KV, uid, { video_id: out.videoId, url: out.url, visibility, consent_id: await consentId(gate.consent), slot: due.key, title: video.title, at: now.toISOString() }, { now });
+      await S.notify(env.KV, uid, { kind: "uploaded", slot: due.key, url: out.url, text: `تم رفع فيديو وجدولته \u2066${due.key.replace("T", " ")}\u2069 (${visibility})` });
       summary.uploaded++;
     } catch (e) {
       const kind = e.kind || "retry";

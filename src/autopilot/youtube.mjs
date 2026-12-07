@@ -121,16 +121,17 @@ function validUploadLocation(loc) {
   } catch { return false; }
 }
 
-export function buildVideoBody({ title, description = "", tags = [], publishAt, madeForKids = false }) {
+export function buildVideoBody({ title, description = "", tags = [], publishAt, visibility = "private", madeForKids = false }) {
   const cleanTags = (Array.isArray(tags) ? tags : String(tags || "").split(/[\s,]+/))
     .map(t => String(t).replace(/^#/, "").trim())
     .filter(Boolean)
     .slice(0, 25);
   const status = {
-    privacyStatus: "private",
+    privacyStatus: visibility,
     selfDeclaredMadeForKids: madeForKids,
   };
-  if (publishAt) status.publishAt = new Date(publishAt).toISOString();
+  // publishAt مسموح بس لما الفيديو private: يوتيوب بيرفض الجدولة على unlisted/public.
+  if (publishAt && visibility === "private") status.publishAt = new Date(publishAt).toISOString();
   return {
     snippet: {
       title: String(title || "ريلز قرآن").slice(0, 100),
@@ -150,8 +151,8 @@ export function buildVideoBody({ title, description = "", tags = [], publishAt, 
  * slot can be retried safely. A failure during put means bytes may have landed, so
  * the caller must mark the slot ambiguous instead of retrying blindly.
  */
-export async function uploadVideo({ accessToken, bytes, mimeType = "video/mp4", meta, publishAt, fetchImpl = fetch }) {
-  const body = buildVideoBody({ ...meta, publishAt });
+export async function uploadVideo({ accessToken, bytes, mimeType = "video/mp4", meta, publishAt, visibility = "private", fetchImpl = fetch }) {
+  const body = buildVideoBody({ ...meta, publishAt, visibility });
   let init;
   try {
     init = await fetchImpl(`${UPLOAD_ENDPOINT}?uploadType=resumable&part=snippet,status`, {

@@ -72,6 +72,25 @@
 
 الاختبارات: `tests/quota.test.mjs` (اليوم بتوقيت PT، الهامش، سقف الدقيقة، الفصل بين المشاريع، التحرير، سقف ٣٣) و`tests/quota-routes.test.mjs` (إشعار `quota` + `config_error` مرة واحدة/يوم، ورفض الحساب الـ٣٤ بـ409).
 
+++ b/INTEGRATION.md
+## ٥.٤) بوابات النشر الخمسة (قبل أي رفع تلقائي)
+
+المصدر في الكود: `src/autopilot/consent.mjs`، والبوابة الوحيدة اللي الكرون بيسألها هي `autoUploadGate`.
+
+| القاعدة | المفتاح/الدالة | السلوك |
+|---|---|---|
+| ١) مقفول افتراضيًا | `ap:autopilot:<uid>` + `setAutopilotSwitch` | الحساب ما بيرفعش غير بمفتاح تشغيل صريح، والمفتاح ما بيتفتحش من غير موافقة نشر (`consent_required`) |
+| ٢) موافقة نشر منفصلة | `ap:pubconsent:<uid>` + `setPublishConsent` | اسم القناة + عدد الفيديوهات/يوم (١–٣) + الظهور (private/unlisted/public) + تاريخها ونصها |
+| ٣) مفتاح إيقاف واحد | `ap:killswitch` + `setKillSwitch` | بيتفحص **قبل** حجز السلوت: مفيش حجز ولا رفع ولا نداء ليوتيوب |
+| ٤) أول ٣ رفعات unlisted | `visibilityFor` | حتى لو الموافقة public؛ والـ`publishAt` بيتشال لأن يوتيوب بيرفض الجدولة على غير private |
+| ٥) سجل الرفع | `ap:uploadlog:<uid>` + `logUpload` | معرّف الفيديو + الوقت + الظهور + السلوت + **`consent_id`** (hash قصير من نص الموافقة)، وصفوف تخطي فيها `skipped:true` و`reason` |
+
+`reason` في صفوف التخطي: `kill_switch` / `autopilot_off` / `consent_required`. لما السبب `consent_required` بيطلع إشعار `action_required` (مش `failed`) فيه اسم القناة و`needs: "publish_consent"`.
+
+مسارات الـAPI: `POST /api/autopilot` بيقبل `set_publish_consent` و`set_autopilot` و`set_kill_switch`، و`GET /api/autopilot` بيرجّع `consent` و`autopilot_switch` و`kill_switch` و`uploads` مع باقي الحالة.
+
+الاختبارات: `tests/consent.test.mjs` — كل قاعدة ليها اختبار بيسقط لو القاعدة اتشالت (٨ تحويرات متحققة).
+
 ## ٦) المواعيد
 
 `schedule.mjs`: `per_day` ∈ {2,3}، `start_hour` (0-23)، `tz` بتوقيت المستخدم (افتراضي `Africa/Cairo`)، والفرق بين السلوتات `SLOT_GAP_HOURS = 8`. مثال للافتراضي (٣ فيديوهات، بداية ٨): 08:00 و16:00 و00:00 بتوقيت المستخدم. الكرون بيدور كل ١٥ دقيقة، والسلوت اللي عدّى نافذة السماح بيتخطّى بدل ما يتنشر متأخر.

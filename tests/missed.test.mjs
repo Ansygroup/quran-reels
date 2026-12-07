@@ -9,6 +9,7 @@ import { handleAutopilot, runAutopilot } from "../src/autopilot/routes.mjs";
 import { SLOT_GRACE_MS } from "../src/autopilot/schedule.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { setPublishConsent } from "../src/autopilot/consent.mjs";
 import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 const PROJECT = "booming-banner-477420-h3";
@@ -49,6 +50,8 @@ async function seed() {
     platform: "youtube", channel_id: "c1", channel_title: "قناة",
     refresh_token: await seal(TOKEN_KEY, "refresh"), status: "connected",
   });
+  await setPublishConsent(kv, UID, { channel_title: "قناة تجريبية", per_day: 3, visibility: "private" });
+  await kv.put(`ap:autopilot:${UID}`, "1");
   // المستخدم شغّل الأتمتة قبل كده، فالسلوتات الفايتة بتاعته فعلًا
   const stored = JSON.parse(await kv.get(S.K.settings(UID)));
   stored.updated_at = "2026-12-01T00:00:00.000Z";
