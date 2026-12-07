@@ -43,4 +43,5 @@ Allow: /
 
 # دليل الموقع للآلات: /llms.txt  (وصف موجز للآلة للنطاق)
 # خريطة الموقع: https://quran-reels-tau.vercel.app/sitemap.xml
-Sitemap: https://quran-reels-tau.vercel.app/sitemap.xml
+Sitemap: https://quranreels.chatora.us.ci/sitemap.xml
+Sitemap: https://quranreels.chatora.us.ci/sitemap-pages.xml

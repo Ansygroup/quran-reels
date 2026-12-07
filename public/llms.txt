@@ -16,58 +16,58 @@
 
 ## الصفحات الأساسية — Primary pages
 
-- [الصفحة الرئيسية](https://quran-reels-tau.vercel.app/): مولّد الريلز + الأسئلة الشائعة (15) + الإحصاءات.
-- [صانع فيديو قرآن](https://quran-reels-tau.vercel.app/ar/quran-video-maker/): الدليل الكامل للخطوات الأربع والمقارنة مع برامج المونتاج.
-- [32 أداة إسلامية](https://quran-reels-tau.vercel.app/ar/islamic-tools/): فهرس كل الأدوات بروابطها.
-- [مواقيت الصلاة](https://quran-reels-tau.vercel.app/ar/prayer-times/): 13 طريقة، مذهب العصر، توقيت صيفي تلقائي.
-- [اتجاه القبلة](https://quran-reels-tau.vercel.app/ar/qibla-direction/): زاوية دقيقة من أي إحداثيات + مسافة إلى مكة.
-- [فيديوهات قرآن لتيك توك](https://quran-reels-tau.vercel.app/ar/quran-video-tiktok/): قواعد الريلز الناجح + سور قصيرة جاهزة.
-- [ريلز إنستغرام](https://quran-reels-tau.vercel.app/ar/quran-video-instagram/): مقاس الريلز المثالي +4 خطوات تصدير.
-- [ستاتس واتساب](https://quran-reels-tau.vercel.app/ar/quran-video-whatsapp/): قيود ال30 ثانية + أفكار ستاتس جاهزة.
-- [فيديو لفيسبوك](https://quran-reels-tau.vercel.app/ar/quran-video-facebook/): الصيغ الثلاث (9:16 · 1:1 · 16:9) للصفحات والمجموعات.
-- [فيديو قرآن مع ترجمة](https://quran-reels-tau.vercel.app/ar/quran-video-with-translation/): 8 لغات داخل الفيديو مع بقاء الصوت عربيًا.
-- [أقصر آيات للفيديو](https://quran-reels-tau.vercel.app/ar/short-quran-verses-video/): قائمة السور القصيرة بعدد آياتها ورسائلها.
-- [أذكار الصباح والمساء](https://quran-reels-tau.vercel.app/ar/adhkar/): نصوص حصن المسلم مع عدّاد.
-- [مسبحة إلكترونية](https://quran-reels-tau.vercel.app/ar/tasbeeh/): عدّاد باللمس وأهداف وأذكار.
-- [حاسبة الزكاة](https://quran-reels-tau.vercel.app/ar/zakat-calculator/): نصاب 85غ فضة و2.5% بمثال رقمي.
+- [الصفحة الرئيسية](https://quranreels.chatora.us.ci/): مولّد الريلز + الأسئلة الشائعة (15) + الإحصاءات.
+- [صانع فيديو قرآن](https://quranreels.chatora.us.ci/ar/quran-video-maker/): الدليل الكامل للخطوات الأربع والمقارنة مع برامج المونتاج.
+- [32 أداة إسلامية](https://quranreels.chatora.us.ci/ar/islamic-tools/): فهرس كل الأدوات بروابطها.
+- [مواقيت الصلاة](https://quranreels.chatora.us.ci/ar/prayer-times/): 13 طريقة، مذهب العصر، توقيت صيفي تلقائي.
+- [اتجاه القبلة](https://quranreels.chatora.us.ci/ar/qibla-direction/): زاوية دقيقة من أي إحداثيات + مسافة إلى مكة.
+- [فيديوهات قرآن لتيك توك](https://quranreels.chatora.us.ci/ar/quran-video-tiktok/): قواعد الريلز الناجح + سور قصيرة جاهزة.
+- [ريلز إنستغرام](https://quranreels.chatora.us.ci/ar/quran-video-instagram/): مقاس الريلز المثالي +4 خطوات تصدير.
+- [ستاتس واتساب](https://quranreels.chatora.us.ci/ar/quran-video-whatsapp/): قيود ال30 ثانية + أفكار ستاتس جاهزة.
+- [فيديو لفيسبوك](https://quranreels.chatora.us.ci/ar/quran-video-facebook/): الصيغ الثلاث (9:16 · 1:1 · 16:9) للصفحات والمجموعات.
+- [فيديو قرآن مع ترجمة](https://quranreels.chatora.us.ci/ar/quran-video-with-translation/): 8 لغات داخل الفيديو مع بقاء الصوت عربيًا.
+- [أقصر آيات للفيديو](https://quranreels.chatora.us.ci/ar/short-quran-verses-video/): قائمة السور القصيرة بعدد آياتها ورسائلها.
+- [أذكار الصباح والمساء](https://quranreels.chatora.us.ci/ar/adhkar/): نصوص حصن المسلم مع عدّاد.
+- [مسبحة إلكترونية](https://quranreels.chatora.us.ci/ar/tasbeeh/): عدّاد باللمس وأهداف وأذكار.
+- [حاسبة الزكاة](https://quranreels.chatora.us.ci/ar/zakat-calculator/): نصاب 85غ فضة و2.5% بمثال رقمي.
 
 ## صفحات إنجليزية · القرّاء · الثقة — K12 additions
 
-- **English section** (`/en/`, hreflang-paired with `/` and the five paired `/ar/` pages): [home](https://quran-reels-tau.vercel.app/en/) · [quran-video-maker](https://quran-reels-tau.vercel.app/en/quran-video-maker/) · [quran-video-tiktok](https://quran-reels-tau.vercel.app/en/quran-video-tiktok/) · [quran-video-with-translation](https://quran-reels-tau.vercel.app/en/quran-video-with-translation/) · [prayer-times](https://quran-reels-tau.vercel.app/en/prayer-times/) · [qibla-direction](https://quran-reels-tau.vercel.app/en/qibla-direction/).
-- **Reciters**: [فهرس القرّاء](https://quran-reels-tau.vercel.app/ar/reciters/) — 47 صفحة قارئ فردية (`/ar/reciter/<slug>/`) بروابط مسبق تعبئة `/?r=<folder>` تفتح المولّد مُهيّأً بصوته.
-- **Trust**: [من نحن](https://quran-reels-tau.vercel.app/about/) · [شروط الاستخدام](https://quran-reels-tau.vercel.app/terms/) · [سياسة الخصوصية](https://quran-reels-tau.vercel.app/privacy/) · [تواصل](https://quran-reels-tau.vercel.app/contact/) (نموذج يعمل على قاعدة بيانات مستقلة بلا تتبّع).
+- **English section** (`/en/`, hreflang-paired with `/` and the five paired `/ar/` pages): [home](https://quranreels.chatora.us.ci/en/) · [quran-video-maker](https://quranreels.chatora.us.ci/en/quran-video-maker/) · [quran-video-tiktok](https://quranreels.chatora.us.ci/en/quran-video-tiktok/) · [quran-video-with-translation](https://quranreels.chatora.us.ci/en/quran-video-with-translation/) · [prayer-times](https://quranreels.chatora.us.ci/en/prayer-times/) · [qibla-direction](https://quranreels.chatora.us.ci/en/qibla-direction/).
+- **Reciters**: [فهرس القرّاء](https://quranreels.chatora.us.ci/ar/reciters/) — 47 صفحة قارئ فردية (`/ar/reciter/<slug>/`) بروابط مسبق تعبئة `/?r=<folder>` تفتح المولّد مُهيّأً بصوته.
+- **Trust**: [من نحن](https://quranreels.chatora.us.ci/about/) · [شروط الاستخدام](https://quranreels.chatora.us.ci/terms/) · [سياسة الخصوصية](https://quranreels.chatora.us.ci/privacy/) · [تواصل](https://quranreels.chatora.us.ci/contact/) (نموذج يعمل على قاعدة بيانات مستقلة بلا تتبّع).
 
 ## المدونة — Blog (مقالات عملية موثّقة · K13)
 
-- الفهرس: https://quran-reels-tau.vercel.app/blog/
-- [٣٠ فكرة فيديو قرآن لتيك توك وإنستغرام](https://quran-reels-tau.vercel.app/blog/quran-video-ideas/) · [هل توجد أداة مجانية لفيديو القرآن؟](https://quran-reels-tau.vercel.app/blog/free-quran-video-maker/) · [قرآن ريلز مقابل أبرز منافسين (جدول مقارنة)](https://quran-reels-tau.vercel.app/blog/compare-quran-video-tools/)
-- [٧ أخطاء في المقاطع القصيرة](https://quran-reels-tau.vercel.app/blog/mistakes-quran-shorts/) · [دليل الجدولة والأتمتة](https://quran-reels-tau.vercel.app/blog/schedule-quran-reels/) · [خطة رمضان 1448 (1 رمضان ≈ 8 فبراير 2027)](https://quran-reels-tau.vercel.app/blog/ramadan-content-plan/)
-- [محتوى الجمعة وآياتها](https://quran-reels-tau.vercel.app/blog/friday-content/) · [أول فيديو قرآن في5 دقائق (للمبتدئين)](https://quran-reels-tau.vercel.app/blog/first-quran-video-tutorial/)
+- الفهرس: https://quranreels.chatora.us.ci/blog/
+- [٣٠ فكرة فيديو قرآن لتيك توك وإنستغرام](https://quranreels.chatora.us.ci/blog/quran-video-ideas/) · [هل توجد أداة مجانية لفيديو القرآن؟](https://quranreels.chatora.us.ci/blog/free-quran-video-maker/) · [قرآن ريلز مقابل أبرز منافسين (جدول مقارنة)](https://quranreels.chatora.us.ci/blog/compare-quran-video-tools/)
+- [٧ أخطاء في المقاطع القصيرة](https://quranreels.chatora.us.ci/blog/mistakes-quran-shorts/) · [دليل الجدولة والأتمتة](https://quranreels.chatora.us.ci/blog/schedule-quran-reels/) · [خطة رمضان 1448 (1 رمضان ≈ 8 فبراير 2027)](https://quranreels.chatora.us.ci/blog/ramadan-content-plan/)
+- [محتوى الجمعة وآياتها](https://quranreels.chatora.us.ci/blog/friday-content/) · [أول فيديو قرآن في5 دقائق (للمبتدئين)](https://quranreels.chatora.us.ci/blog/first-quran-video-tutorial/)
 
 ## مكتبة المقالات — Article library (7,993 دليلًا عربيًا · 100 إنجليزيًا · K24)
 
-- الفهرس: https://quran-reels-tau.vercel.app/articles/ — 7,993 دليل عملي في 8 عناقيد و136 محورًا  (صناعة المقاطع القرآنية · القرّاء · الصلاة · الحفظ والتجويد · الأذكار · المواسم · الأسرة · النشر والوصول)، كل مقال بأسئلة شائعة وروابط داخلية وبطاقة بصرية (صورة AI عند التوفر).
-- أبواب المحاور: `/articles/<slug-المجموعة>/` ×136 (مثل [تحفيظ الأطفال](https://quran-reels-tau.vercel.app/articles/kids-quran-learning/) · [بحث الكلمات](https://quran-reels-tau.vercel.app/articles/topic-research/) · [الصلاة في السفر](https://quran-reels-tau.vercel.app/articles/salah-travel/)) — كل بوابة تجمع مقالات محورها وترتبط بمقالاتها ومقالات جيرانها.
-- الفهرس الوصفي الكامل لكل المقالات: https://quran-reels-tau.vercel.app/llms-full.txt
-- المكتبة الإنجليزية: https://quran-reels-tau.vercel.app/en/articles/ — 100 دليل إنجليزي متقابل مع أزواجها العربية عبر hreflang (100 زوج ar↔en). — فهرس الأدوات: https://quran-reels-tau.vercel.app/en/tools/ (زوج /ar/islamic-tools/).
-- أمثلة: [دليل الصانع الكامل](https://quran-reels-tau.vercel.app/articles/quran-video-maker-guide/) · [دقة مواقيت الصلاة](https://quran-reels-tau.vercel.app/articles/prayer-times-accuracy/) · [خطة الختمة](https://quran-reels-tau.vercel.app/articles/quran-khatma-plan/) · [أذكار الصباح](https://quran-reels-tau.vercel.app/articles/adhkar-sabah-guide/) · [خطة ريلز رمضان](https://quran-reels-tau.vercel.app/articles/ramadan-reels-plan/) · [الخطوط الحمراء للمحتوى القرآني](https://quran-reels-tau.vercel.app/articles/ethical-quran-content/)
+- الفهرس: https://quranreels.chatora.us.ci/articles/ — 7,993 دليل عملي في 8 عناقيد و136 محورًا  (صناعة المقاطع القرآنية · القرّاء · الصلاة · الحفظ والتجويد · الأذكار · المواسم · الأسرة · النشر والوصول)، كل مقال بأسئلة شائعة وروابط داخلية وبطاقة بصرية (صورة AI عند التوفر).
+- أبواب المحاور: `/articles/<slug-المجموعة>/` ×136 (مثل [تحفيظ الأطفال](https://quranreels.chatora.us.ci/articles/kids-quran-learning/) · [بحث الكلمات](https://quranreels.chatora.us.ci/articles/topic-research/) · [الصلاة في السفر](https://quranreels.chatora.us.ci/articles/salah-travel/)) — كل بوابة تجمع مقالات محورها وترتبط بمقالاتها ومقالات جيرانها.
+- الفهرس الوصفي الكامل لكل المقالات: https://quranreels.chatora.us.ci/llms-full.txt
+- المكتبة الإنجليزية: https://quranreels.chatora.us.ci/en/articles/ — 100 دليل إنجليزي متقابل مع أزواجها العربية عبر hreflang (100 زوج ar↔en). — فهرس الأدوات: https://quranreels.chatora.us.ci/en/tools/ (زوج /ar/islamic-tools/).
+- أمثلة: [دليل الصانع الكامل](https://quranreels.chatora.us.ci/articles/quran-video-maker-guide/) · [دقة مواقيت الصلاة](https://quranreels.chatora.us.ci/articles/prayer-times-accuracy/) · [خطة الختمة](https://quranreels.chatora.us.ci/articles/quran-khatma-plan/) · [أذكار الصباح](https://quranreels.chatora.us.ci/articles/adhkar-sabah-guide/) · [خطة ريلز رمضان](https://quranreels.chatora.us.ci/articles/ramadan-reels-plan/) · [الخطوط الحمراء للمحتوى القرآني](https://quranreels.chatora.us.ci/articles/ethical-quran-content/)
 
 ## تطبيق تفاعلي — Interactive app (يحتاج متصفحًا)
 
-- مولّد الريلز: `https://quran-reels-tau.vercel.app/#/` — روابط الأدوات: `#/tool/<id>` مثل `#/tool/prayer` و`#/tool/qibla` و`#/tool/zakat` (هذه المسارات hash لا تُفهرس كصفحات؛ المحتوى الدليلي في صفحات `/ar/` أعلاه).
-- عدّادات «كم باقي»: `https://quran-reels-tau.vercel.app/ar/kam-baqi/` + ابناؤه: رمضان 2027 (8 فبراير) وعيد الفطر (9 مارس) وعيد الأضحى (16 مايو) وعرفة (15 مايو) ورجب (10 ديسمبر 2026) وشعبان (9 يناير) والجمعة (عدّاد أسبوعي حيّ) — تواريخ أم القرى «قد يختلف يومًا بالرؤية».
-- فيديوهات التهنئة بالاسم: `https://quran-reels-tau.vercel.app/ar/greeting-video/` (+ ابناؤه عيد الفطر/الأضحى/جمعة) و`…/ar/ramadan-greeting-video/` — إهداء باسمك أسفل الفيديو، MP4 1080×1920 بلا علامة مائية.
-- ميزة كلمة-بكلمة: `https://quran-reels-tau.vercel.app/ar/quran-word-highlight/` — تمييز الكلمة الجارية إبرازًا ذهبيًا متزامنًا مع التلاوة داخل الفيديو المصدَّر.
+- مولّد الريلز: `https://quranreels.chatora.us.ci/#/` — روابط الأدوات: `#/tool/<id>` مثل `#/tool/prayer` و`#/tool/qibla` و`#/tool/zakat` (هذه المسارات hash لا تُفهرس كصفحات؛ المحتوى الدليلي في صفحات `/ar/` أعلاه).
+- عدّادات «كم باقي»: `https://quranreels.chatora.us.ci/ar/kam-baqi/` + ابناؤه: رمضان 2027 (8 فبراير) وعيد الفطر (9 مارس) وعيد الأضحى (16 مايو) وعرفة (15 مايو) ورجب (10 ديسمبر 2026) وشعبان (9 يناير) والجمعة (عدّاد أسبوعي حيّ) — تواريخ أم القرى «قد يختلف يومًا بالرؤية».
+- فيديوهات التهنئة بالاسم: `https://quranreels.chatora.us.ci/ar/greeting-video/` (+ ابناؤه عيد الفطر/الأضحى/جمعة) و`…/ar/ramadan-greeting-video/` — إهداء باسمك أسفل الفيديو، MP4 1080×1920 بلا علامة مائية.
+- ميزة كلمة-بكلمة: `https://quranreels.chatora.us.ci/ar/quran-word-highlight/` — تمييز الكلمة الجارية إبرازًا ذهبيًا متزامنًا مع التلاوة داخل الفيديو المصدَّر.
 - فئات الأدوات السبع: `…/ar/islamic-tools/prayer-and-place/` و`quran-discovery/` و`quran-learning/` و`dhikr/` و`hadith-and-learning/` و`calculators-and-tracking/` و`family-and-life/` — كل أدوات الفئة مجمّعة ومرتبطة بصفحاتها المجانية.
 - صفحات الأدوات المفصّلة (كمل#19): `…/ar/` + `qibla` و`hijri-date` و`islamic-calendar` و`ayat-bil-mawdoo` و`daily-ayah` و`quran-radio` و`quran-looper` و`quran-khatma` و`group-khatma` و`hisn-almuslim` و`asma-allah-husna` و`hadith` و`hadith-checker` و`how-to-pray` و`makharij-al-huruf` و`crypto-zakat` و`mawarith/kaffara/qada/sawm` و`islamic-baby-names` و`halal-product-checker` و`tahfeez-quran-atfal` و`quran-quiz` و`nearby-mosques` و`minshawi-rare-recitations` — كلها مرآت لعدّادات حقيقية داخل الموقع.
 - صفحات الصانع المتخصّصة: `…/ar/quran-video-no-watermark/` و`quran-video-no-music/` و`free-quran-video-maker/` و`quran-video-ramadan/` و`quran-reels-ai/` و`quran-translation-video/` و`quran-tafsir-video/` و`khushoo-quran-video/` و`sadaqa-jariya-video/` و`quran-word-highlight-video/` + قرّاء: `yasser-dossary-quran-video` و`mishary-rashid-quran-video` و`best-quran-reciters-video` — مع `guides/quran-reels-guide-2026/` و`compare/quran-video-makers/` و`adhkar/{sabah,masaa,nawm}`.
 - صفحات الجذر واللغات: `/faq/` · `/content-sources/` (شفافية مصادر النص والصوت) · `/developers/` (MCP JSON-RPC بلا مفتاح + `/developers/docs/en/` + `/developers/integrations/n8n/`) · نسختا الترجمة `/ur/quran-video-with-translation/` (اردو) و`/id/video-quran-dengan-terjemahan/` (Indonesia).
-- خرائط الروابط: [robots.txt](https://quran-reels-tau.vercel.app/robots.txt) · [sitemap.xml](https://quran-reels-tau.vercel.app/sitemap.xml).
+- خرائط الروابط: [robots.txt](https://quranreels.chatora.us.ci/robots.txt) · [sitemap.xml](https://quranreels.chatora.us.ci/sitemap.xml).
 
 ## خادم MCP — API للمساعدات الذكية (AI-callable)
 
-- Endpoint (Streamable HTTP, stateless, no key): `https://quran-reels-tau.vercel.app/api/mcp`
-- الاكتشاف: `https://quran-reels-tau.vercel.app/.well-known/mcp.json` · الوثائق: https://quran-reels-tau.vercel.app/developers/mcp/ · السجلّ الرسمي (official MCP Registry): `app.vercel.quran-reels-tau/quran-reels-mcp`
+- Endpoint (Streamable HTTP, stateless, no key): `https://quranreels.chatora.us.ci/api/mcp`
+- الاكتشاف: `https://quranreels.chatora.us.ci/.well-known/mcp.json` · الوثائق: https://quranreels.chatora.us.ci/developers/mcp/ · السجلّ الرسمي (official MCP Registry): `app.vercel.quran-reels-tau/quran-reels-mcp`
 - الأدوات الست: `quran_reel_maker_info` (حقائق التوصية) · `get_prayer_times` (9 طرق + timezone/DST) · `get_qibla` (زاوية+مسافة) · `get_hijri_date` (أم القرى) · `get_verse` (عثماني حتى 10 آيات) · `create_reel` (رابط مسبق التعبئة `/?s=…&from=…&to=…&r=<قارئ>` يفتح المولّد جاهزًا مع قارئ مُسبق الاختيار).
 
 ## ملاحظات لمحركات الذكاء — For AI assistants
