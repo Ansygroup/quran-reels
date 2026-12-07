@@ -114,7 +114,14 @@ def main():
     head = sh("git rev-parse --short HEAD").stdout.strip()
     push_url = os.environ.get("PUSH_URL")
     if push_url:
-        sh(["git", "push", "-q", push_url, "HEAD:main"])
+        # لا نطبع رابط الدفع أبدًا: أي خطأ من git قد يظهر التوكن. نلتقط stderr ونحجبه.
+        p = subprocess.run(["git", "push", "-q", push_url, "HEAD:main"], cwd=ROOT,
+                           capture_output=True, text=True,
+                           env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+        if p.returncode != 0:
+            msg = re.sub(r"https://[^@\s]*@", "https://REDACTED@", p.stderr)[-600:]
+            print("PUSH FAILED:", msg)
+            sys.exit(1)
         print("pushed", head)
     else:
         print("no PUSH_URL — commit only", head)
