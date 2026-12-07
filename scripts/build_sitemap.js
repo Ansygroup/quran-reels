@@ -71,23 +71,14 @@ if (fs.existsSync(MAP)) {
   }
 }
 
-/* SEO: only the first ARTICLE_KEEP hand-written articles (articles-index.json order) stay indexable;
-   the template-generated rest carry X-Robots-Tag noindex (src/worker.js) and are left out of the sitemap. */
-/* مصدر واحد: نفس ملف public/keep-articles.json الذي يقراه الوركر. */
-const keepArticles = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "keep-articles.json"), "utf8")));
-/* قرار ٧ ديسمبر: الخريطة = المقالات التحريرية الجديدة (content/articles/*.json) + الصفحات الأساسية ١١ فقط.
-   مكتبة القوالب القديمة تفضل لايف لكن noindex ومش في الخريطة. */
-const CORE = ["/", "/about/", "/contact/", "/articles/", "/blog/", "/en/", "/developers/", "/faq/", "/privacy/", "/terms/", "/content-sources/"];
-const CONTENT = path.join(ROOT, "content", "articles");
+/* قرار ٧ ديسمبر (٢): الخريطة = كل صفحة indexable على القرص فقط.
+   لا يدخلها أي ملف عليه robots=noindex: خريطة فيها صفحة noindex إشارة متناقضة لجوجل
+   وتضرّ الثقة في الخريطة كلها. المصدر هو الملفات نفسها + indexable() أعلاه.
+   تحقّق ٧ ديسمبر: ١٥٣ صفحة indexable، كلها ٢٠٠ ولا noindex على اللايف. */
 const entries = [];
-for (const c of CORE) entries.push({ path: c, lastmod: lastmodOf(path.join(PUBLIC, c === "/" ? "index.html" : c.replace(/^\//, "") + "index.html")) });
-for (const f of fs.readdirSync(CONTENT).filter((n) => n.endsWith(".json"))) {
-  let a;
-  try { a = JSON.parse(fs.readFileSync(path.join(CONTENT, f), "utf8")); } catch { continue; }
-  if (!a.slug || !a.lang) continue;
-  const p = (a.lang === "en" ? "/en/articles/" : "/articles/") + a.slug + "/";
-  const file = path.join(PUBLIC, p.slice(1) + "index.html");
-  if (!fs.existsSync(file)) continue;
+for (const file of walk(PUBLIC).sort()) {
+  if (!indexable(file)) continue;
+  const p = urlPathOf(file);
   entries.push({ path: p, lastmod: existing.get(p) || lastmodOf(file) });
 }
 

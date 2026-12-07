@@ -43,6 +43,40 @@ const dead = urls.filter((u) => {
 });
 chk(`لا روابط ميتة في sitemap (${urls.length} رابطًا)`, dead.length === 0, dead.slice(0, 5).join(" · "));
 
+/* 2b) بوابة الفهرسة: الخريطة = الصفحات الـindexable فقط
+   خريطة فيها رابط noindex إشارة متناقضة، وصفحة indexable ناقصة خسارة فهرسة. */
+const SKIPDIR = new Set(["node_modules", ".vercel", "img", "fonts", "data", "css", "js"]);
+const htmlFiles = [];
+(function walkDir(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) { if (!SKIPDIR.has(e.name)) walkDir(p); }
+    else if (e.name.endsWith(".html")) htmlFiles.push(p);
+  }
+})(PUBLIC);
+const urlOf = (f) => {
+  const rel = path.relative(PUBLIC, f).split(path.sep).join("/");
+  if (rel === "index.html") return "/";
+  return "/" + (rel.endsWith("/index.html") ? rel.slice(0, -"index.html".length) : rel);
+};
+const headOf = (f) => fs.readFileSync(f, "utf8").slice(0, 4000);
+const isNoindex = (h) => /name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(h);
+const indexablePages = htmlFiles.filter((f) => {
+  const n = path.basename(f);
+  if (n === "404.html" || /^google[0-9a-z]+\.html$/i.test(n)) return false;
+  return !isNoindex(headOf(f));
+});
+const indexableSet = new Set(indexablePages.map(urlOf));
+const smSet = new Set(urls.map((u) => decodeURIComponent(u.replace(/^https?:\/\/[^/]+/, ""))));
+const noindexListed = [...smSet].filter((p) => {
+  const f = path.join(PUBLIC, p.replace(/^\//, "") + "index.html");
+  return fs.existsSync(f) && isNoindex(headOf(f));
+});
+const missingIndexable = [...indexableSet].filter((p) => !smSet.has(p));
+chk(`الخريطة = الصفحات الـindexable (${smSet.size} رابطًا · ${indexableSet.size} صفحة indexable · صفر noindex داخلها)`,
+  noindexListed.length === 0 && missingIndexable.length === 0,
+  "noindex داخل الخريطة: " + noindexListed.slice(0, 3).join(",") + " · ناقص: " + missingIndexable.slice(0, 3).join(","));
+
 /* 3) كل مقال على القرص مُدرج */
 const articleDirs = fs.readdirSync(path.join(PUBLIC, "articles"), { withFileTypes: true })
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(PUBLIC, "articles", e.name, "index.html")))
