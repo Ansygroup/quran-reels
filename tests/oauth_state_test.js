@@ -136,11 +136,7 @@ const reqWith = (cookie) => ({ headers: cookie ? { cookie } : {}, url: "/api/oau
   await YT({ url: `/api/oauth/callback?code=auth-code-2&state=youtube.other`, headers: { cookie: cookieOnly(startCookie) } }, cbBad);
   chk("حالة لا تطابق الكوكي تُرفض بسبب state", /linked=youtube_err&w=state/.test(String(cbBad.headers.location || "")), String(cbBad.headers.location || ""));
 
-  /* 6) الرسالة في الواجهة تشرح السبب ولا تعرض الاسم الخام */
-  const pub = fs.readFileSync(path.join(ROOT, "public", "js", "publish.js"), "utf8");
-  chk("publish.js يزيل _err من الاسم", /replace\(\/_err\$\/, ?""\)/.test(pub) || /REASONS|WHY/.test(pub));
-  chk("publish.js يقرأ سبب العودة ويشرحه دون اعتباره إثباتًا", /params\.get\("w"\)/.test(pub) && /reasons\s*=/.test(pub) && /denied:/.test(pub) && /state:/.test(pub) && /الرابط وحده لا يؤكد/.test(pub));
-  chk("لا رسالة عامة فقط بعد الآن", !/⚠️ لم يكتمل ربط \$\{label\}\. أعد المحاولة/.test(pub));
+  /* 6) أُزيل فحص واجهة النشر: public/js/publish.js اتحذف مع ميزة الحساب/النشر. */
 
   console.log(errs.length ? `ERRORS ${errs.length}` : `ALL OK (${pass} checks)`);
   if (errs.length) console.log(errs.map((e) => " - " + e).join("\n"));
