@@ -72,10 +72,19 @@ const noindexListed = [...smSet].filter((p) => {
   const f = path.join(PUBLIC, p.replace(/^\//, "") + "index.html");
   return fs.existsSync(f) && isNoindex(headOf(f));
 });
-const missingIndexable = [...indexableSet].filter((p) => !smSet.has(p));
-chk(`الخريطة = الصفحات الـindexable (${smSet.size} رابطًا · ${indexableSet.size} صفحة indexable · صفر noindex داخلها)`,
+const EXCL_FILE = path.join(ROOT, "content", "sitemap-exclude.json");
+const EXCL = fs.existsSync(EXCL_FILE) ? JSON.parse(fs.readFileSync(EXCL_FILE, "utf8")) : [];
+const exclSet = new Set(EXCL.map((e) => e.path));
+const missingIndexable = [...indexableSet].filter((p) => !smSet.has(p) && !exclSet.has(p));
+chk(`الخريطة = الصفحات الـindexable ناقص الاستثناءات الموثّقة (${smSet.size} رابطًا · ${indexableSet.size} indexable · ${exclSet.size} مستثناة · صفر noindex داخلها)`,
   noindexListed.length === 0 && missingIndexable.length === 0,
   "noindex داخل الخريطة: " + noindexListed.slice(0, 3).join(",") + " · ناقص: " + missingIndexable.slice(0, 3).join(","));
+const exclBad = EXCL.filter((e) => {
+  const f = path.join(PUBLIC, e.path.replace(/^\//, "") + "index.html");
+  return !e.reason || !fs.existsSync(f) || isNoindex(headOf(f)) || smSet.has(e.path);
+});
+chk(`الاستثناءات موثّقة وسليمة (${EXCL.length} استثناء: موجودة، indexable، برة الخريطة، وسببها مكتوب)`,
+  exclBad.length === 0, exclBad.slice(0, 3).map((e) => e.path).join(","));
 
 /* 2c) قائمة الـnoindex المقصودة (صفحات أدوات/فهارس قصيرة) مطبّقة فعلًا */
 const LIST_FILE = path.join(ROOT, "content", "noindex-paths.json");

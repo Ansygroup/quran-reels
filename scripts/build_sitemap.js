@@ -75,10 +75,26 @@ if (fs.existsSync(MAP)) {
    لا يدخلها أي ملف عليه robots=noindex: خريطة فيها صفحة noindex إشارة متناقضة لجوجل
    وتضرّ الثقة في الخريطة كلها. المصدر هو الملفات نفسها + indexable() أعلاه.
    تحقّق ٧ ديسمبر: ١٥٣ صفحة indexable، كلها ٢٠٠ ولا noindex على اللايف. */
+/* استثناءات موثّقة (قرار ٧ ديسمبر): صفحة indexable بس مش بنعلنها في الخريطة.
+   /en/qibla-direction/ و /en/quran-video-maker/ توأمهم العربي noindex، فنعلان الإنجليزي
+   لوحده في موقع عربي بيعمل تفاوت فهرسة. كل استثناء لازم سبب مكتوب. */
+const EXCLUDE_FILE = path.join(ROOT, "content", "sitemap-exclude.json");
+const EXCLUDED = new Map();
+if (fs.existsSync(EXCLUDE_FILE)) {
+  for (const e of JSON.parse(fs.readFileSync(EXCLUDE_FILE, "utf8"))) {
+    if (!e || !e.path || !e.reason) {
+      console.error("sitemap-exclude.json: كل استثناء محتاج path و reason");
+      process.exit(1);
+    }
+    EXCLUDED.set(e.path, e.reason);
+  }
+}
+
 const entries = [];
 for (const file of walk(PUBLIC).sort()) {
   if (!indexable(file)) continue;
   const p = urlPathOf(file);
+  if (EXCLUDED.has(p)) continue;
   entries.push({ path: p, lastmod: existing.get(p) || lastmodOf(file) });
 }
 
