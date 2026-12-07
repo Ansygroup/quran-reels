@@ -259,6 +259,19 @@ async function serveAsset(request, env, p) {
 
 
 
+/* صفحات الأدوات بتتطلب بمسار مقالات: /articles/zakat-calculator/ ⇒ /ar/zakat-calculator/
+ * (301 دايم، ومش بنحوّل لو المقال نفسه موجود أو الأداة مش موجودة). */
+async function legacyToolRedirect(p, request, env) {
+  const m = /^\/articles\/([a-z0-9-]+)$/.exec(p);
+  if (!m) return null;
+  const target = "/ar/" + m[1] + "/";
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL(target, request.url), { method: "GET" }));
+    if (!r.ok) return null;
+  } catch { return null; }
+  return new Response(null, { status: 301, headers: { location: target, "cache-control": "public, max-age=86400" } });
+}
+
 export default {
   /* كرون أسبوعي: Content Sync على الأقل كل 7 أيام كما تشترط الرخصة. */
   async scheduled(event, env, ctx) {
@@ -285,6 +298,12 @@ export default {
     const auto = await handleAutopilot(request, env, url);
     if (auto) return auto;
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });
-    return serveAsset(request, env, p);
+    const res = await serveAsset(request, env, p);
+    /* مسار قديم الناس بتدوّر عليه: /articles/<tool>/ مكانه /ar/<tool>/. تحويل دايم (301) مش 404. */
+    if (res.status === 404) {
+      const moved = await legacyToolRedirect(p, request, env);
+      if (moved) return moved;
+    }
+    return res;
   },
 };
