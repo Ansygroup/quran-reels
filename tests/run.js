@@ -1,7 +1,7 @@
 /* Quran Reels — E2E suite (Playwright).
  * Usage:
  *   node run.js                          # local: http://127.0.0.1:8787
- *   BASE=https://quran-reels-tau.vercel.app node run.js   # production
+ *   BASE=https://quranreels.chatora.us.ci node run.js   # production
  *   SKIP_EXPORT=1 node run.js            # skip the MP4 export section
  * Requires: npm i playwright && npx playwright install chromium-headless-shell
  *           + system libs: npx playwright install-deps chromium-headless-shell
@@ -80,7 +80,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     }));
     chk("S1 title", /قرآن|Quran/i.test(boot.title), boot.title);
     chk("S1 home visible", boot.home);
-    const CANON = PROD ? BASE + "/" : "https://quran-reels-tau.vercel.app/";
+    const CANON = PROD ? BASE + "/" : "https://quranreels.chatora.us.ci/";
     chk("S1 canonical", boot.canonical === CANON, boot.canonical + " vs " + CANON);
     chk("S1 og:url", boot.ogUrl === CANON, boot.ogUrl);
     chk("S1 og:image absolute", /^https:\/\//.test(boot.ogImg), boot.ogImg);

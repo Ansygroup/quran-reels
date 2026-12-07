@@ -26,7 +26,7 @@ assert.match(correct.title,/سورة المزمل/); assert.doesNotMatch(JSON.st
 assert.match(M({s:3},{name:'السديس'},'youtube').hashtags, /#سورة_آل_عمران/);
 const one = M({s:2,from:255,to:255},{name:'القارئ'},'youtube'); assert(!one.caption.includes('آيات من'));
 const article = M({s:1,article_title:'عنوان مهم',article_url:'/articles/a-guide/'},{name:'السديس'},'youtube');
-assert.match(article.caption,/مقال للقراءة/); assert.match(article.caption,/https:\/\/quran-reels-tau.vercel.app\/articles\/a-guide\//);
+assert.match(article.caption,/مقال للقراءة/); assert.match(article.caption,/https:\/\/quranreels.chatora.us.ci\/articles\/a-guide\//);
 for (const url of ['https://evil.test/articles/a','//evil.test','/articles/../../admin','/articles/a?x=y', undefined]) {
   const m=M({s:1,article_title:'عنوان',article_url:url},{name:'السديس'},'youtube'); assert(!m.caption.includes('مقال للقراءة'));
 }

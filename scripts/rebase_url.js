@@ -2,7 +2,7 @@
 /* ============================================================
    تبديل نطاق الموقع الأساسي (كمل#14) — انظر docs/domain-setup.md
    الاستخدام:  node scripts/rebase_url.js quran-reels.ansygroup.com
-   يبدّل «quran-reels-tau.vercel.app» بكل الملفات النصية للمستودع
+   يبدّل «quranreels.chatora.us.ci» بكل الملفات النصية للمستودع
    (قوالب، محرّكات بناء، اختبارات، sitemap، llms، README، الوثائق)
    ثم يعيد بناء صفحات الأدوات/المدونة المولَّدة.
    لا يلمس: node_modules · .vcfg · .vercel · .git · ملفات السجلات.
@@ -11,7 +11,7 @@ const { execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const OLD = "quran-reels-tau.vercel.app";
+const OLD = "quranreels.chatora.us.ci";
 const NEW = (process.argv[2] || "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
 if (!NEW || !NEW.includes(".")) {
   console.error("الاستخدام: node scripts/rebase_url.js <domain.tld>");

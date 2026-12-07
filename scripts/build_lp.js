@@ -4,7 +4,7 @@ const { hdrNav } = require("./site_nav.js");
 const fs = require("fs");
 const path = require("path");
 
-const ORIGIN = "https://quran-reels-tau.vercel.app";
+const ORIGIN = "https://quranreels.chatora.us.ci";
 const ICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026%2016%2016%200%201%201-6-26z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E";
 
 const STYLE = `
@@ -3037,7 +3037,7 @@ const PAGES = [
   body: `
   <section class="lp-sec">
     <h2>القالب الأساسي</h2>
-    <div class="qa" style="padding:14px 18px"><p style="font-family:monospace;direction:ltr;text-align:left;font-size:.85rem">HTTP Request node<br>POST https://quran-reels-tau.vercel.app/api/mcp<br>JSON body:<br>{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_prayer_times","arguments":{"city":"Cairo","country":"EG"}}}</p></div>
+    <div class="qa" style="padding:14px 18px"><p style="font-family:monospace;direction:ltr;text-align:left;font-size:.85rem">HTTP Request node<br>POST https://quranreels.chatora.us.ci/api/mcp<br>JSON body:<br>{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_prayer_times","arguments":{"city":"Cairo","country":"EG"}}}</p></div>
     <h2>ثلاث أفكار تشغيلية</h2>
     <ul>
       <li><b>مواعيد الفجر</b>جدول يومي05:30 يجلب المواقيت ثم يرسل ملخّصًا لمجموعتك.</li>

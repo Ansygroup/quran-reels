@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
   }
 
   // تأكيد للمراسل + نسخة للمسؤول — بلا حجب للرد إن فشل البريد
-  const origin = process.env.SITE_ORIGIN || "https://quran-reels-tau.vercel.app";
+  const origin = process.env.SITE_ORIGIN || "https://quranreels.chatora.us.ci";
   await sendMail({
     to: email,
     subject: "استلمنا رسالتك — قرآن ريلز 🤍",

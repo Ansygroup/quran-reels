@@ -1,8 +1,8 @@
 /*
  * اختبار المدونة (كمل#13) — ضد الإنتاج افتراضيًا: node blog_test.js | BASE=…
  */
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
-const ORIGIN = "https://quran-reels-tau.vercel.app";
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
+const ORIGIN = "https://quranreels.chatora.us.ci";
 
 let ok = 0, fail = 0;
 const fails = [];

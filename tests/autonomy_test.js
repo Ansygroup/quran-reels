@@ -95,17 +95,17 @@ const mkRoute = (url) => {
   const installed = await T.installAudioRoute(fakePage);
   chk("يُثبّت مسارًا واحدًا ويعيد عدّادات الصوت", Boolean(installed && installed.ok === 0 && installed.miss === 0) && routes.length === 1);
   const m = routes[0].matcher;
-  chk("يطابق /proxy?u=", m("https://quran-reels-tau.vercel.app/proxy?u=https%3A%2F%2Feveryayah.com%2Fa.mp3") === true);
-  chk("يطابق /api/proxy?u=", m("https://quran-reels-tau.vercel.app/api/proxy?u=https%3A%2F%2Feveryayah.com%2Fa.mp3") === true);
-  chk("لا يطابق طلبًا عاديًا", m("https://quran-reels-tau.vercel.app/js/core.js") === false && m("https://quran-reels-tau.vercel.app/proxy") === false);
+  chk("يطابق /proxy?u=", m("https://quranreels.chatora.us.ci/proxy?u=https%3A%2F%2Feveryayah.com%2Fa.mp3") === true);
+  chk("يطابق /api/proxy?u=", m("https://quranreels.chatora.us.ci/api/proxy?u=https%3A%2F%2Feveryayah.com%2Fa.mp3") === true);
+  chk("لا يطابق طلبًا عاديًا", m("https://quranreels.chatora.us.ci/js/core.js") === false && m("https://quranreels.chatora.us.ci/proxy") === false);
 
-  const r1 = mkRoute("https://quran-reels-tau.vercel.app/proxy?u=" + encodeURIComponent("https://everyayah.com/data/x/002255.mp3"));
+  const r1 = mkRoute("https://quranreels.chatora.us.ci/proxy?u=" + encodeURIComponent("https://everyayah.com/data/x/002255.mp3"));
   await routes[0].handler(r1);
   chk("يخدم الصوت من الخادم (fulfill 200)", r1.state.fulfilled && r1.state.fulfilled.status === 200 && r1.state.continued === false);
   chk("الترويسات تسمح للصفحة بقراءة الصوت",
     r1.state.fulfilled.headers["access-control-allow-origin"] === "*" && r1.state.fulfilled.headers["content-type"] === "audio/mpeg");
 
-  const r2 = mkRoute("https://quran-reels-tau.vercel.app/proxy?u=" + encodeURIComponent("https://evil.example/a.mp3"));
+  const r2 = mkRoute("https://quranreels.chatora.us.ci/proxy?u=" + encodeURIComponent("https://evil.example/a.mp3"));
   await routes[0].handler(r2);
   chk("مضيف غير مسموح يمرّ للوسيط الأصلي", r2.state.fulfilled === null && r2.state.continued === true);
   global.fetch = realFetch;

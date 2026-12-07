@@ -8,7 +8,7 @@
  *   6) method مجهول → -32601 · أداة مجهولة → -32602 · GET → 405
  * الاستخدام: node mcp_test.js  |  BASE=https://… node mcp_test.js
  */
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 
 const H = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
 const rpc = async (payload, method = "POST") => {

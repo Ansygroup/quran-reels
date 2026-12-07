@@ -4,7 +4,7 @@ const { hdrNav } = require("./site_nav.js");
 const fs = require("fs");
 const path = require("path");
 
-const ORIGIN = "https://quran-reels-tau.vercel.app";
+const ORIGIN = "https://quranreels.chatora.us.ci";
 const VERIF = "IHmoe5QFrC77PbZdh2O0MeZFLIKwg-saA50td32AcQo";
 const ICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026A16%2016%200%201%201%2044%2014z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E";
 const PUB = "2026-10-27";
@@ -680,7 +680,7 @@ const ARTICLES = [
   <section class="lp-sec">
     <h2>قبل أن تبدأ (30 ثانية)</h2>
     <ul>
-      <li>افتح <a href="/" style="color:var(--gold-3)">quran-reels-tau.vercel.app</a> في متصفح حديث (جوال أو حاسب).</li>
+      <li>افتح <a href="/" style="color:var(--gold-3)">quranreels.chatora.us.ci</a> في متصفح حديث (جوال أو حاسب).</li>
       <li>لا تسجّل ولا ترفع شيئًا — كل المعالجة داخل جهازك.</li>
       <li>جهّز فكرة واحدة: آية تحبّها (لو محتار افتح <a href="/blog/quran-video-ideas/" style="color:var(--gold-3)">قائمة الأفكار30</a>).</li>
     </ul>

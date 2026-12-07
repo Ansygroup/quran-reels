@@ -2,7 +2,7 @@
  * اختبار دفعة كمل#12 (58 صفحة جديدة + أزواج hreflang + عدّاد القرّاء).
  * يعمل ضد الإنتاج افتراضيًا: node pages12_test.js   |  BASE=… node …
  */
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 
 let ok = 0, fail = 0;
 const fails = [];

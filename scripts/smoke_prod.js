@@ -15,7 +15,7 @@
  *   node scripts/smoke_prod.js https://preview.url    # أي نشر
  *   node scripts/smoke_prod.js --expect-sha=c7491e0b  # ويتأكد أن المنشور هو هذا الالتزام
  * ============================================================ */
-const DEFAULT_BASE = "https://quran-reels-tau.vercel.app";
+const DEFAULT_BASE = "https://quranreels.chatora.us.ci";
 
 const args = process.argv.slice(2);
 const expectSha = (args.find((a) => a.startsWith("--expect-sha=")) || "").split("=")[1] || "";

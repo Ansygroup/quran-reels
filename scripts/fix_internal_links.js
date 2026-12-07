@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const ORIGIN = "https://quran-reels-tau.vercel.app";
+const ORIGIN = "https://quranreels.chatora.us.ci";
 const PUBLIC = path.join(__dirname, "..", "public");
 const BLOG_ALIASES = new Map([
   ["/blog/ramadan-content-ideas/", "/blog/ramadan-content-plan/"],

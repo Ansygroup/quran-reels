@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const { checkOwn, sitemapCount, probeSearch } = require("../lib/monitor");
 
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 const OUR_HOST = new URL(BASE).host;
 const NO_INDEX = process.argv.includes("--no-index");
 const OUT_DIR = path.join(__dirname, "..", "docs", "monitor");

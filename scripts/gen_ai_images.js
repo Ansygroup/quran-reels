@@ -58,7 +58,7 @@ function fetchImage(url, dest) {
 function fetchImageInner(url, dest, setReq) {
   return new Promise((resolve, reject) => {
     const tmp = dest + ".part";
-    const req = https.get(url, { timeout: 120000, headers: { "User-Agent": "Mozilla/5.0 (compatible; QuranReelsHeroBot/1.0; +https://quran-reels-tau.vercel.app/)", "Accept": "image/*" } }, (res) => {
+    const req = https.get(url, { timeout: 120000, headers: { "User-Agent": "Mozilla/5.0 (compatible; QuranReelsHeroBot/1.0; +https://quranreels.chatora.us.ci/)", "Accept": "image/*" } }, (res) => {
       const chunks = []; let n = 0;
       res.on("data", (c) => { chunks.push(c); n += c.length; if (n > 12 * 1024 * 1024) req.destroy(new Error("too big")); });
       res.on("end", () => {

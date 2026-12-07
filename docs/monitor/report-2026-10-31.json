@@ -1,6 +1,6 @@
 {
  "day": "2026-10-31",
- "base": "https://quran-reels-tau.vercel.app",
+ "base": "https://quranreels.chatora.us.ci",
  "fails": [],
  "notes": [],
  "own": {
@@ -54,7 +54,7 @@
  ],
  "probes": [
   {
-   "query": "site:quran-reels-tau.vercel.app",
+   "query": "site:quranreels.chatora.us.ci",
    "available": true,
    "count": 10,
    "ours": false

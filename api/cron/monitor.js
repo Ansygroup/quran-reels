@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
   if (!secret || (req.headers.authorization || "") !== `Bearer ${secret}`) {
     return json(res, 401, { error: "unauthorized" });
   }
-  const base = (process.env.SITE_ORIGIN || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+  const base = (process.env.SITE_ORIGIN || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 
   /* 1) شبكة الأمان أولًا: إن لم يُنشر اليوم شيء نُنشئ وننشر الآن */
   let rescue = [];

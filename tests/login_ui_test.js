@@ -37,7 +37,7 @@ const ok = (m) => { pass++; console.log("OK   " + m); };
 const fail = (m) => { errs.push(m); console.log("FAIL " + m); };
 const chk = (n, c, x = "") => (c ? ok(n) : fail(n + (x ? " :: " + x : "")));
 
-const dom = new JSDOM(html, { url: "https://quran-reels-tau.vercel.app/", runScripts: "outside-only", pretendToBeVisual: true });
+const dom = new JSDOM(html, { url: "https://quranreels.chatora.us.ci/", runScripts: "outside-only", pretendToBeVisual: true });
 const { window } = dom;
 const d = window.document;
 

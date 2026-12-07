@@ -9,7 +9,7 @@
 
 🔗 **الفكرة في سطر واحد:** اختر الآيات ← شاهد المعاينة الحية ← اضغط «إنشاء» ← حمّل ملف MP4 عمودي 1080×1920 خلال ثوانٍ.
 
-🌐 **منشور الآن:** https://quran-reels-tau.vercel.app
+🌐 **منشور الآن:** https://quranreels.chatora.us.ci
 
 ---
 
@@ -116,7 +116,7 @@ npx vercel -Q "$PWD/.vcfg" deploy --prod --yes --scope ansygroups-projects
 
 | المنصة | متغيرات Vercel (Secrets) | أين تنشئ التطبيق | رابط إعادة التوجيه السجلّي |
 |---|---|---|---|
-| يوتيوب (ويُفعِّل جوجل الدخول لاحقًا) | `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET` | Google Cloud Console → OAuth consent → Credentials | `https://quran-reels-tau.vercel.app/api/oauth/callback` |
+| يوتيوب (ويُفعِّل جوجل الدخول لاحقًا) | `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET` | Google Cloud Console → OAuth consent → Credentials | `https://quranreels.chatora.us.ci/api/oauth/callback` |
 | فيسبوك + إنستغرام | `META_APP_ID` · `META_APP_SECRET` | developers.facebook.com → My Apps | نفس الرابط أعلاه |
 | تيك توك | `TIKTOK_CLIENT_KEY` · `TIKTOK_CLIENT_SECRET` | developers.tiktok.com | نفس الرابط |
 | X | `X_CLIENT_ID` · `X_CLIENT_SECRET` | developer.x.com | نفس الرابط |
@@ -154,7 +154,7 @@ cd tests
 npm i playwright && npx playwright install chromium-headless-shell
 npx playwright install-deps chromium-headless-shell   # مكتبات النظام (مرة واحدة)
 node run.js                                              # محلي: 127.0.0.1:8787
-BASE=https://quran-reels-tau.vercel.app node run.js      # الإنتاج
+BASE=https://quranreels.chatora.us.ci node run.js      # الإنتاج
 SKIP_EXPORT=1 node run.js                                # بلا قسم التصدير (~أسرع)
 node tools_smoke.js                                      # دخان فتح الـ32 أداة (~5 ث)
 node tools_interact.js                                   # تفاعل فعلي لكل أداة (نقر·select·input·checkbox)
@@ -169,7 +169,7 @@ node correctness_test.js                                 # صحة الحسابا
 - **توسعة المحتوى وGEO (كمل#10 — «الرقم واحد»)**: +6 صفحات على كلمات المنافسين الحقيقية (`quran-video-tiktok` · `quran-video-with-translation` · `short-quran-verses-video` · `adhkar` · `tasbeeh` · `zakat-calculator`) — كلها W3C **0/0** ومولّدة عبر `scripts/build_lp.js` القابل لإعادة الاستخدام · **`/llms.txt`** بحقائق للاقتباس من محركات الذكاء · **robots.txt يسمح صراحةً بـ12+ وكيل ذكاء** (GPTBot·PerplexityBot·ClaudeBot·Google-Extended…) · **IndexNow أُعيد إيداعه بـ11 رابطًا HTTP 200** · **تقرير المنافسين** الكامل في `docs/competitors.md` (20 فاعلًا + مقارنة صريحة + أهداف قابلة للقياس).
 - **وسم التحقق من Google** `google-site-verification` منشور في الرئيسية (خطوة GSC: تحقق ← إرسال sitemap ← طلب فهرسة الـ12 مسارًا).
 - **خادم MCP (كمل#11 — «الذكاء يرشحك»)**: `POST /api/mcp` — خادم Streamable HTTP بروتوكولي `2025-06-18`/`2025-03-26` بلا مفاتيح ولا جلسات (JSON-RPC · دفعات · CORS) و**6 أدوات** تجعل محركات الذكاء *تنداء* الموقع: `quran_reel_maker_info` · `get_prayer_times` (9 طرق + توقيت IANA آمن DST) · `get_qibla` · `get_hijri_date` (أم القرى) · `get_verse` (عثماني ≤10) · `create_reel` (رابط `/?s=…&from=…&to=…` يفتح الصانع معبأًا) · اكتشاف `/.well-known/mcp.json` · وثائق `/developers/mcp/` (W3C 0/0) · مختبر `tests/mcp_test.js` **28/28**.
-- **السجلّ الرسمي MCP (كمل#24د — منشور ✓)**: `app.vercel.quran-reels-tau/quran-reels-mcp@1.0.0` في **registry.modelcontextprotocol.io** (status=active) بمصادقة HTTP عبر `/.well-known/mcp-registry-auth` (Ed25519 — بلا حساب ولا متصفح)، والـ`remotes` تشير إلى `https://quran-reels-tau.vercel.app/api/mcp` — يُستهلك منه **GitHub MCP Registry** وكل العملاء الراغبون في السجلّ الرسمي · إعادة النشر: `mcp-publisher publish`.
+- **السجلّ الرسمي MCP (كمل#24د — منشور ✓)**: `app.vercel.quran-reels-tau/quran-reels-mcp@1.0.0` في **registry.modelcontextprotocol.io** (status=active) بمصادقة HTTP عبر `/.well-known/mcp-registry-auth` (Ed25519 — بلا حساب ولا متصفح)، والـ`remotes` تشير إلى `https://quranreels.chatora.us.ci/api/mcp` — يُستهلك منه **GitHub MCP Registry** وكل العملاء الراغبون في السجلّ الرسمي · إعادة النشر: `mcp-publisher publish`.
 - **الدفعة الكبرى (كمل#12 — «كلهم»)**: **58 صفحة جديدة** عبر `scripts/build_k12.js` = قسم إنجليزي `/en/` (6 صفحات مزدوجة اللغة مع `hreflang` على 6 أزواج عربي↔إنجليزي) + **فهرس القرّاء و47 صفحة قارئ** (`/ar/reciters/` + `/ar/reciter/<slug>/`) بأزرار `/?r=<folder>` تفتح المولّد مُهيّأً بصوت القارئ (تعريب عميق في `applyDeepLink`/`handlePending` + وسيط اختياري في أداة MCP `create_reel`) + **صفحات الثقة** (`/about` · `/terms` · `/privacy` · `/contact` بنموذج يعمل على RPC دفاعي `submit_contact` بجدول RLS بلا قراءة) · فواتير موحّدة بالروابط الثقة في كل الصفحات · Sitemap **12→70** · llms.txt محدّث · W3C **70 صفحة 0/0** · مختبر `tests/pages12_test.js` **21/21** · IndexNow **70@200**.
 - **المدونة والموسمية (كمل#13)**: **`scripts/build_blog.js`** → فهرس `/blog/` + **8 مقالات** على كلمات الأصل الحقيقية (٣٠ فكرة · هل توجد أداة مجانية؟ · جدول مقارنة مع quranreels.tech/tashghil/quranvideomaker ·7 أخطاء · الجدولة والأتمتة · **خطة رمضان1448** أم القرى:1 رمضان≈8 فبراير2027 · محتوى الجمعة · أول فيديو في5 دقائق) — كل مقال بـ`Article`+`BreadcrumbList`+`FAQPage` JSON-LD و`<time>` وقراءة معلنة · رابط «مقالات» في فواتير الموقع كلّه (قوالب×3 + الجذر + الثابتة) · Sitemap **70→79** · llms.txt قسم المدونة · W3C **79×0/0** · مختبر `tests/blog_test.js` **12/12** (يشمل فحص CJK وروابط داخلية حيّة ومسارات sitemap الدقيقة) · IndexNow **79@200**.
 - **المراقبة + كلمة-بكلمة + الحزمة + المؤجَّل (كمل#14 — «كلهم»)**: أسلوب **«كلمة-بكلمة»** الرابع في صانع الريلز (`reel.js _drawWords`: إبراز الكلمة الجارية بقرص ذهبي موزون بالحروف على زمن التلاوة الحقيقي — صوت مفكّك أو تقدير — مع مطابقة سطور `_fitAyah` حرفيًا، واختبار S3 في run.js) · **مراقبة أسبوعية**: `npm run monitor` (`scripts/monitor_site.js` + `lib/monitor.js` — كل مداخل sitemap بحالة 200 + robots/llms/علامة GSC/تذييل المدونة + **diff منافسين** بقوائم جديدة/محذوفة + استعلام Bing RSS للفهرسة وتقرير Markdown يومي في `docs/monitor/`) **+ Vercel Cron** إثنين 06:30UTC (`/api/cron/monitor`) · **بريد تأكيد التواصل**: `/api/gw?op=contact` (منطقه في `api/_contact.js`) يمرّ على RPC ثم يرسل تأكيدًا للمراسل ونسخة للمسؤول عبر `lib/mailer.js` (Resend، بلا مفتاح = no-op) مع مسار احتياطي مباشر في النموذج · **عيب OAuth مُصحَّح**: `redirect_uri` للمنصات الأربع كانت لمسارات غير موجودة → موحَّد على `/api/oauth/callback` · **حزمة اقتباسات خارجية** `docs/backlinks.md` (ورقة حقائق +8 أهداف بروابطهم +3 قوالب رسائل + خطة أسبوعية) · محاضر الإعداد: `docs/{github,domain,oauth,payments,smtp}-setup.md` + مسودة `sql/credits-draft.sql` (غير مُطبَّقة) + **`scripts/rebase_url.js`** لتبديل النطاق بأمر واحد بعد ضبط DNS · مختبر pages12 **21→24**.
@@ -187,7 +187,7 @@ node correctness_test.js                                 # صحة الحسابا
 - **عطل هجري صامت مُصلَّح (كشفه اختبار الصحة)**: إعادة التسمية في جولة كمل#6 تركت `raw: fmt.format(date)` — `ReferenceError` يبتلعه `catch`، فكانت **كل** التواريخ الهجري تعرض افتراضيًا «١ محرم ١٤٤٨ هـ» والاختبارات تمرّ لأنها تفحص الرندر فقط — الآن `_HIJRI_FMT` في المسار الصحيح.
 - **عطل DST مُصلَّح**: ثابت `tz` في جدول المدن كان يُخطئ **ساعة كاملة** أثناء التوقيت الصيفي (القاهرة `tz:2` مقابل `Africa/Cairo` = +3 اليوم) — الآن لكل مدينة منطقة IANA (`z`) تُشتق إزاحتها لليوم الحالي عبر `tzFromName` عند كل قراءة (مسارات: محفوظ/جهاز/IP/اختيار المدينة).
 - **تفاعل الأدوات `tests/tools_interact.js` — 32/32 محليًا وإنتاجًا**: يتمرّس حتى ٤ حركات فعلية لكل أداة (نقر زر/رابط · تغيير select · إدخال آمن · تبديل checkbox) مع حارس تجميد ومنظّف حالة (Escape/hash/صوت) — الأدوات العرضية الخالصة (iftar/calendar/countdown) مُوثّقة كعرضية في الكود.
-- **ملاحظة نطاق**: إعدادات المشروع تحوي `quran-reels.ansygroup.com` كـalias (يظهر في أمر النشر) لكن DNS لا يحلّه بعد — النطاق المرجعي `quran-reels-tau.vercel.app` سليم.
+- **ملاحظة نطاق**: إعدادات المشروع تحوي `quran-reels.ansygroup.com` كـalias (يظهر في أمر النشر) لكن DNS لا يحلّه بعد — النطاق المرجعي `quranreels.chatora.us.ci` سليم.
 - أداء الإقلاع: `defer` لـ12 سكربت، تنفيذات الأدوات الثلاثة **تُجلب عند أول فتح أداة** (مقتناة في SHELL للأوفلاين)، خلفية الصفحة الرئيسية webp، كاش سنة للخطوط/الخلفيات/JS/CSS عبر `?v=3`.
 - **النتائج الأخيرة (بناء كمل#7): chromium PROD 86/0 · LOCAL 81/0 · api 15/15 · الصحة 30/30 · تفاعل 32/32 · دخان 32/32 · LH 91/100/100/100** (firefox/webkit: 85/80 و85/80 على بناء `0d21c5c` مع `SKIP_EXPORT=1`: MediaRecorder مفقود/معطّل في headless لهما — قيد بيئة موثّق) · api_test يشمل: الأوفلاين عبر Service Worker، صف سحابة إنتاجي، قسم S9 للحساب/الأتمتة/عقود API — رفض الزائر401، **حارس زر جوجل**: المزوّد غير المُفعّل يعطي تنبيهًا بدل صفحة خطأ، رابط «النشر التلقائي» في القائمة، وFAQ = 15 مطابقة للـJSON-LD.
 - **PWA كامل للتثبيت**: أيقونات `icon-192.png`/`icon-512.png` (+maskable) ومُشار إليها بـ`?v=2` لكسر كاش CDN، وإصدار SW = `qr-v3`.
@@ -222,7 +222,7 @@ node correctness_test.js                                 # صحة الحسابا
 ## 📝 ملاحظات
 
 - التصدير يلتقط الصوت الحي من مشغّل WebAudio (`MediaStreamDestination`) — يجب مرور الصوت عبر نفس الأصل (`/proxy`) لتجاوز قيود CORS.
-- الموقع منشور على `quran-reels-tau.vercel.app` (كل وسوم SEO وrobots/sitemap عليه). عند ربط نطاق مخصّص لاحقًا: بدّل النطاق في `index.html` (canonical/og/JSON-LD) و`robots.txt`/`sitemap.xml` ثم أعد النشر.
+- الموقع منشور على `quranreels.chatora.us.ci` (كل وسوم SEO وrobots/sitemap عليه). عند ربط نطاق مخصّص لاحقًا: بدّل النطاق في `index.html` (canonical/og/JSON-LD) و`robots.txt`/`sitemap.xml` ثم أعد النشر.
 - الاختبارات: `tests/run.js` (التشغيلان أعلاه خضراء: PROD 65/0 · LOCAL 64/0) — حزمة دائمة داخل المشروع بدل الملفات المؤقتة السابقة.
 - ملاحظات بيئة العمل: مجلدات التبعيات (`node_modules`، ذاكرة المتصفح، CLI) تُنظَّف مع كل رسالة — أعد تثبيتها بالأوامر أعلاه عند الحاجة؛ ملفات المشروع والبيانات تبقى كما هي.
 

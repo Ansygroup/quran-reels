@@ -9,7 +9,7 @@ let lighthouse = require("lighthouse");
 lighthouse = lighthouse && lighthouse.default ? lighthouse.default : lighthouse;
 const { chromium } = require("playwright");
 
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 const urls = (process.env.LH_URLS
   ? process.env.LH_URLS.split(",")
   : [BASE + "/", BASE + "/ar/quran-video-maker/"]).map((u) => u.trim());

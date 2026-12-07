@@ -64,7 +64,7 @@ if (!JSDOM) {
   console.log("SKIP فحص DOM (jsdom غير مثبّت في هذه البيئة)");
 } else {
   (async () => {
-    const dom = new JSDOM(index, { url: "https://quran-reels-tau.vercel.app/#/account", runScripts: "outside-only", pretendToBeVisual: true });
+    const dom = new JSDOM(index, { url: "https://quranreels.chatora.us.ci/#/account", runScripts: "outside-only", pretendToBeVisual: true });
     const { window } = dom;
     window.scrollTo = () => {};
     window.confirm = () => true;
@@ -130,7 +130,7 @@ if (!JSDOM) {
     chk("connectPath يعيد null بلا توكن", P.connectPath("youtube", "") === null);
 
     /* ---------- العودة من الخادم بـ?setup=meta (مفاتيح ناقصة) ---------- */
-    const dom2 = new JSDOM(index, { url: "https://quran-reels-tau.vercel.app/#/account?setup=meta", runScripts: "outside-only", pretendToBeVisual: true });
+    const dom2 = new JSDOM(index, { url: "https://quranreels.chatora.us.ci/#/account?setup=meta", runScripts: "outside-only", pretendToBeVisual: true });
     const w2 = dom2.window;
     w2.scrollTo = () => {};
     w2.fetch = (url) => {

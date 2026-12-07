@@ -98,11 +98,11 @@ if os.path.exists(twa):
     print('== STEP 1: init skipped (twa-manifest exists) ==', flush=True)
 else:
     print('== STEP 1: init ==', flush=True)
-    rc = run([BW, 'init', '--manifest', 'https://quran-reels-tau.vercel.app/manifest.json', '--skipPwaValidation'], 900)
+    rc = run([BW, 'init', '--manifest', 'https://quranreels.chatora.us.ci/manifest.json', '--skipPwaValidation'], 900)
     print('init rc=%s' % rc, flush=True)
     if not os.path.exists(twa):
         print('== STEP 1b: init (no skip flag) ==', flush=True)
-        rc = run([BW, 'init', '--manifest', 'https://quran-reels-tau.vercel.app/manifest.json'], 900)
+        rc = run([BW, 'init', '--manifest', 'https://quranreels.chatora.us.ci/manifest.json'], 900)
         print('init rc=%s' % rc, flush=True)
     if not os.path.exists(twa):
         print('APK_FAIL: no twa-manifest', flush=True); sys.exit(1)

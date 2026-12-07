@@ -34,6 +34,7 @@ const ar2en = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".ind
     for (const k of ["father", "mother", "gson", "sib"]) {
       const el = q(`[data-${k}]`); el.checked = !!cfg[k]; fire(el);
     }
+    if (cfg.wives !== undefined) { const w = q("[data-wives]"); w.value = String(cfg.wives); fire(w); }
     for (const k of ["sons", "daus", "estate"]) {
       const el = q(`[data-${k}]`); el.value = String(cfg[k] ?? 0); fire(el);
     }
@@ -73,6 +74,14 @@ const ar2en = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".ind
   t = await out();
   add("E أم 1/6 = 20,000", /1\/6/.test(t) && /20,000/.test(t), t.replace(/\n/g, " | "));
   add("E ابن الباقي 5/6 = 100,000", /5\/6/.test(t) && /100,000/.test(t), "");
+
+  // E2 — زوجتان + أم + أب: الثمن/الربع يقسم، وكل زوجة نصيبها
+  await setup({ spouse: "wife", wives: 2, mother: true, father: true, estate: 120000 });
+  t = await out();
+  add("E2 زوجتان: المجموع 1/4 = 30,000", /1\/4/.test(t) && /30,000/.test(t), t.replace(/\n/g, " | "));
+  add("E2 نصيب كل زوجة 1/8 = 15,000", /1\/8/.test(t) && /15,000/.test(t), "");
+  add("E2 أم 1/3 = 40,000", /1\/3/.test(t) && /40,000/.test(t), "");
+  add("E2 أب الباقي 5/12 = 50,000", /5\/12/.test(t) && /50,000/.test(t), "");
 
   // F — باقٍ بلا عاصب
   await setup({ spouse: "husband", mother: true, daus: 1, estate: 120000 });

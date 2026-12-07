@@ -8,7 +8,7 @@ RLS ختمة · جدولة نشر · نشر بلا اتصال (502) · أتمت�
 """
 import json, sys, time, urllib.request, urllib.error, uuid
 
-SITE = "https://quran-reels-tau.vercel.app"
+SITE = "https://quranreels.chatora.us.ci"
 SB = None  # يُؤخذ من app-config
 ANON = None
 PASS = "E2eRest!2026xT"

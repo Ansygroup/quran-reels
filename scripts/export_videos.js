@@ -15,7 +15,7 @@ let RECIPES_D = [];
 try { RECIPES_D = require("./video_recipes_d.js"); } catch (e) {}
 const BATCH = process.env.BATCH || "";
 const OUT = path.join(__dirname, "..", "deliverables", "videos");
-const SITE = "https://quran-reels-tau.vercel.app";
+const SITE = "https://quranreels.chatora.us.ci";
 
 const RECIPES = [
   {

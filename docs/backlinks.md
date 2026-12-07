@@ -8,7 +8,7 @@
 
 ## 0) ورقة الحقائق (انسخها كما هي في أي نموذج)
 
-- **الاسم**: قرآن ريلز — Quran Reels · **الرابط**: `https://quran-reels-tau.vercel.app`
+- **الاسم**: قرآن ريلز — Quran Reels · **الرابط**: `https://quranreels.chatora.us.ci`
 - **سطر واحد**: منصّة مجانية بلا حساب تصنع فيديوهات قرآن عمودية (1080×1920) بتلاوة 47 قارئًا و8 لغات ترجمة، مع 32 أداة إسلامية وجدولة نشر تلقائية.
 - **حقائق مختبرة**: 114 سورة · 47 قارئًا · 8 لغات ترجمة داخل الفيديو · 32 أداة (أذكار، مواقيت، قبلة، حجاب، زكاة…) · خلفيات جاهزة + رفع صورتك · إضاءة كلمة-بكلمة متزامنة · بدون علامة مائية وبدون تتبّع · يعمل دون اتصال (PWA) · MCP للمطوّرين بلا مفتاح · مدونة8 مقالات · **مكتبة10,000 مقال عربي في `/articles/` (8 عناقيد · 136 محورًا · 1,000 مقال عميق) + 100 دليل إنجليزي في `/en/articles/` + فهرس أدوات `/en/tools/`** · **10,393 صفحة مفهرسة (sitemap 10,393 · IndexNow9,636)** · **80 قالب فيديو جاهزًا للتصدير (1080×1920)**.
 - **روابط ثابتة**: الرئيسية `/` · إنجليزي `/en/` · مدونة `/blog/` · **مكتبة المقالات `/articles/` (10,000 دليلًا · 136 بوابة محور `/articles/<مجموعة>/`)** · **المكتبة الإنجليزية `/en/articles/` (100)** · **فهرس الأدوات `/en/tools/` و`/ar/islamic-tools/`** · MCP `/developers/mcp/` · مقارنة `/ar/quran-video-maker/` · llms.txt `/llms.txt` + الفهرس الوصفي `llms-full.txt`
@@ -52,13 +52,13 @@
 
 **(أ) طلب إدراج/مراجعة (EN):**
 > Subject: Submission: Quran Reels — free Quran video maker
-> Hi! I built Quran Reels (https://quran-reels-tau.vercel.app) — a free, no-signup tool that makes vertical Quran videos (1080×1920) with 47 reciters, 8 in-video translation languages, and 32 Islamic tools. No watermark, no tracking, works offline. Would you consider listing/reviewing it? I'm happy to provide screenshots, a demo video, or answer any questions. — Team Quran Reels
+> Hi! I built Quran Reels (https://quranreels.chatora.us.ci) — a free, no-signup tool that makes vertical Quran videos (1080×1920) with 47 reciters, 8 in-video translation languages, and 32 Islamic tools. No watermark, no tracking, works offline. Would you consider listing/reviewing it? I'm happy to provide screenshots, a demo video, or answer any questions. — Team Quran Reels
 
 **(ب) طلب مراجعة/إدراج (عربية):**
-> السلام عليكم — بنيت «قرآن ريلز» (https://quran-reels-tau.vercel.app): أداة مجانية تصنع فيديوهات قرآن عمودية بتلاوة 47 قارئًا وترجمة8 لغات داخل الفيديو، بلا تسجيل وبلا علامة مائية، مع32 أداة إسلامية وجدولة نشر. أبحث عن إدراج/مراجعة في موقعكم — أوفّر صورًا وفيديو تجريبيًا عند الطلب. شكرًا لكم.
+> السلام عليكم — بنيت «قرآن ريلز» (https://quranreels.chatora.us.ci): أداة مجانية تصنع فيديوهات قرآن عمودية بتلاوة 47 قارئًا وترجمة8 لغات داخل الفيديو، بلا تسجيل وبلا علامة مائية، مع32 أداة إسلامية وجدولة نشر. أبحث عن إدراج/مراجعة في موقعكم — أوفّر صورًا وفيديو تجريبيًا عند الطلب. شكرًا لكم.
 
 **(ج) تعاون يوتيوب/مبدعين:**
-> أصنع لك فيديو قرآن جاهزًا خلال دقيقة (اسمك في الشريحة، صوتك أو أحد47 قارئًا) — إن أعجبك الفيديو فاستخدمه، وإن أردت المزيد فهذا رابط الأداة: https://quran-reels-tau.vercel.app — التعاون مفتوح ولا أطلب شيئًا مقابله.
+> أصنع لك فيديو قرآن جاهزًا خلال دقيقة (اسمك في الشريحة، صوتك أو أحد47 قارئًا) — إن أعجبك الفيديو فاستخدمه، وإن أردت المزيد فهذا رابط الأداة: https://quranreels.chatora.us.ci — التعاون مفتوح ولا أطلب شيئًا مقابله.
 
 ## 5) محتوى يجلب الاقتباس طبيعًا (منشور الآن — لا ينتظر أحدًا)
 
@@ -95,7 +95,7 @@
 | 23 | PR GitHub: hemanth/awesome-pwa #590 | 🟡 | 2026-10-29 | مفتوح — قائمة ★4,939 · Apps←Audio and Video بالترتيب الأبجدي · برهان PWA: اختبارات الأوفلاين |
 | 24 | PR GitHub: tal7aouy/awesome-quran-ai #1 | 🟡 | 2026-10-29 | مفتوح — إيداع مزدوج README+resources.yml بحسب CONTRIBUTING · license=verify · provenance=EveryAyah |
 | 25 | PR GitHub: punkpeye/awesome-remote-mcp-servers #3289 | 🟡 | 2026-10-29 | مفتوح — قائمة ★2,172 (قائمة MCP بعيدة) · قسم Multimedia أبجديًّا · 🔓 بلا مفتاح · endpoint مُتحقَّق 200 |
-| 26 | Glama connector (شرط دمج #3289) | 🔵 يدويّ | 2026-10-29 | النموذج «Add Server → Connector» يتطلب حساب Glama (اسم+بريد+captcha) — أُدرج: Name=Quran Reels · URL=https://quran-reels-tau.vercel.app/api/mcp · ثم أضِف الشارة لـ#3289 وأعِده ready |
+| 26 | Glama connector (شرط دمج #3289) | 🔵 يدويّ | 2026-10-29 | النموذج «Add Server → Connector» يتطلب حساب Glama (اسم+بريد+captcha) — أُدرج: Name=Quran Reels · URL=https://quranreels.chatora.us.ci/api/mcp · ثم أضِف الشارة لـ#3289 وأعِده ready |
 | 27 | السجلّ الرسمي MCP (registry.modelcontextprotocol.io) | 🟢 | 2026-10-29 | **منشور** 10:22Z · `app.vercel.quran-reels-tau/quran-reels-mcp@1.0.0` · مصادقة HTTP عبر `/.well-known/mcp-registry-auth` (بلا حساب) · يُستهلك منه GitHub MCP Registry وكل العملاء |
 | 22 | وسوم GitHub للمستودع (topics) | 🔵 | 2026-10-29 | PAT بلا صلاحية admin (404) — تُضاف يدويًّا من واجهة المستودع: quran · islamic · video-maker · pwa · mcp … |
 
@@ -135,7 +135,7 @@ site:medium.com "quran video maker"              → اقترح مقالًا م�
 ## 10) قوالب إضافية (تُضاف إلى قوالب4 الأصلية)
 
 **(د) مقال ضيف / استشهاد مرجعي (عربية):**
-> السلام عليكم — أتابع مقالكم عن …؛ لديّ دليلٌ تطبيقي يجيب عليه بالتفصيل: «…» (https://quran-reels-tau.vercel.app/articles/<slug>/). هل تقبلون استشهداً به أو نسخةً معدَّلة بقلمكم مع الإسناد؟ أوفّر لقطات وأرقامًا من الموقع عند الطلب. مع الشكر — فريق قرآن ريلز.
+> السلام عليكم — أتابع مقالكم عن …؛ لديّ دليلٌ تطبيقي يجيب عليه بالتفصيل: «…» (https://quranreels.chatora.us.ci/articles/<slug>/). هل تقبلون استشهداً به أو نسخةً معدَّلة بقلمكم مع الإسناد؟ أوفّر لقطات وأرقامًا من الموقع عند الطلب. مع الشكر — فريق قرآن ريلز.
 
 **(هـ) نشرة/قناة (رسالة قصيرة):**
 > أداة + مكتبة مرجعية مجانية: قرآن ريلز يصنع ريلز قرآنية1080×1920 بـ47 قارئًا و8 لغات بلا علامة مائية، ومعه100 دليل عملي في `/articles/` (حفظ · مواقيت · أذكار · نشر). إن رأيتموها مناسبة لجمهوركم فالرابط جاهز للإدراج — وأوفّر صورةً مختصرة للنشر.
@@ -259,7 +259,7 @@ site:medium.com "quran video maker"              → اقترح مقالًا م�
 ## 18) قياس وصيانة روابط المكتبة الكبيرة
 
 - **مؤشرات أسبوعية** (مع `npm run monitor`): خريطة الموقع تُجيب10,393 · نسبة العيّنة200 · حالة llms/robots.
-- **الفهرسة أولًا**: `site:quran-reels-tau.vercel.app/articles/` أسبوعيًا — الهدف: ≥9,000 مقال مفهرس خلال60–90 يومًا (تتبّع الفرق شهريًّا وسجّله في `docs/monitor/`).
+- **الفهرسة أولًا**: `site:quranreels.chatora.us.ci/articles/` أسبوعيًا — الهدف: ≥9,000 مقال مفهرس خلال60–90 يومًا (تتبّع الفرق شهريًّا وسجّله في `docs/monitor/`).
 - **زمن الاستجابة**: IndexNow أُرسل يوم0 · تظهر النتائج عادة 1–7 أيام للاستعلامات الطويلة و2–6 أسبوعًا للمنافسة.
 - **صيانة المحتوى**: ربع سنوي — حدّث200 مقال متصدّر (عنوان/أرقام) وأعد إرسالهم في IndexNow (جلسة واحدة ≤10,000 رابط).
 - **Disavow**: فقط عند تلقّي إشعار يدوي أو رابط واضح منخفض الجودة — لا ترفع ملفات بسبب تقلّبات تلقائية.

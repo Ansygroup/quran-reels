@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE = "https://quran-reels-tau.vercel.app";
+const SITE = "https://quranreels.chatora.us.ci";
 const OUT = path.join(__dirname, "..", "public");
 const SPECS = require("../posts/en.js");
 /* كمل#22: resolve {t} placeholders before render (html + JSON-LD) */

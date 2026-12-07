@@ -9,13 +9,13 @@
 
    الاستخدام:
      npm run verify:deploy
-     BASE=https://quran-reels-tau.vercel.app REF=main node scripts/check_deploy.js
+     BASE=https://quranreels.chatora.us.ci REF=main node scripts/check_deploy.js
      EXPECT_SHA=<sha> node scripts/check_deploy.js      # بدل ls-remote
    ============================================================ */
 const { execFileSync } = require("child_process");
 const path = require("path");
 
-const BASE = (process.env.BASE || "https://quran-reels-tau.vercel.app").replace(/\/+$/, "");
+const BASE = (process.env.BASE || "https://quranreels.chatora.us.ci").replace(/\/+$/, "");
 const REF = process.env.REF || "main";
 const EXPECT = (process.env.EXPECT_SHA || "").trim().toLowerCase();
 const REMOTE = process.env.GIT_REMOTE || "origin";

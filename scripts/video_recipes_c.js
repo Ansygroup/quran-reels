@@ -1,5 +1,5 @@
 /* video_recipes_c.js — كمل#22: دفعة32 فيديو إضافية (المجموع40) */
-const SITE = "https://quran-reels-tau.vercel.app";
+const SITE = "https://quranreels.chatora.us.ci";
 const mk = (x) => ({ ...x, desc: x.desc + "\n\n📖 " + SITE + x.link });
 
 module.exports = [

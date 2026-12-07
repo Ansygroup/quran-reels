@@ -1,14 +1,14 @@
 # خطة جذب زيارات عضوية — قرآن ريلز
 
 **الهدف:** جلب زيارات حقيقية مهتمة بصانع الفيديو القرآني والأدوات الإسلامية، من دون شراء متابعين أو زيارات وهمية.
-**الموقع:** https://quran-reels-tau.vercel.app
+**الموقع:** https://quranreels.chatora.us.ci
 **المدة المقترحة:** 14 يومًا، مع إعادة استخدام الفيديو نفسه بصيغ مناسبة لكل منصة.
 
 ## ما نُفّذ بالفعل
 
 - أُرسل إشعار IndexNow إلى محركات البحث المشاركة لـ **22 صفحة أساسية** بعد التحقق أن كل صفحة تعيد HTTP 200؛ شملت الصانع، الأدوات، مواقيت الصلاة، القبلة، الأذكار، والمكتبة.
 - استجابة IndexNow كانت HTTP 200، أي استلام الإشعار فقط — وليست ضمانًا للفهرسة أو الظهور أو الزيارات.
-- خريطة الموقع موجودة في `https://quran-reels-tau.vercel.app/sitemap.xml` ومشار إليها في `robots.txt`.
+- خريطة الموقع موجودة في `https://quranreels.chatora.us.ci/sitemap.xml` ومشار إليها في `robots.txt`.
 
 ## ترتيب الأولويات
 
@@ -21,10 +21,10 @@
 
 استخدم الرابط بحسب المنصة كي نميّز الزيارات:
 
-- Instagram: `https://quran-reels-tau.vercel.app/ar/quran-video-maker/?utm_source=instagram&utm_medium=social&utm_campaign=organic_sprint`
-- TikTok: `https://quran-reels-tau.vercel.app/ar/quran-video-maker/?utm_source=tiktok&utm_medium=social&utm_campaign=organic_sprint`
-- YouTube: `https://quran-reels-tau.vercel.app/ar/quran-video-maker/?utm_source=youtube&utm_medium=video&utm_campaign=organic_sprint`
-- Facebook: `https://quran-reels-tau.vercel.app/ar/quran-video-maker/?utm_source=facebook&utm_medium=social&utm_campaign=organic_sprint`
+- Instagram: `https://quranreels.chatora.us.ci/ar/quran-video-maker/?utm_source=instagram&utm_medium=social&utm_campaign=organic_sprint`
+- TikTok: `https://quranreels.chatora.us.ci/ar/quran-video-maker/?utm_source=tiktok&utm_medium=social&utm_campaign=organic_sprint`
+- YouTube: `https://quranreels.chatora.us.ci/ar/quran-video-maker/?utm_source=youtube&utm_medium=video&utm_campaign=organic_sprint`
+- Facebook: `https://quranreels.chatora.us.ci/ar/quran-video-maker/?utm_source=facebook&utm_medium=social&utm_campaign=organic_sprint`
 
 ## جدول نشر لأسبوعين
 
@@ -55,7 +55,7 @@
 
 أنشئ فيديو قرآنيًا عموديًا واختر السورة والقارئ والخلفية، ثم راجع المعاينة قبل التصدير. جرّب الأداة بنفسك وأخبرنا: ما الميزة التي تريد أن نضيفها؟
 
-🔗 https://quran-reels-tau.vercel.app/ar/quran-video-maker/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
+🔗 https://quranreels.chatora.us.ci/ar/quran-video-maker/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
 
 #قرآن #ريلز_قرآنية #صانع_فيديو_قرآن #محتوى_هادف
 
@@ -63,7 +63,7 @@
 
 لمن يريد مشاركة معنى الآيات مع غير الناطقين بالعربية: تعرّف على إعداد الفيديو مع الترجمة، واختر اللغة المتاحة ثم راجع النص قبل النشر.
 
-🔗 https://quran-reels-tau.vercel.app/ar/quran-video-with-translation/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
+🔗 https://quranreels.chatora.us.ci/ar/quran-video-with-translation/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
 
 #القرآن_الكريم #ترجمة_القرآن #محتوى_قرآني
 
@@ -71,7 +71,7 @@
 
 صفحة واحدة لمواقيت الصلاة واتجاه القبلة: افتح الأداة، أدخل المدينة أو اسمح بالموقع عند الحاجة، ثم تحقق من الإعدادات المحلية.
 
-🔗 https://quran-reels-tau.vercel.app/ar/islamic-tools/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
+🔗 https://quranreels.chatora.us.ci/ar/islamic-tools/?utm_source=social&utm_medium=post&utm_campaign=organic_sprint
 
 #مواقيت_الصلاة #القبلة #أدوات_إسلامية
 

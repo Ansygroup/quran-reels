@@ -3,14 +3,14 @@
 الكود جاهز بالكامل (بدء ⇠ استقبال ⇠ حفظ توكن مُشفَّر ⇠ نشر) — ينقصه **بيانات التطبيقات
 من حساباتك**. أضِفها في Vercel → Settings → Environment Variables ثم أعد النشر.
 
-> الـredirect_uri المسجَّل عند كل مزوّد = **`https://quran-reels-tau.vercel.app/api/oauth/callback`**
+> الـredirect_uri المسجَّل عند كل مزوّد = **`https://quranreels.chatora.us.ci/api/oauth/callback`**
 > (مسار واحد يستقبل المنصات الأربع ويفرّقها عبر `state` — أُصلح في كمل#14).
 
 ## YouTube / Google (أولوية)
 
 1. `https://console.cloud.google.com` → مشروع جديد → **OAuth consent screen** (External) → أضف نطاقك كـTest user.
 2. **Credentials → Create → OAuth client ID → Web application**:
-   - Authorized redirect URI: `https://quran-reels-tau.vercel.app/api/oauth/callback`
+   - Authorized redirect URI: `https://quranreels.chatora.us.ci/api/oauth/callback`
 3. ضع في Vercel:
    - `GOOGLE_CLIENT_ID`
    - `GOOGLE_CLIENT_SECRET`
@@ -18,7 +18,7 @@
 ## Meta (فيسبوك/إنستغرام)
 
 1. `https://developers.facebook.com` → My Apps → إضافة تطبيق (أي نوع يدعم Pages) → إنتاجية/اختبار.
-2. Facebook Login → Settings → Valid OAuth Redirect URIs: `https://quran-reels-tau.vercel.app/api/oauth/callback`
+2. Facebook Login → Settings → Valid OAuth Redirect URIs: `https://quranreels.chatora.us.ci/api/oauth/callback`
 3. `META_APP_ID` + `META_APP_SECRET` في Vercel.
 
 ## TikTok
@@ -37,7 +37,7 @@
 
 ```bash
 # من صفحة الحساب: زر «ربط» يعيد من Google بسلامة ⇠ حفظ توكن ⇠ يظهر «موصول ✓»
-BASE=https://quran-reels-tau.vercel.app node tests/run.js   # أخضر كما كان
+BASE=https://quranreels.chatora.us.ci node tests/run.js   # أخضر كما كان
 ```
 
 - الربط يتطلب **تسجيل دخول المستخدم أولًا** (حماية: يرفض الضيف بـ401 — مُختبَر في run.js S9).

@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const ORIGIN = "https://quran-reels-tau.vercel.app";
+const ORIGIN = "https://quranreels.chatora.us.ci";
 const CLUSTERS = ["video", "reciters", "prayer", "hifz", "azkar", "seasons", "family", "publishing"];
 const root = path.join(__dirname, "..");
 const sitemapXml = fs.readFileSync(path.join(root, "public", "sitemap.xml"), "utf8");

@@ -22,7 +22,7 @@
     "test:boot": "node tests/site_boot_test.js",
     "test:login": "node tests/login_ui_test.js",
     "smoke": "node scripts/smoke_prod.js",
-    "test:prod": "BASE=https://quran-reels-tau.vercel.app node tests/run.js",
+    "test:prod": "BASE=https://quranreels.chatora.us.ci node tests/run.js",
     "test:api": "node tests/api_test.js",
     "test:smoke": "node tests/tools_smoke.js",
     "test:interact": "node tests/tools_interact.js",

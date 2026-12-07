@@ -7,7 +7,7 @@
 
 const SERVER_INFO = { name: "quran-reels", version: "1.0.0" };
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SITE = "https://quran-reels-tau.vercel.app";
+const SITE = "https://quranreels.chatora.us.ci";
 
 /* ---------------- أدوات حسابية (منقولة من public/js/core.js) ---------------- */
 const PrayTimes = (() => {
@@ -333,7 +333,7 @@ module.exports = async (req, res) => {
         protocolVersion: pv,
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
-        instructions: "أدوات قرآن ريلز: مواقيت الصلاة والقبلة والهجري ونص الآيات وروابط صناعة الريلز. الحقائق من الموقع الرسمي quran-reels-tau.vercel.app.",
+        instructions: "أدوات قرآن ريلز: مواقيت الصلاة والقبلة والهجري ونص الآيات وروابط صناعة الريلز. الحقائق من الموقع الرسمي quranreels.chatora.us.ci.",
       }) };
     }
     if (method === "notifications/initialized" || method === "notifications/cancelled" || method === "ping") {

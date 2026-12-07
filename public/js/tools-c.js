@@ -126,6 +126,9 @@ registerTool("mawarith", {
               <option value="wife">زوجة</option>
             </select>
           </div>
+          <div class="field"><div class="label"><b>عدد الزوجات (لو الوارثة زوجة)</b></div>
+            <input class="input" type="number" min="1" max="4" value="1" data-wives>
+          </div>
           <div class="row-2">
             <div class="switch-row"><div class="t">الأب</div><label class="switch"><input type="checkbox" data-father><i></i></label></div>
             <div class="switch-row"><div class="t">الأم</div><label class="switch"><input type="checkbox" data-mother><i></i></label></div>
@@ -170,6 +173,7 @@ registerTool("mawarith", {
       const daus = Math.min(10, +$s("[data-daus]").value || 0);
       const gson = $s("[data-gson]").checked;
       const sib = $s("[data-sib]").checked;
+      const wives = Math.min(4, Math.max(1, +$s("[data-wives]").value || 1));
       const estate = Math.max(0, +$s("[data-estate]").value || 0);
       const out = $s("[data-out]");
       const stop = msg => { out.innerHTML = `<div class="panel" style="border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.06)">
@@ -184,7 +188,16 @@ registerTool("mawarith", {
       const fadd = (n, f, note) => { rows.push({ n, f, note }); sum = fAdd(sum, f); };
 
       if (spouse === "husband") fadd("الزوج", fr(1, hasDesc ? 4 : 2), hasDesc ? "الربع لوجود فرع وارث" : "النصف لعدم الفرع الوارث");
-      if (spouse === "wife") fadd("الزوجة", fr(1, hasDesc ? 8 : 4), hasDesc ? "الثمن لوجود فرع وارث (زوجة واحدة)" : "الربع لعدم الفرع الوارث (زوجة واحدة)");
+      if (spouse === "wife") {
+        const wifeShare = fr(1, hasDesc ? 8 : 4);
+        const wifeNote = hasDesc ? "الثمن لوجود فرع وارث" : "الربع لعدم الفرع الوارث";
+        if (wives > 1) {
+          fadd(`الزوجات (${toAr(wives)})`, wifeShare, `${wifeNote} — يُقسم بين ${toAr(wives)} زوجات`);
+          rows.push({ n: "نصيب كل زوجة", f: fr(wifeShare[0], wifeShare[1] * wives), note: "حصة واحدة من نصيب الزوجات", sub: true });
+        } else {
+          fadd("الزوجة", wifeShare, wifeNote);
+        }
+      }
       if (mother) fadd("الأم", fr(1, hasDesc || sib ? 6 : 3), hasDesc ? "السدس لوجود فرع وارث" : (sib ? "السدس لوجود جمع من الإخوة" : "الثلث لعدم الفرع والإخوة"));
       if (father && hasDesc) fadd("الأب", fr(1, 6), "السدس مع وجود الفرع الوارث");
       /* البنات بلا ذكور: فرض النصف/الثلثين */
