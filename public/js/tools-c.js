@@ -91,9 +91,10 @@ registerTool("zakat", {
         : (nisab ? `${toAr(595)} غ فضة × ${silverPrice.toLocaleString("en")} = ${nisab.toLocaleString("en")} ${cur}` : "أدخل سعر غرام الفضة");
       $s("[data-pure]").textContent = pureGold ? pureGold.toLocaleString("en", { maximumFractionDigits: 2 }) : "0";
       $s("[data-total]").textContent = `${total.toLocaleString("en")} ${cur}`;
-      const zakat = total * 0.025;
-      $s("[data-zakat]").textContent = `${zakat.toLocaleString("en", { maximumFractionDigits: 2 })} ${cur}`;
       const meets = nisab > 0 && total >= nisab;
+      /* تحت النصاب مفيش زكاة أصلاً، فمنعرضش رقمًا ممكن حد ياخده ويحسبه */
+      const zakat = meets ? total * 0.025 : 0;
+      $s("[data-zakat]").textContent = `${zakat.toLocaleString("en", { maximumFractionDigits: 2 })} ${cur}`;
       $s("[data-verdict]").innerHTML = nisab === 0
         ? `<span class="badge warn">أدخل سعر غرام ${mode === "gold" ? "الذهب" : "الفضة"} لحساب النصاب</span>`
         : meets
