@@ -26,6 +26,7 @@ const HUBS = [
     title: "الصلاة والطهارة والأذكار: مسار واحد من الوضوء إلى قيام الليل",
     desc: "مسار يجمع الوضوء ومواقيت الصلاة وأذكار ما بعد الصلاة وقيام الليل والاستخارة في مقالات مرتبة، مع أداة مواقيت مجانية تعمل في المتصفح.",
     h1: "الصلاة والطهارة والأذكار: مسار واحد من الوضوء إلى قيام الليل",
+    covers: "المسار مقسّم على أربع مراحل بالترتيب الذي يقع به العمل في يومك. الأولى الطهارة: صفة الوضوء وما هو فرض وما هو سنة، لأن أكثر الأخطاء في الصلاة تبدأ قبلها. الثانية الوقت: كيف تُحسب مواقيت الفجر والعشاء في مدينتك بلا تقويم قديم محفوظ في صورة. الثالثة الأذكار: ما يُقال بعد السلام، وعدده، والفرق بين الذكر المفرد والمزدوج. الرابعة النوافل: قيام الليل من ركعتين، والاستخارة، وسنة الفجر. لو كنت تعيد التعلم من البداية فابدأ من أول مقال واقرأ بالترتيب، ولو كانت عندك مشكلة واحدة معروفة فافتح مقالها مباشرة.",
     lead: "الصلاة أول ما يُسأل عنه العبد، وأكثر ما يحتاج فيه الناس تفاصيل صغيرة لا يجدونها مجموعة في مكان واحد: كيف يتوضأ، ومتى يدخل الوقت في مدينته، وماذا يقول بعد السلام، وكيف يبدأ قيام الليل من الصفر. هذه الصفحة تجمع مقالات العنقود في مسار واحد: الطهارة أولًا، ثم الوقت، ثم الأذكار، ثم النوافل. اقرأها بالترتيب لو كنت تبدأ من جديد، أو افتح المقال الذي تحتاجه مباشرة. كل مقال هنا مكتوب ليعمل بلا حساب ولا تسجيل، ومعه أداة مجانية تعمل في متصفحك.",
     mistakesTitle: "أشهر ثلاثة أخطاء",
     mistakes: [
@@ -61,6 +62,7 @@ const HUBS = [
     title: "الحفظ والتلاوة: خطة تُقاس بالأرقام لا بالنية",
     desc: "مسار الحفظ والمراجعة والختمة: خطة سنة، وأسهل الطرق، وحفظ الأطفال، وختمة ٣٠ يومًا، مع أداة خطة ختمة تحسب صفحاتك اليومية.",
     h1: "الحفظ والتلاوة: خطة تُقاس بالأرقام لا بالنية",
+    covers: "المسار مبني على حساب لا على حماس. يبدأ بمقارنة الطرق المعروفة في الحفظ حتى تختار طريقتك بتجربة قصيرة، ثم ينتقل إلى الحساب نفسه: كم صفحة في اليوم، وكم يوم يحتاج الختم في سنة أو في ثلاثين يومًا، وكيف تُراجع ما حفظت حتى لا يضيع. بعد الحساب يأتي ما يُبنى عليه: التجويد الذي تحتاجه في التلاوة، والقارئ الذي تسمعه وتقلده، وخطة الأطفال لو كنت تحفّظ غيرك. لا تحتاج أن تقرأ المقالات كلها: ابدأ بمقال الحساب، ثم اختر ما ينقصك أنت. وكل مقال هنا يفترض أنك تبدأ من الصفر، ويعمل بلا حساب ولا تسجيل.",
     lead: "من يحفظ القرآن يحتاج ثلاثة أشياء لا رابع لها: خطة بأرقام، ومراجعة ثابتة، وقارئ يسمعه. أكثر ما يتعثر فيه الناس ليس الحفظ نفسه، بل الحساب: كم صفحة في اليوم، وكم يوم في السنة، وما الذي يُراجع ومتى. هذه الصفحة تجمع مقالات العنقود في مسار واحد يبدأ من الحساب وينتهي بختمة تُنجَز.",
     mistakesTitle: "أشهر ثلاثة أخطاء",
     mistakes: [
@@ -96,6 +98,7 @@ const HUBS = [
     title: "Making Quran videos: the parts that actually decide the result",
     desc: "A path through Quran video work: recitation rights, build, export specs, captions and platform limits, with a free browser tool.",
     h1: "Making Quran videos: the parts that actually decide the result",
+    covers: "The path runs in the order the work actually fails. Rights come first: which recitation you may use, what the licence allows, and what the platforms do with a clip that carries someone else's audio. Build comes second: the first video from a text you already have, the free route that needs no account, and the editing pass that fixes what a first attempt always gets wrong. Export comes third: the dimensions, bitrate and length that survive an upload without going soft or getting cropped. Captions and translation come last, because a video that travels needs text a viewer can read with the sound off. Read the rights and build pieces before you open an editor, and jump straight to the rest when that step is what you are stuck on.",
     lead: "Most Quran video guides start with the editor and end with the export, and skip the two decisions that shape everything: which recitation you may use, and what the file must contain to survive being uploaded. This page collects the articles in one path: rights first, then the build, then the export, then the caption and the platform. Each article works without an account, and the tool at the end of the page runs in your browser.",
     mistakesTitle: "Three common mistakes",
     mistakes: [
@@ -153,7 +156,7 @@ function build(hub) {
   /* القائمة: مقالات موجودة فعلًا فقط (شرط: مفيش رابط 404 في محور) */
   const items = hub.slugs.map(s => articles[s]).filter(a => a && exists(pagePath(a)));
   const missing = hub.slugs.filter(s => !articles[s] || !exists(pagePath(articles[s])));
-  const prose = [hub.lead, ...hub.mistakes, hub.tool, hub.scholar, ...hub.steps, ...hub.faq.flat()];
+  const prose = [hub.lead, hub.covers, ...hub.mistakes, hub.tool, hub.scholar, ...hub.steps, ...hub.faq.flat()];
   const words = wordCount(prose);
   if (items.length < 3) { console.log(`skip ${hub.slug}: only ${items.length} live articles`); return null; }
   if (words < 400) { console.log(`skip ${hub.slug}: only ${words} words`); return null; }
@@ -163,7 +166,7 @@ function build(hub) {
   const body = `
   <section class="lp-sec">
     <h2>${hub.lang === "en" ? "What this path covers" : "ما يغطيه هذا المسار"}</h2>
-    <p>${esc(hub.lead)}</p>
+    <p>${esc(hub.covers)}</p>
   </section>
   <section class="lp-sec">
     <h2>${esc(hub.mistakesTitle)}</h2>
