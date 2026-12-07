@@ -26,6 +26,22 @@ const TITLE_SUFFIX_RE = /\s*\|\s*قرآن ريلز$/;
  *   وbuild_sitemap وapply_noindex. أي slug خارج القائمة يُبنى بـnoindex,follow
  *   حتى لا تعود مشكلة أدسنس التي جاءت من صفحات القوالب. — */
 const KEEP = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "keep-articles.json"), "utf8")));
+/* — المقالات المفهرسة فعلاً (نسخة عربية): مصدرها content/articles، مش قوائم قديمة — */
+const KEEP_META = fs.readdirSync(path.join(__dirname, "..", "content", "articles"))
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "articles", f), "utf8")); } catch { return null; } })
+  .filter((a) => a && a.slug && (a.lang || "ar") === "ar" && KEEP.has(a.slug));
+/* مقال مفهرس في النسخة العربية؟ (من مصدر المحتوى، مش من مجلدات البناء) */
+const keepHere = (slug) => {
+  if (!KEEP.has(slug)) return false;
+  for (const f of [slug + ".json", slug + "-ar.json", slug + "-en.json"]) {
+    try {
+      const a = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "articles", f), "utf8"));
+      if ((a.lang || "ar") === "ar") return true;
+    } catch {}
+  }
+  return false;
+};
 const robotsFor = (slug) => (KEEP.has(slug) ? "index, follow" : "noindex, follow");
 
 /* — تحميل 19,500 من المحرك — */
@@ -401,13 +417,15 @@ ${FOOTER}
 /* — الصفحة الرئيسية للمكتبة: 8 عناقيد + 136 محورًا + عينات — */
 function hubPage() {
   const loc = ORIGIN + "/articles/";
-  const nTotal = SPECS.length;
+  /* — الفهرس الظاهر للمستخدم = المقالات المفهرسة فقط (keep-articles.json) —
+     الصفحات القديمة تفضل شغالة بـnoindex، بس ممنوع تتحوّل لروابط من صفحات مفهرسة. */
+  const nTotal = KEEP_META.length;
   const knownSlugs = new Set([...SPECS.map((s) => s.slug), ...GROUPS.keys()]);
   const articleRoot = path.join(PUBLIC_DIR, "articles");
   const decodeText = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, "\"")
     .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
   const legacyEntries = fs.readdirSync(articleRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^[a-z0-9-]+$/.test(d.name) && !knownSlugs.has(d.name))
+    .filter((d) => d.isDirectory() && /^[a-z0-9-]+$/.test(d.name) && !knownSlugs.has(d.name) && keepHere(d.name))
     .map((d) => {
       const src = fs.readFileSync(path.join(articleRoot, d.name, "index.html"), "utf8");
       const titleMatch = src.match(/<title[^>]*>(.*?)<\/title>/i);
@@ -423,18 +441,19 @@ function hubPage() {
   const clSections = CLUSTERS.map((c) => {
     const C = clusters[c];
     const all = byCluster.get(c) || [];
-    const deepPicks = all.filter((s) => s.tier === "deep").slice(0, 6);
-    const oldPicks = OLD.filter((s) => s.cluster === c).slice(0, 3);
+    const deepPicks = all.filter((s) => s.tier === "deep" && keepHere(s.slug)).slice(0, 6);
+    const oldPicks = OLD.filter((s) => s.cluster === c && keepHere(s.slug)).slice(0, 3);
     const gchips = GEN[c].groups.map((g) => `        <a href="/articles/${g.slug}/">${g.name}</a>`).join("\n");
     const cards = [...deepPicks, ...oldPicks].map((s) => `        <a class="rc-card" href="/articles/${s.slug}/"><b>${s.short || s.title}</b><i>${s.desc.slice(0, 100)}…</i></a>`).join("\n");
     // Legacy publishing guides were not assigned to a modern group hub. Keep
     // them directly crawlable from the library instead of relying on search JS.
     const legacyPublishing = c === "publishing"
-      ? OLD.filter((s) => s.cluster === "publishing" && !oldPicks.some((p) => p.slug === s.slug))
+      ? OLD.filter((s) => s.cluster === "publishing" && keepHere(s.slug) && !oldPicks.some((p) => p.slug === s.slug))
           .map((s) => `        <a class="rc-card" href="/articles/${s.slug}/"><b>${s.short || s.title}</b><i>${s.desc.slice(0, 100)}…</i></a>`).join("\n")
       : "";
+    if (!cards && !legacyPublishing) return "";
     return `    <section class="lp-sec" id="c-${c}">
-      <h2>${C.name} <span class="badge">${all.length + OLD.filter((s) => s.cluster === c).length} مقالًا</span></h2>
+      <h2>${C.name} <span class="badge">${deepPicks.length + oldPicks.length + (c === "publishing" ? OLD.filter((s) => s.cluster === "publishing" && keepHere(s.slug) && !oldPicks.some((p) => p.slug === s.slug)).length : 0)} مقالًا</span></h2>
       <p>${C.intro.replace(/\{t\}/g, C.name)}</p>
       <div class="chips">
 ${gchips}
@@ -494,7 +513,7 @@ ${HEADER}
   </section>
 <section class="lp-sec" id="find">
       <h2>ابحث في كل المقالات</h2>
-      <p>اكتب موضوعك (رمضان، أذكار، قارئ، صلاة…) — النتائج من فهرس الـ${SPECS.length.toLocaleString("en")} مقالًا كلها.</p>
+      <p>اكتب موضوعك (رمضان، أذكار، قارئ، صلاة…) — النتائج من فهرس الـ${KEEP_META.length} مقالًا كلها.</p>
       <div class="hub-search"><input id="hubQ" class="input" type="search" placeholder="مثال: أذكار الصباح، زكاة، الحفظ…" autocomplete="off"></div>
       <div class="hub-res" id="hubRes"></div>
       <div class="chips" style="margin-top:14px">${CLUSTERS.map((c) => `<a href="#c-${c}">${clusters[c].name}</a>`).join("")}</div>
@@ -527,8 +546,13 @@ ${HEADER}
       q.addEventListener("input",run);
     })();
     </script>
-${clSections}
-${legacyEntries.length ? `<section class="lp-sec" id="archive"><h2>أرشيف مقالات إضافي (${legacyEntries.length})</h2><p>روابط ثابتة لمقالات من دفعات سابقة، لتسهيل الوصول إليها واكتشافها.</p><div class="rc-grid">\n${legacyArchiveHTML}\n</div></section>` : ""}
+    <section class="lp-sec" id="all">
+      <h2>كل المقالات <span class="badge">${KEEP_META.length} مقالًا</span></h2>
+      <div class="rc-grid">
+${KEEP_META.map((a) => `        <a class="rc-card" href="/articles/${a.slug}/"><b>${escXml(a.cardTitle || a.title)}</b><i>${escXml(String(a.cardNote || a.desc || "").slice(0, 100))}…</i></a>`).join("\n")}
+      </div>
+    </section>
+${legacyEntries.length ? `` : ""}
 </main>
 ${FOOTER}
 </body>
@@ -555,7 +579,7 @@ function groupHubPage(gslug) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta name="keywords" content="${meta.name}, ${C.name}, مقالات عملية">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${loc}">
 <link rel="alternate" hreflang="ar" href="${loc}">
 <meta name="google-site-verification" content="${VERIF}">
@@ -635,7 +659,7 @@ console.log(`articles: ${n} written + hub + ${g} group hubs`);
 {
   const grpOf = new Map();
   for (const [gs, arr] of byGroup) for (const a of arr) grpOf.set(a.slug, GROUPS.get(gs).name);
-  const idx = SPECS.map((a) => [a.slug, a.title.replace(/\s*\|\s*قرآن ريلز\s*$/, ""), grpOf.get(a.slug) || clusters[a.cluster].name]);
+  const idx = KEEP_META.map((a) => [a.slug, String(a.cardTitle || a.title).replace(/\s*\|\s*قرآن ريلز\s*$/, ""), String(a.kicker || a.desc || "").slice(0, 60)]);
   fs.writeFileSync(path.join(__dirname, "..", "public", "articles-index.json"), JSON.stringify(idx));
   console.log(`articles-index.json: ${idx.length} entries`);
 }
