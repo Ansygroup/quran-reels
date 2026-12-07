@@ -27,8 +27,15 @@ if (!urls.length) {
 urls = [...new Set(urls)].slice(0, 10000);
 console.log("key", key, "· urls", urls.length);
 
+/* المحركات بتتحقق من المسار الافتراضي /<key>.txt — لازم الملف يكون متاح هناك */
+const defaultKeyPath = path.join(PUBLIC, key + ".txt");
+if (!fs.existsSync(defaultKeyPath) || fs.readFileSync(defaultKeyPath, "utf8").trim() !== key) {
+  fs.writeFileSync(defaultKeyPath, key);
+  console.log("wrote public/" + key + ".txt");
+}
+
 (async () => {
-  const body = { host: HOST, key, keyLocation: "https://" + HOST + "/" + keyFile, urlList: urls };
+  const body = { host: HOST, key, keyLocation: "https://" + HOST + "/" + key + ".txt", urlList: urls };
   const r = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "content-type": "application/json; charset=utf-8" },
