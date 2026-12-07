@@ -1,0 +1,242 @@
+{
+  "slug": "quran-video-editing-capcut",
+  "lang": "en",
+  "kicker": "Mobile editing",
+  "title": "Editing a Quran Video on CapCut: The Parts That Matter on a Phone",
+  "h1": "Editing a Quran Video on CapCut: The Parts That Matter on a Phone",
+  "desc": "A phone-first workflow for Quran videos in CapCut: importing licensed audio, setting Arabic text that stays readable, timing lines to the recitation, and exporting without losing quality.",
+  "kw": "capcut quran video, edit quran video on phone, capcut arabic text, quran video editing app, mobile video editing quran",
+  "published": "2026-12-07T16:50:00+02:00",
+  "publishedHuman": "December 7, 2026",
+  "cardTitle": "Editing on CapCut",
+  "cardNote": "Phone-first Quran video workflow",
+  "hero": {
+    "src": "/img/articles/quran-video-editing-capcut.jpg",
+    "og": "/img/articles/quran-video-editing-capcut-og.jpg",
+    "alt": "A hand holding a phone showing an editing app with a Quran page on the preview and a waveform timeline below, a notebook and stylus on the desk, warm window light",
+    "caption": "A phone edit is not a lesser edit. It is a different set of constraints."
+  },
+  "dek": "Most Quran videos are edited on a phone, and most editing advice is written for desktop software. The constraints are different: smaller screen, no keyboard, touch-dragging text, and an app that re-encodes your audio whether you ask it to or not. Here is the workflow that fits the device.",
+  "blocks": [
+    {
+      "t": "p",
+      "x": "Editing on a phone is faster than most people expect, and worse in one specific way: you cannot see fine detail on a five-inch preview. That single limitation decides the whole workflow, because Arabic text and diacritics are exactly the kind of fine detail a small screen hides."
+    },
+    {
+      "t": "p",
+      "x": "So the workflow below is built around checking detail at full size, at the moments where it matters, and trusting the preview for everything else."
+    },
+    {
+      "t": "h2",
+      "x": "Start with the audio, not the background"
+    },
+    {
+      "t": "p",
+      "x": "Import the recitation first and set the project length to the audio. Editing a Quran video from the visual side means you will trim the recitation to fit the frame, and trimming a recitation to fit a frame is how clips end mid-word."
+    },
+    {
+      "t": "p",
+      "x": "On import, check three things: that the file is the full passage, that it does not start with silence longer than half a second, and that the level is not already clipping. If the waveform touches the top of the track, the audio is too hot before you touch anything."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Trim the start and end on a pause, never inside a word.",
+        "Set the project frame rate before adding anything; changing it later shifts every text timing.",
+        "Do not add music. It competes with the recitation and creates its own rights issue.",
+        "Keep the original audio file; some editors re-encode on import and you may need the source again."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Arabic text that survives a phone screen"
+    },
+    {
+      "t": "p",
+      "x": "The default text styles in mobile editors are designed for Latin letters: tight line spacing, heavy outlines, decorative fonts. Arabic needs the opposite. Use a plain, well-spaced typeface, disable outlines and shadows, and give the line room to breathe."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Setting",
+        "Use",
+        "Avoid"
+      ],
+      "rows": [
+        [
+          "Typeface",
+          "Plain naskh-style, one weight",
+          "Decorative or calligraphic display fonts"
+        ],
+        [
+          "Size",
+          "60–80 px on a 1080-wide frame",
+          "Shrinking to fit a long line"
+        ],
+        [
+          "Outline / shadow",
+          "None",
+          "Heavy outline, glow, drop shadow"
+        ],
+        [
+          "Line count",
+          "One or two per screen",
+          "Four lines of small text"
+        ],
+        [
+          "Position",
+          "Inside 180 px top and bottom margins",
+          "Bottom edge, under platform buttons"
+        ]
+      ],
+      "caption": "If a line does not fit, split it across two screens. Never shrink the font."
+    },
+    {
+      "t": "p",
+      "x": "Type the Arabic in a notes app first, then paste it into the editor. Mobile text fields occasionally reorder or drop diacritics when you type directly into a video layer, and you will not notice on a small preview."
+    },
+    {
+      "t": "callout",
+      "kind": "tip",
+      "title": "Check at full size",
+      "x": "Pinch to 100 percent on the smallest diacritic before you export. If a fatha merges into the letter below it on the preview, it will be worse after compression."
+    },
+    {
+      "t": "h2",
+      "x": "Timing the lines"
+    },
+    {
+      "t": "p",
+      "x": "Split the text into lines that match natural pauses in the recitation, not into equal chunks of words. A line that ends mid-phrase forces the viewer's eye to jump while the ear is still on the previous words."
+    },
+    {
+      "t": "p",
+      "x": "Then shift every line earlier by roughly 200 milliseconds. On a phone this is fiddly with touch dragging, so do it once per line by nudging the start handle, and check the first and last line carefully. The middle lines inherit the same offset."
+    },
+    {
+      "t": "h2",
+      "x": "Export settings on a phone"
+    },
+    {
+      "t": "p",
+      "x": "Mobile editors choose a bitrate for you, and their default is usually tuned for footage rather than text. Set the quality to the highest available and the resolution to 1080p, then check the file size: a 30-second vertical video should land somewhere around 30 to 60 megabytes. Much smaller than that means the encoder threw away detail."
+    },
+    {
+      "t": "p",
+      "x": "If the app offers a watermark-free export only through a paid tier, decide before you build a series on it. A watermark on a Quran video looks careless, and moving twenty videos to a different app later is worse than paying once."
+    },
+    {
+      "t": "h2",
+      "x": "Common phone-editing mistakes"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Adding a background video that moves faster than the text, so the eye cannot settle.",
+        "Using the app's auto-caption feature on Arabic, which mistimes and misreads diacritics.",
+        "Applying a filter that shifts colour and reduces contrast between text and background.",
+        "Editing with the phone at low brightness, then discovering the text is dim on a bright screen.",
+        "Exporting several times and re-importing the export, which compounds compression."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "A ten-minute routine"
+    },
+    {
+      "t": "steps",
+      "items": [
+        "Import audio, trim on pauses, set project frame rate.",
+        "Add background, then lock that layer so you do not drag it by accident.",
+        "Paste the Arabic from a notes app, set typeface and size once, then duplicate the style.",
+        "Split lines at pauses, shift the whole text track earlier by 200 ms.",
+        "Check the first line, the smallest diacritic, and the final word at 100 percent.",
+        "Export at 1080p, highest quality, and watch the exported file once on the phone."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That routine is short enough to repeat daily, which matters more than any single setting. A series is built by people who can finish one video before dinner."
+    },
+    {
+      "t": "h2",
+      "x": "Working with the app's limits instead of against them"
+    },
+    {
+      "t": "p",
+      "x": "Every phone editor makes three things easy and three things hard. Easy: cutting on a beat, adding text layers, exporting quickly. Hard: precise text timing, fine colour work, and keeping track of versions. Build the workflow so the hard parts happen once and the easy parts happen every day."
+    },
+    {
+      "t": "p",
+      "x": "That means one saved template project per format. Open it, replace the audio, replace the text, export. You are not designing each video; you are filling a known shape. Design decisions then happen once a month, when you review the template, not once per video."
+    },
+    {
+      "t": "h2",
+      "x": "Keeping versions straight"
+    },
+    {
+      "t": "p",
+      "x": "Name the project with the passage and the date, not with a number. Files called final2 and newfinal are how a series loses track of which version was published, and republishing an old cut by accident is a common and avoidable embarrassment."
+    },
+    {
+      "t": "p",
+      "x": "Keep one folder per week with the audio sources, the licence notes, the project files and the exports. When a claim arrives months later, that folder answers it in a minute, and a minute is the difference between a calm reply and a lost account."
+    },
+    {
+      "t": "p",
+      "x": "None of this is creative work, and that is the point. The creative decisions are which verse, which reciter, and what the first three seconds show. Everything else should be boring enough to do without thinking."
+    },
+    {
+      "t": "p",
+      "x": "Save the template project under a name you will recognise in six months, and open it rather than starting from a blank timeline. Starting blank every time is how the small settings drift, and drifting settings are why a series stops looking like a series."
+    },
+    {
+      "t": "p",
+      "x": "One habit makes the whole routine hold: export before you are tired. Text timing errors are almost invisible at midnight and obvious in the morning, and the export is the last chance to catch them."
+    },
+    {
+      "t": "p",
+      "x": "Do that for a week and the routine stops needing willpower, because the shape of the work is already decided."
+    },
+    {
+      "t": "p",
+      "x": "That is the whole method: decide once, then repeat until the repeating is easy."
+    }
+  ],
+  "faq": [
+    [
+      "Can I make a good Quran video on a phone?",
+      "Yes. The limits are fine detail on a small preview and the app's default bitrate. Check text at 100 percent zoom and export at the highest quality available, and the phone is not the constraint."
+    ],
+    [
+      "How do I add Arabic text in CapCut without it breaking?",
+      "Type or paste the text from a notes app into a text layer, use a plain typeface, disable outline and shadow, and keep lines to one or two per screen."
+    ],
+    [
+      "Why is my exported video blurrier than the preview?",
+      "Mobile editors often default to a bitrate suited to footage, not text. Raise the quality setting, export at 1080p, and check the file size is not unusually small."
+    ],
+    [
+      "Should I add background music?",
+      "No. It competes with the recitation and creates a separate rights issue. The recitation is the audio."
+    ],
+    [
+      "Is a watermark acceptable?",
+      "It looks careless on a Quran video and signals a free tier. Decide on the tool before building a series on it."
+    ]
+  ],
+  "cta": {
+    "text": "Start with a template that already has the text settings right.",
+    "href": "/en/quran-video-maker/",
+    "label": "Open the maker"
+  },
+  "related": [
+    "quran-video-export-specs",
+    "quran-reels-generator-guide",
+    "quran-video-how-to-first-video"
+  ],
+  "refs": [
+    "YouTube Help. (2026). <i>Recommended upload encoding settings</i>. Google. <a href='https://support.google.com/youtube/answer/1722171'>https://support.google.com/youtube/answer/1722171</a>",
+    "World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.1: Contrast minimum</i>. <a href='https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html'>https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html</a>"
+  ]
+}
