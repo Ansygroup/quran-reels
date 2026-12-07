@@ -1,19 +1,34 @@
 /**
- * YouTube Data API upload budget.
+ * عدّاد حصة الرفع على يوتيوب — **إلزامي**: مفيش رفع بيعدّي من غيره.
  *
- * Source of the numbers: https://developers.google.com/youtube/data/reference/rest/v3/videos/insert
- * "A call to this method uses the dedicated Video Uploads quota bucket (1 unit per
- * call, with default limits of 100 uploads per day and 100 per minute per project)."
- * The daily bucket resets at midnight Pacific Time, so the counter is keyed by the
- * Pacific calendar day, not the user's day.
+ * المصدر: https://developers.google.com/youtube/v3/docs/videos/insert
+ * «A call to this method uses the dedicated Video Uploads quota bucket (1 unit per
+ * call, with default limits of 100 uploads per day and 100 per minute per project).»
  *
- * KV has no compare-and-swap. One cron invocation is the writer, and the counter is
- * incremented before the upload and released when the upload never reached YouTube,
- * so a crash can only over-count (which defers uploads) and never over-upload.
+ * الحصة **للمشروع** مش للقناة: كل القنوات على نفس مشروع جوجل بتتقاسم نفس الـ١٠٠.
+ * عشان كده المفتاح فيه معرّف المشروع (`UPLOAD_PROJECT_ID`)، ولو مش متضبط بيبقى
+ * "unset" — كل الحسابات بتتقاسم عدّاد واحد، وده الاحتياط الآمن.
+ *
+ * إعادة التعيين منتصف الليل بتوقيت المحيط الهادي، والهامش ٥ بيوقف العدّاد قبل
+ * الحد الصلب. الرفع بيحجز قبل ما يبدأ وبيتحرّر لو ما وصلش ليوتيوب، فأسوأ حالة
+ * إن العدّاد يزوّد (تأجيل) مش إنه يرفع أكتر من الحد.
  */
 
 export const DAILY_UPLOAD_CAP = 100;
-export const SAFETY_MARGIN = 5; // headroom for a manual retry from the dashboard
+export const MINUTE_UPLOAD_CAP = 100;
+export const SAFETY_MARGIN = 5;
+
+/**
+ * سقف التصميم: ١٠٠ رفعة/يوم ÷ ٣ فيديوهات للعميل = ٣٣ حساب لكل مشروع رفع.
+ * العدد ده حاكم، مش تعليق: `set_enabled` بيرفض الحساب الـ٣٤ بنفس الرقم.
+ */
+export const MAX_ACCOUNTS_PER_PROJECT = 33;
+
+/** معرّف مشروع الرفع من البيئة (binding مش سر). */
+export function projectOf(env) {
+  const p = env && (env.UPLOAD_PROJECT_ID || env.GOOGLE_PROJECT_ID);
+  return p ? String(p) : "unset";
+}
 
 export function quotaDayKey(now) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -21,29 +36,44 @@ export function quotaDayKey(now) {
   }).format(now);
 }
 
-function key(now) {
-  return `ap:quota:${quotaDayKey(now)}`;
+/** دقيقة UTC — كافية لحد الـ١٠٠/دقيقة (مش محتاجة توقيت المحيط الهادي). */
+export function quotaMinuteKey(now) {
+  return now.toISOString().slice(0, 16);
 }
 
-export async function readUsage(kv, now) {
-  const raw = await kv.get(key(now));
-  const n = Number(raw);
+function dayKey(projectId, now) { return `ap:quota:${projectId}:${quotaDayKey(now)}`; }
+function minuteKey(projectId, now) { return `ap:qmin:${projectId}:${quotaMinuteKey(now)}`; }
+
+async function readNum(kv, k) {
+  const n = Number(await kv.get(k));
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
 }
 
-export async function reserveUpload(kv, now, cap = DAILY_UPLOAD_CAP) {
-  const used = await readUsage(kv, now);
-  const ceiling = Math.max(0, cap - SAFETY_MARGIN);
-  if (used >= ceiling) return { ok: false, used, cap, ceiling };
-  const next = used + 1;
-  await kv.put(key(now), String(next), { expirationTtl: 60 * 60 * 48 });
-  return { ok: true, used: next, cap, ceiling };
+export async function readUsage(kv, now, { projectId = "unset" } = {}) {
+  return readNum(kv, dayKey(projectId, now));
 }
 
-export async function releaseUpload(kv, now) {
-  const used = await readUsage(kv, now);
-  if (used <= 0) return 0;
-  const next = used - 1;
-  await kv.put(key(now), String(next), { expirationTtl: 60 * 60 * 48 });
-  return next;
+export async function readMinuteUsage(kv, now, { projectId = "unset" } = {}) {
+  return readNum(kv, minuteKey(projectId, now));
+}
+
+export async function reserveUpload(kv, now, { projectId = "unset", cap = DAILY_UPLOAD_CAP, minuteCap = MINUTE_UPLOAD_CAP } = {}) {
+  const ceiling = Math.max(0, cap - SAFETY_MARGIN);
+  const used = await readNum(kv, dayKey(projectId, now));
+  if (used >= ceiling) return { ok: false, reason: "day", used, cap, ceiling, project: projectId };
+
+  const minuteUsed = await readNum(kv, minuteKey(projectId, now));
+  if (minuteUsed >= minuteCap) return { ok: false, reason: "minute", minuteUsed, minuteCap, project: projectId };
+
+  await kv.put(dayKey(projectId, now), String(used + 1), { expirationTtl: 60 * 60 * 48 });
+  await kv.put(minuteKey(projectId, now), String(minuteUsed + 1), { expirationTtl: 120 });
+  return { ok: true, used: used + 1, cap, ceiling, minute_used: minuteUsed + 1, project: projectId };
+}
+
+export async function releaseUpload(kv, now, { projectId = "unset" } = {}) {
+  const used = await readNum(kv, dayKey(projectId, now));
+  if (used > 0) await kv.put(dayKey(projectId, now), String(used - 1), { expirationTtl: 60 * 60 * 48 });
+  const minuteUsed = await readNum(kv, minuteKey(projectId, now));
+  if (minuteUsed > 0) await kv.put(minuteKey(projectId, now), String(minuteUsed - 1), { expirationTtl: 120 });
+  return Math.max(0, used - 1);
 }

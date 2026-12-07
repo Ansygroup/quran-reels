@@ -9,7 +9,7 @@
  */
 
 import { dueSlot, nextSlot, missedSlots, localDayKey, shiftDay } from "./schedule.mjs";
-import { reserveUpload, releaseUpload, readUsage, DAILY_UPLOAD_CAP } from "./quota.mjs";
+import { reserveUpload, releaseUpload, readUsage, readMinuteUsage, projectOf, quotaDayKey, DAILY_UPLOAD_CAP, MINUTE_UPLOAD_CAP, MAX_ACCOUNTS_PER_PROJECT } from "./quota.mjs";
 import { seal, open, b64urlEncode, b64urlDecode } from "./tokens.mjs";
 import { requireUser } from "./firebase-auth.mjs";
 import * as YT from "./youtube.mjs";
@@ -152,6 +152,20 @@ function healthOf(env) {
   return { ok: storage && lock, storage, lock };
 }
 
+/** العدّاد وقف: config_error مرة واحدة في اليوم لكل مشروع، مش لكل محاولة. */
+async function warnQuotaStop(env, now, reserved) {
+  const project = projectOf(env);
+  const flag = `ap:health:quota:${project}:${quotaDayKey(now)}:${reserved.reason || "day"}`;
+  if (await env.KV.get(flag)) return;
+  await env.KV.put(flag, "1");
+  const text = reserved.reason === "minute"
+    ? `الأتمتة وقفت مؤقتًا: عدّاد الرفع وصل ${MINUTE_UPLOAD_CAP} في الدقيقة لمشروع ${project}. هتكمل لوحدها بعد دقيقة.`
+    : `الأتمتة وقفت لحد بكرة: عدّاد الرفع وصل الحد اليومي لمشروع ${project} (${reserved.used} من ${reserved.ceiling}).`;
+  for (const uid of await S.listEnabledUsers(env.KV)) {
+    await S.notify(env.KV, uid, { kind: "config_error", text });
+  }
+}
+
 /** تحذير يومي واحد لكل مستخدم مفعّل لما قفل السلوتات ناقص. */
 async function warnMissingLock(env, now) {
   const flag = `ap:health:missing_lock:${now.toISOString().slice(0, 10)}`;
@@ -180,7 +194,13 @@ async function autopilotApi(request, env, url) {
       connection: conn ? { status: conn.status, channel_id: conn.channel_id, channel_title: conn.channel_title, connected_at: conn.connected_at } : null,
       library: { total: library.length, unused: library.filter(v => !v.used_at).length },
       next_slot: next ? { key: next.key, at: next.at.toISOString() } : null,
-      quota: { used: await readUsage(env.KV, now), cap: DAILY_UPLOAD_CAP },
+      quota: {
+        used: await readUsage(env.KV, now, { projectId: projectOf(env) }),
+        minute_used: await readMinuteUsage(env.KV, now, { projectId: projectOf(env) }),
+        cap: DAILY_UPLOAD_CAP,
+        minute_cap: MINUTE_UPLOAD_CAP,
+        project: projectOf(env),
+      },
       health: healthOf(env),
       missed: await missedForDay(env.KV, uid, settings, now),
       notifications: await S.getNotifications(env.KV, uid),
@@ -196,6 +216,15 @@ async function autopilotApi(request, env, url) {
     if (typeof body.enabled !== "boolean") return json(400, { error: "حالة الأتمتة غير صالحة" });
     const conn = await S.getConnection(env.KV, uid);
     if (body.enabled && (!conn || conn.status !== "connected")) return json(409, { error: "اربط قناة يوتيوب الأول" });
+    if (body.enabled) {
+      const enabled = await S.listEnabledUsers(env.KV);
+      if (!enabled.includes(uid) && enabled.length >= MAX_ACCOUNTS_PER_PROJECT) {
+        return json(409, {
+          code: "project_cap",
+          error: `وصلنا سقف ${MAX_ACCOUNTS_PER_PROJECT} حساب على مشروع رفع واحد (١٠٠ رفعة/يوم ÷ ٣ فيديوهات). محتاج مشروع رفع تاني أو حصة أكبر.`,
+        });
+      }
+    }
     const out = await S.saveSettings(env.KV, uid, { enabled: body.enabled }, body.expected_revision ?? null);
     if (!out.ok) return json(409, { code: "revision_required", error: "حدّث الصفحة قبل الحفظ", settings: out.current });
     return json(200, { settings: out.settings });
@@ -275,14 +304,14 @@ async function publishApi(request, env) {
   if (video.used_at) return json(409, { error: "الفيديو اتنشر قبل كده" });
 
   const now = new Date();
-  const reserved = await reserveUpload(env.KV, now);
+  const reserved = await reserveUpload(env.KV, now, { projectId: projectOf(env) });
   if (!reserved.ok) return json(429, { error: "حصة الرفع اليومية خلصت — جرّب بكرة" });
 
   try {
     const out = await uploadOne(env, uid, conn, video, new Date(now.getTime() + 60 * 1000));
     return json(200, { ok: true, ...out });
   } catch (e) {
-    await releaseUpload(env.KV, now);
+    await releaseUpload(env.KV, now, { projectId: projectOf(env) });
     return json(502, { error: String(e.message || e).slice(0, 200), kind: e.kind || "unknown" });
   }
 }
@@ -408,10 +437,11 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
     const claim = await S.claimSlot(env, uid, due.key);
     if (!claim.claimed) { summary.skipped++; continue; }
 
-    const reserved = await reserveUpload(env.KV, now);
+    const reserved = await reserveUpload(env.KV, now, { projectId: projectOf(env) });
     summary.quota_used = reserved.used;
     if (!reserved.ok) {
       await S.releaseSlotClaim(env, uid, due.key, claim.token);
+      await warnQuotaStop(env, now, reserved);
       await S.notify(env.KV, uid, { kind: "quota", text: "حصة الرفع اليومية خلصت — الفيديوهات هتتنشر بكرة." });
       summary.deferred++;
       continue;
@@ -438,7 +468,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
       const ambiguous = kind === "unknown" || phase === "put";
 
       if (kind === "auth") {
-        await releaseUpload(env.KV, now);
+        await releaseUpload(env.KV, now, { projectId: projectOf(env) });
         await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.saveConnection(env.KV, uid, { ...conn, status: "needs_reconnect", last_error: message });
         await S.forceSettings(env.KV, uid, { enabled: false });
@@ -446,7 +476,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         await S.notify(env.KV, uid, { kind: "needs_reconnect", text: "صلاحية القناة انتهت — أعد ربط يوتيوب والأتمتة هتكمل لوحدها." });
         summary.failed++;
       } else if (kind === "quota") {
-        await releaseUpload(env.KV, now);
+        await releaseUpload(env.KV, now, { projectId: projectOf(env) });
         await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: "quota", error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "quota", text: "حصة يوتيوب اليومية خلصت — الفيديو هيتأجل لبكرة." });
@@ -457,7 +487,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         await S.notify(env.KV, uid, { kind: "needs_review", slot: due.key, text: "الرفع اتقطع بعد ما بدأ — راجع القناة قبل إعادة المحاولة." });
         summary.failed++;
       } else if (kind === "retry" && attempts + 1 < MAX_ATTEMPTS) {
-        await releaseUpload(env.KV, now);
+        await releaseUpload(env.KV, now, { projectId: projectOf(env) });
         await S.releaseSlotClaim(env, uid, due.key, claim.token);
         const wait = backoffFor(attempts);
         await S.putSlot(env.KV, uid, due.key, {
@@ -466,7 +496,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         });
         summary.deferred++;
       } else {
-        await releaseUpload(env.KV, now);
+        await releaseUpload(env.KV, now, { projectId: projectOf(env) });
         await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: kind, error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "failed", slot: due.key, text: `فشل رفع الفيديو: ${message}` });

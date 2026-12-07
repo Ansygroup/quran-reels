@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { quotaDayKey } from "../src/autopilot/quota.mjs";
 import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 class FakeKV {
@@ -64,7 +65,7 @@ async function setup({ enabled = true, perDay = 3, startHour = 8, quota } = {}) 
   });
   await S.addToLibrary(kv, "u1", { blob_key: "u/u1/a.mp4", title: "فيديو ١", caption: "وصف", hashtags: "#quran" });
   VIDEOS.store.set("u/u1/a.mp4", new Uint8Array([1, 2, 3, 4]).buffer);
-  if (quota !== undefined) await kv.put("ap:quota:2026-12-06", String(quota));
+  if (quota !== undefined) await kv.put(`ap:quota:unset:${quotaDayKey(SLOT_NOW)}`, String(quota));
   return { kv, env: { KV: kv, VIDEOS, DB: new FakeD1(), GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec", TOKEN_KEY: tokenKey, FIREBASE_PROJECT_ID: "p" } };
 }
 
@@ -122,7 +123,7 @@ test("a dead refresh token disables the user and asks for a reconnect", async ()
   assert.equal(conn.status, "needs_reconnect");
   const settings = await S.getSettings(kv, "u1");
   assert.equal(settings.enabled, false);
-  assert.equal(await kv.get("ap:quota:2026-12-06"), "0"); // reservation released
+  assert.equal(await kv.get(`ap:quota:unset:${quotaDayKey(SLOT_NOW)}`), "0"); // reservation released
   assert.equal((await S.getNotifications(kv, "u1"))[0].kind, "needs_reconnect");
 });
 
