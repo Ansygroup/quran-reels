@@ -267,5 +267,15 @@ function main() {
   console.log("built " + n + " article page(s)");
 }
 
-if (require.main === module) main();
+if (require.main === module) {
+  main();
+  /* كل مسار بيولّد صفحات مقالات لازم يعدّي على أمثلنة الصور (نسخة ٨٠٠px + ضغط فوق ٣٠٠KB).
+   * الفشل هنا بيوقف النشر (exit 1) بدل ما ينشر صور تقيلة بصمت. */
+  try {
+    require("child_process").execFileSync("python3", [require("path").join(__dirname, "optimize_heroes.py")], { stdio: "inherit" });
+  } catch (e) {
+    console.error("optimize_heroes failed: " + e.message);
+    process.exitCode = 1;
+  }
+}
 module.exports = { page, loadAll };

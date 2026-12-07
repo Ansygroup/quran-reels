@@ -61,12 +61,17 @@ def shrink_original(slug):
     with Image.open(src) as im:
         im = im.convert("RGB")
         w, h = im.size
-        if w > 1600:
-            im = im.resize((1600, round(h * 1600 / w)), Image.LANCZOS)
-        tmp = src + ".tmp.jpg"
-        im.save(tmp, "JPEG", quality=82, optimize=True, progressive=True)
-    os.replace(tmp, src)
-    return before, os.path.getsize(src)
+        for width in sorted({min(w, 1600), 1400, 1200}, reverse=True):
+            base = im.resize((width, round(h * width / w)), Image.LANCZOS) if width != w else im
+            for q in (82, 76):
+                tmp = src + ".tmp.jpg"
+                base.save(tmp, "JPEG", quality=q, optimize=True, progressive=True)
+                size = os.path.getsize(tmp)
+                if size < before and (size <= MAX_KB * 1024 or width == 1200):
+                    os.replace(tmp, src)
+                    return before, size
+                os.remove(tmp)
+    return before, before  # مفيش مكسب — الأصل بيفضل زي ما هو، مفيش إعادة ترميز بتكبّر الملف
 
 
 def main():
@@ -77,10 +82,10 @@ def main():
         if not m:
             continue
         slug, rest = m.group(1), m.group(2)
+        b_before, b_after = shrink_original(slug)
         small = make_small(slug)
         if not small:
             continue
-        b_before, b_after = shrink_original(slug)
         if not SRCSET_RE.search(rest):
             new_rest = rest + f' srcset="/img/articles/{slug}-800.jpg {SMALL_W}w, /img/articles/{slug}.jpg 1600w" sizes="(max-width: 760px) 100vw, 1600px"'
             html = html[: m.start()] + f'<img src="/img/articles/{slug}.jpg"{new_rest}>' + html[m.end():]
