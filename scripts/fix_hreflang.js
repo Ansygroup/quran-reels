@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* fix_hreflang.js — hreflang على الموقع كله من خريطة أزواج واحدة.
  *
- * قرار ٧ ديسمبر ٢٠٢٦ (بعد مراجعة وكيل المحتوى):
- *   • الوسوم للأزواج المؤكدة بس — اللي في content/hreflang-pairs.json.
- *   • أي صفحة مش في الخريطة: مفيش hreflang خالص (لا مُرسل ولا مُستقبل).
- *   • x-default = النسخة العربية (العربي هو جذر الموقع واللغة الافتراضية).
- *   • كل زوج لازم يكون صفحتيه موجودتين ومفهرستين (مش noindex) — وإلا السكربت يفشل
- *     بدل ما يبني إشارة غلط.
+ * قرار ٧ ديسمبر ٢٠٢٦:
+ *   • الخريطة الكاملة في content/hreflang-pairs.json (مقالات + أدوات).
+ *   • الفلترة مش يدوية: السكربت بيسقّط أي زوج طرفه مش موجود أو noindex،
+ *     وبيطبع لستة الساقطين وسببهم.
+ *   • أي صفحة مش داخلة في زوج مطبّق: مفيش hreflang خالص (لا مُرسل ولا مُستقبل).
+ *   • x-default = النسخة العربية من نفس الصفحة (العربي جذر الموقع).
  *
  * العطل الذي وُلد بسببه: ٢١٥ صفحة كانت بتعلن hreflang، منهم ٢٠١ noindex،
  * و١٤ x-default بيشاوروا على الصفحة الرئيسية بدل نسخة الصفحة نفسها.
@@ -55,30 +55,30 @@ function isNoindex(file) {
   return !!(m && /noindex/i.test(m[0]));
 }
 
-/* 1) تحقّق من الخريطة قبل أي كتابة */
-const want = new Map(); // urlPath -> Map(lang -> urlPath)
-const errors = [];
+/* 1) فلترة الخريطة: مفيش قرار يدوي */
+const applied = [];
+const dropped = [];
 for (const p of PAIRS) {
-  for (const k of ["ar", "en"]) {
-    const f = fileOf(p[k] || "");
-    if (!f) { errors.push("مفيش صفحة: " + p[k]); continue; }
-    if (isNoindex(f)) { errors.push("الصفحة noindex: " + p[k]); }
-  }
+  const arF = fileOf(p.ar || "");
+  const enF = fileOf(p.en || "");
+  const why = [];
+  if (!arF) why.push("مفيش صفحة: " + p.ar);
+  else if (isNoindex(arF)) why.push("الطرف العربي noindex: " + p.ar);
+  if (!enF) why.push("مفيش صفحة: " + p.en);
+  else if (isNoindex(enF)) why.push("الطرف الإنجليزي noindex: " + p.en);
+  if (why.length) dropped.push({ pair: p, why });
+  else applied.push(p);
 }
-if (errors.length) {
-  console.error("خريطة hreflang غير صالحة — " + errors.length + " مشكلة:");
-  for (const e of errors) console.error("  - " + e);
-  process.exit(1);
-}
-for (const p of PAIRS) {
+
+const want = new Map();
+for (const p of applied) {
   want.set(p.ar, new Map([["ar", p.ar], ["en", p.en], ["x-default", p.ar]]));
   want.set(p.en, new Map([["ar", p.ar], ["en", p.en], ["x-default", p.ar]]));
 }
 
 /* 2) اكتب أو اشطب */
 let setCount = 0, stripCount = 0, changed = 0;
-const files = walk(PUBLIC);
-for (const f of files) {
+for (const f of walk(PUBLIC)) {
   const u = urlPathOf(f);
   const src = fs.readFileSync(f, "utf8");
   HL_RE.lastIndex = 0;
@@ -104,6 +104,8 @@ for (const f of files) {
   }
 }
 
-console.log((CHECK ? "[check] " : "") + "hreflang: " + PAIRS.length + " زوج · " + want.size + " صفحة عليها وسوم · " +
-  setCount + " صفحة اتظبطت · " + stripCount + " صفحة اتشالت منها الوسوم · " + changed + " " + (CHECK ? "محتاجة تغيير" : "اتغيّرت"));
+console.log((CHECK ? "[check] " : "") + "hreflang: الخريطة " + PAIRS.length + " زوج · مطبّق " + applied.length +
+  " · ساقط " + dropped.length + " · " + want.size + " صفحة عليها وسوم · " + setCount + " صفحة اتظبطت · " +
+  stripCount + " صفحة اتشالت منها الوسوم · " + changed + " " + (CHECK ? "محتاجة تغيير" : "اتغيّرت"));
+for (const d of dropped) console.log("   ساقط: " + d.pair.ar + " ↔ " + d.pair.en + " — " + d.why.join(" · "));
 if (CHECK && changed) process.exit(1);
