@@ -75,15 +75,20 @@ if (fs.existsSync(MAP)) {
    the template-generated rest carry X-Robots-Tag noindex (src/worker.js) and are left out of the sitemap. */
 /* مصدر واحد: نفس ملف public/keep-articles.json الذي يقراه الوركر. */
 const keepArticles = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "keep-articles.json"), "utf8")));
-const pages = walk(PUBLIC).filter(indexable);
+/* قرار ٧ ديسمبر: الخريطة = المقالات التحريرية الجديدة (content/articles/*.json) + الصفحات الأساسية ١١ فقط.
+   مكتبة القوالب القديمة تفضل لايف لكن noindex ومش في الخريطة. */
+const CORE = ["/", "/about/", "/contact/", "/articles/", "/blog/", "/en/", "/developers/", "/faq/", "/privacy/", "/terms/", "/content-sources/"];
+const CONTENT = path.join(ROOT, "content", "articles");
 const entries = [];
-for (const file of pages) {
-  const p = urlPathOf(file);
-  if (/\s/.test(p)) continue;
-  const am = /^\/articles\/([^/]+)\/$/.exec(p);
-  if (am && !keepArticles.has(decodeURIComponent(am[1]))) continue;
-  const lastmod = existing.get(decodeURIComponent(p)) || lastmodOf(file);
-  entries.push({ path: p, lastmod });
+for (const c of CORE) entries.push({ path: c, lastmod: lastmodOf(path.join(PUBLIC, c === "/" ? "index.html" : c.replace(/^\//, "") + "index.html")) });
+for (const f of fs.readdirSync(CONTENT).filter((n) => n.endsWith(".json"))) {
+  let a;
+  try { a = JSON.parse(fs.readFileSync(path.join(CONTENT, f), "utf8")); } catch { continue; }
+  if (!a.slug || !a.lang) continue;
+  const p = (a.lang === "en" ? "/en/articles/" : "/articles/") + a.slug + "/";
+  const file = path.join(PUBLIC, p.slice(1) + "index.html");
+  if (!fs.existsSync(file)) continue;
+  entries.push({ path: p, lastmod: existing.get(p) || lastmodOf(file) });
 }
 
 /* العدد الأكبر من الروابط الموجودة في الخريطة القديمة = كلها ميتة، تُهمل */
