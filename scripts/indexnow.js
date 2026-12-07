@@ -9,9 +9,12 @@ const ROOT = path.join(__dirname, "..");
 const PUBLIC = path.join(ROOT, "public");
 const HOST = "quranreels.chatora.us.ci";
 
-const keyFile = fs.readdirSync(PUBLIC).find(f => /^[a-f0-9]{32}\.txt$/.test(f));
-if (!keyFile) { console.error("no IndexNow key file in public/"); process.exit(1); }
-const key = keyFile.replace(/\.txt$/, "");
+/* ملف مفتاح مخصص: public/indexnow-key.txt ومحتواه المفتاح (32 حرفًا hex) */
+const keyFile = "indexnow-key.txt";
+const keyPath = path.join(PUBLIC, keyFile);
+if (!fs.existsSync(keyPath)) { console.error("missing public/" + keyFile); process.exit(1); }
+const key = fs.readFileSync(keyPath, "utf8").trim();
+if (!/^[a-f0-9]{8,128}$/i.test(key)) { console.error("bad IndexNow key in public/" + keyFile); process.exit(1); }
 
 let urls = process.argv.slice(2).filter(Boolean).map(u => u.startsWith("http") ? u : "https://" + HOST + (u.startsWith("/") ? u : "/" + u));
 if (!urls.length) {
