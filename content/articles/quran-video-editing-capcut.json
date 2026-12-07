@@ -60,10 +60,6 @@
       "x": "The default text styles in mobile editors are designed for Latin letters: tight line spacing, heavy outlines, decorative fonts. Arabic needs the opposite. Use a plain, well-spaced typeface, disable outlines and shadows, and give the line room to breathe."
     },
     {
-      "t": "p",
-      "x": "<i>If a line does not fit, split it across two screens. Never shrink the font.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "Setting",
@@ -96,7 +92,8 @@
           "Inside 180 px top and bottom margins",
           "Bottom edge, under platform buttons"
         ]
-      ]
+      ],
+      "caption": "If a line does not fit, split it across two screens. Never shrink the font."
     },
     {
       "t": "p",
@@ -104,9 +101,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Check at full size</b> Pinch to 100 percent on the smallest diacritic before you export. If a fatha merges into the letter below it on the preview, it will be worse after compression.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "Check at full size",
+      "x": "Pinch to 100 percent on the smallest diacritic before you export. If a fatha merges into the letter below it on the preview, it will be worse after compression."
     },
     {
       "t": "p",
@@ -142,7 +139,7 @@
     },
     {
       "t": "p",
-      "x": "Phone editors often default to a size chosen for quick sharing rather than for publishing. Check the export panel once, choose the vertical size and the highest quality option, and then leave it alone. The numbers behind those choices are covered in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
+      "x": "Phone editors often default to a size chosen for quick sharing rather than for publishing. Check the export panel once, choose the vertical size and the highest quality option, and then leave it alone. The numbers behind those choices are covered in <a href=\"/en/articles/quran-video-export-specs/\">export settings that actually matter</a>."
     },
     {
       "t": "h2",
@@ -208,7 +205,7 @@
     },
     {
       "t": "p",
-      "x": "If the video carries a translation as well, the layer rules change: two languages on one line is the fastest way to make both unreadable on a phone. The arrangement that survives a small screen is in <a href='/en/articles/quran-translation-video-guide/'>the translation video guide</a>."
+      "x": "If the video carries a translation as well, the layer rules change: two languages on one line is the fastest way to make both unreadable on a phone. The arrangement that survives a small screen is in <a href=\"/en/articles/quran-translation-video-guide/\">the translation video guide</a>."
     },
     {
       "t": "h2",
@@ -359,7 +356,7 @@
       "x": "A ten-minute routine"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Import audio, trim on pauses, set project frame rate.",
         "Add background, then lock that layer so you do not drag it by accident.",
@@ -375,7 +372,7 @@
     },
     {
       "t": "p",
-      "x": "If you are making your first video, the ninety-minute plan in <a href='/en/articles/quran-video-how-to-first-video/'>your first Quran video</a> covers the whole session; this routine is what you use once the steps are familiar. And before you place any audio, the rights question is settled in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+      "x": "If you are making your first video, the ninety-minute plan in <a href=\"/en/articles/quran-video-how-to-first-video/\">your first Quran video</a> covers the whole session; this routine is what you use once the steps are familiar. And before you place any audio, the rights question is settled in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>."
     },
     {
       "t": "h2",
@@ -427,55 +424,35 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
       "x": "Duplicate a project before you make a big change, and name the copy with the change: shorter, darker, no-music. That way a version you liked is never lost, and you can compare two versions rather than trying to remember one."
-    },
-    {
-      "t": "p",
-      "x": "Yes. The limits are fine detail on a small preview and the app's default bitrate. Check text at 100 percent zoom and export at the highest quality available, and the phone is not the constraint."
-    },
-    {
-      "t": "p",
-      "x": "Type or paste the text from a notes app into a text layer, use a plain typeface, disable outline and shadow, and keep lines to one or two per screen."
-    },
-    {
-      "t": "p",
-      "x": "Mobile editors often default to a bitrate suited to footage, not text. Raise the quality setting, export at 1080p, and check the file size is not unusually small."
-    },
-    {
-      "t": "p",
-      "x": "No. It competes with the recitation and creates a separate rights issue. The recitation is the audio."
-    },
-    {
-      "t": "p",
-      "x": "It looks careless on a Quran video and signals a free tier. Decide on the tool before building a series on it."
     }
   ],
   "faq": [
     [
       "Can I make a good Quran video on a phone?",
-      ""
+      "Yes. The limits are fine detail on a small preview and the app's default bitrate. Check text at 100 percent zoom and export at the highest quality available, and the phone is not the constraint."
     ],
     [
       "How do I add Arabic text in CapCut without it breaking?",
-      ""
+      "Type or paste the text from a notes app into a text layer, use a plain typeface, disable outline and shadow, and keep lines to one or two per screen."
     ],
     [
       "Why is my exported video blurrier than the preview?",
-      ""
+      "Mobile editors often default to a bitrate suited to footage, not text. Raise the quality setting, export at 1080p, and check the file size is not unusually small."
     ],
     [
       "Should I add background music?",
-      ""
+      "No. It competes with the recitation and creates a separate rights issue. The recitation is the audio."
     ],
     [
       "Is a watermark acceptable?",
-      ""
+      "It looks careless on a Quran video and signals a free tier. Decide on the tool before building a series on it."
     ]
   ],
   "cta": {

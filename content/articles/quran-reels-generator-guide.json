@@ -31,10 +31,6 @@
       "x": "What a generator actually automates"
     },
     {
-      "t": "p",
-      "x": "<i>The bottom half of this table is where the videos live or die.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "Step",
@@ -72,7 +68,8 @@
           "No",
           "And the most common weak point"
         ]
-      ]
+      ],
+      "caption": "The bottom half of this table is where the videos live or die."
     },
     {
       "t": "p",
@@ -133,9 +130,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The mute test</b> Watch the export with the sound off. If you cannot follow which words are being said from the text alone, the timing is wrong, and most of your viewers will watch it exactly that way.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The mute test",
+      "x": "Watch the export with the sound off. If you cannot follow which words are being said from the text alone, the timing is wrong, and most of your viewers will watch it exactly that way."
     },
     {
       "t": "p",
@@ -146,7 +143,7 @@
       "x": "A workflow that uses the tool properly"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Choose five passages for the week by hand, and write one sentence about why each one.",
         "Confirm the audio source and licence for each, and save the evidence.",
@@ -174,7 +171,7 @@
     },
     {
       "t": "p",
-      "x": "A generator is the wrong tool when the video needs a human presence, a specific place, or a visual argument that builds across a minute. Those are worth editing by hand. Using a generator for them produces something that looks like every other video and says less. For those, <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a> gives you the control a template cannot."
+      "x": "A generator is the wrong tool when the video needs a human presence, a specific place, or a visual argument that builds across a minute. Those are worth editing by hand. Using a generator for them produces something that looks like every other video and says less. For those, <a href=\"/en/articles/quran-video-editing-capcut/\">editing on a phone</a> gives you the control a template cannot."
     },
     {
       "t": "h2",
@@ -218,7 +215,7 @@
     },
     {
       "t": "p",
-      "x": "Most generators ship with a small audio library, and most of that library is either unlicensed for your use or too compressed to sound good. The tool will not warn you. It will happily export a video built on a file you have no right to publish. The three layers that question splits into are explained in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+      "x": "Most generators ship with a small audio library, and most of that library is either unlicensed for your use or too compressed to sound good. The tool will not warn you. It will happily export a video built on a file you have no right to publish. The three layers that question splits into are explained in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>."
     },
     {
       "t": "p",
@@ -230,7 +227,7 @@
     },
     {
       "t": "p",
-      "x": "Generators often default to a resolution and bitrate chosen for file size rather than quality. A vertical video exported at a low bitrate looks acceptable on a phone and visibly soft on a larger screen, and platforms re-encode what you upload, so the loss compounds. Check the export panel once and set it deliberately. The numbers that matter, and what each platform does to them, are set out in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
+      "x": "Generators often default to a resolution and bitrate chosen for file size rather than quality. A vertical video exported at a low bitrate looks acceptable on a phone and visibly soft on a larger screen, and platforms re-encode what you upload, so the loss compounds. Check the export panel once and set it deliberately. The numbers that matter, and what each platform does to them, are set out in <a href=\"/en/articles/quran-video-export-specs/\">export settings that actually matter</a>."
     },
     {
       "t": "p",
@@ -314,7 +311,7 @@
     },
     {
       "t": "p",
-      "x": "What it cannot fix is the licence behind the assets it drops in, and a batch multiplies a licence mistake as efficiently as it multiplies a good template. Which free libraries are actually open, and what a free tier is quietly selling, is set out in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs</a>."
+      "x": "What it cannot fix is the licence behind the assets it drops in, and a batch multiplies a licence mistake as efficiently as it multiplies a good template. Which free libraries are actually open, and what a free tier is quietly selling, is set out in <a href=\"/en/articles/quran-video-maker-free-guide/\">what free actually costs</a>."
     },
     {
       "t": "h2",
@@ -342,7 +339,7 @@
     },
     {
       "t": "p",
-      "x": "If the video carries a second language, the subtitle layer has to be planned before the template is chosen, not after the batch is exported. The ordering that keeps the Arabic and the translation from competing is in <a href='/en/articles/quran-translation-video-guide/'>the translation video guide</a>."
+      "x": "If the video carries a second language, the subtitle layer has to be planned before the template is chosen, not after the batch is exported. The ordering that keeps the Arabic and the translation from competing is in <a href=\"/en/articles/quran-translation-video-guide/\">the translation video guide</a>."
     },
     {
       "t": "h2",
@@ -414,9 +411,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
@@ -425,48 +422,28 @@
     {
       "t": "p",
       "x": "Completion is the only number that tells you whether the verse and the timing held someone to the end, and it is the number a generator has no opinion about. Views tell you a thumbnail worked; completion tells you the video did. And neither number means anything if the verse was cut in the wrong place."
-    },
-    {
-      "t": "p",
-      "x": "It renders a frame with text and audio and exports a vertical video. It does not choose verses, verify audio licences, or write titles, and those are the parts that decide whether the video works."
-    },
-    {
-      "t": "p",
-      "x": "Only if the audio is yours, licensed, or used with written permission. A generator accepts any file, which means the rights check is entirely on you."
-    },
-    {
-      "t": "p",
-      "x": "Because they use one template, one background and one duration. Two or three deliberate variants, rotated, are enough to stop the feed looking mechanical."
-    },
-    {
-      "t": "p",
-      "x": "Shift the whole text track 150 to 300 milliseconds earlier so the eye arrives before the ear. Then check that the final word is not clipped."
-    },
-    {
-      "t": "p",
-      "x": "Yes for the rendering and export time, no for the editorial work. Use it to skip the setup, and keep the verse selection and licence checks manual."
     }
   ],
   "faq": [
     [
       "What does a Quran reels generator actually do?",
-      ""
+      "It renders a frame with text and audio and exports a vertical video. It does not choose verses, verify audio licences, or write titles, and those are the parts that decide whether the video works."
     ],
     [
       "Can I publish generated videos without rights issues?",
-      ""
+      "Only if the audio is yours, licensed, or used with written permission. A generator accepts any file, which means the rights check is entirely on you."
     ],
     [
       "Why do generated Quran accounts all look the same?",
-      ""
+      "Because they use one template, one background and one duration. Two or three deliberate variants, rotated, are enough to stop the feed looking mechanical."
     ],
     [
       "How do I fix text that appears too late?",
-      ""
+      "Shift the whole text track 150 to 300 milliseconds earlier so the eye arrives before the ear. Then check that the final word is not clipped."
     ],
     [
       "Is a generator worth it for a small channel?",
-      ""
+      "Yes for the rendering and export time, no for the editorial work. Use it to skip the setup, and keep the verse selection and licence checks manual."
     ]
   ],
   "cta": {

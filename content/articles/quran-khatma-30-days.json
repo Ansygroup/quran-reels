@@ -1,15 +1,15 @@
 {
   "slug": "quran-khatma-30-days",
   "lang": "en",
-  "kicker": "A 30-Day Quran Khatma",
+  "kicker": "Quran habits",
   "title": "A 30-Day Quran Khatma: The Real Numbers, the Ruling, and a Plan That Survives Week Two | Quran Reels",
   "h1": "A 30-day Quran khatma: the real numbers, the ruling, and a plan that survives week two",
   "desc": "How a 30-day khatma actually works: where the thirty parts come from, what the fatwas say about the length of a completion, the page maths, and what to do when you fall behind.",
   "kw": "quran khatma 30 days, complete quran in 30 days, khatma plan, quran juz per day, how many pages a day quran, khatma dua",
   "published": "2026-12-07T22:00:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "A 30-Day Quran Khatma",
-  "cardNote": "How a 30-day khatma actually works: where the thirty parts come from, ",
+  "cardTitle": "30-day khatma",
+  "cardNote": "Numbers and ruling",
   "hero": {
     "src": "/img/articles/quran-khatma-30-days.jpg",
     "og": "/img/articles/quran-khatma-30-days-og.jpg",
@@ -80,9 +80,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Madhhab and authority note</b> The dislike of delaying a completion beyond forty days is reported from Ahmad and stated by al-Zarkashi and Ibn Qudamah, and it is qualified in the fatwas as applying to one without an excuse. Other scholars, quoted in the same fatwa through al-Nawawi, held that the right length varies with people and circumstances. The practical difference is small: everyone encourages a regular portion, and nobody places a sin on the person who is genuinely unable.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "Madhhab and authority note",
+      "x": "The dislike of delaying a completion beyond forty days is reported from Ahmad and stated by al-Zarkashi and Ibn Qudamah, and it is qualified in the fatwas as applying to one without an excuse. Other scholars, quoted in the same fatwa through al-Nawawi, held that the right length varies with people and circumstances. The practical difference is small: everyone encourages a regular portion, and nobody places a sin on the person who is genuinely unable."
     },
     {
       "t": "h2",
@@ -99,10 +99,6 @@
     {
       "t": "p",
       "x": "Pages are the more honest unit. Count the pages of your own copy once, write the number down, divide by the number of days you actually have, and you have a target that is about your book rather than about an average."
-    },
-    {
-      "t": "p",
-      "x": "<i>A thirty-day split for a 604-page copy. The three stages total 604 pages.</i>"
     },
     {
       "t": "table",
@@ -131,7 +127,8 @@
           "403-604",
           "Longer surahs give way to short ones; the pace gets easier, not harder."
         ]
-      ]
+      ],
+      "caption": "A thirty-day split for a 604-page copy. The three stages total 604 pages."
     },
     {
       "t": "p",
@@ -222,7 +219,7 @@
       "x": "Building your own plan in ten minutes"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Count the pages of the copy you will actually read, and write the number down.",
         "Subtract four days from the month as buffer, and divide the pages by the remaining days. That is your daily target.",
@@ -313,72 +310,52 @@
     },
     {
       "t": "p",
-      "x": "If the month goes well, the natural next step is to keep something after it. A <a href='/en/articles/quran-memorization-planner/'>week-by-week memorisation planner</a> turns the habit of daily pages into the habit of daily memorisation, and <a href='/en/articles/memorize-quran-fast-guide/'>the guide to memorising faster</a> covers the method once the reading is steady. A new Muslim building the same habit from the beginning will find the order in <a href='/en/articles/new-muslim-first-surahs/'>the first surahs to learn</a>, and a short nightly portion fits alongside <a href='/en/articles/surah-mulk-before-sleep/'>reciting Surah Al-Mulk before sleep</a>."
+      "x": "If the month goes well, the natural next step is to keep something after it. A <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorisation planner</a> turns the habit of daily pages into the habit of daily memorisation, and <a href=\"/en/articles/memorize-quran-fast-guide/\">the guide to memorising faster</a> covers the method once the reading is steady. A new Muslim building the same habit from the beginning will find the order in <a href=\"/en/articles/new-muslim-first-surahs/\">the first surahs to learn</a>, and a short nightly portion fits alongside <a href=\"/en/articles/surah-mulk-before-sleep/\">reciting Surah Al-Mulk before sleep</a>."
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "No. A fatwa describes a month or less as better, down to three days, and reports early generations completing it in seven, ten, a month or two months. The forty-day figure is a limit several scholars disliked exceeding for one without an excuse."
-    },
-    {
-      "t": "p",
-      "x": "In a 604-page Madinah-print copy, a little over twenty pages a day, which is the familiar four pages after each of the five prayers."
-    },
-    {
-      "t": "p",
-      "x": "No. A fatwa on that question says plainly there is no sin in exceeding forty days, and that the reported dislike applies to a person who has no excuse."
-    },
-    {
-      "t": "p",
-      "x": "It is a scholarly arrangement for ease of recitation and completion, not part of the revelation. A fatwa notes the basic consideration was quantity, around twenty pages a part, and that the beginnings differ between printings."
-    },
-    {
-      "t": "p",
-      "x": "Yes. A fatwa states that dua after completing the Quran, and gathering people for it, is recommended, citing that Anas would gather his family and make dua with them."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "Is completing the Quran in 30 days a religious requirement?",
-      ""
+      "No. A fatwa describes a month or less as better, down to three days, and reports early generations completing it in seven, ten, a month or two months. The forty-day figure is a limit several scholars disliked exceeding for one without an excuse."
     ],
     [
       "How many pages a day is a 30-day khatma?",
-      ""
+      "In a 604-page Madinah-print copy, a little over twenty pages a day, which is the familiar four pages after each of the five prayers."
     ],
     [
       "Am I sinning if I take longer than 40 days?",
-      ""
+      "No. A fatwa on that question says plainly there is no sin in exceeding forty days, and that the reported dislike applies to a person who has no excuse."
     ],
     [
       "Where does the division into 30 parts come from?",
-      ""
+      "It is a scholarly arrangement for ease of recitation and completion, not part of the revelation. A fatwa notes the basic consideration was quantity, around twenty pages a part, and that the beginnings differ between printings."
     ],
     [
       "Is it recommended to make dua after finishing?",
-      ""
+      "Yes. A fatwa states that dua after completing the Quran, and gathering people for it, is recommended, citing that Anas would gather his family and make dua with them."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2016). The shortest and longest period for completing the Quran (Fatwa No. 321901). <a href='https://www.islamweb.net/ar/fatwa/321901/'>https://www.islamweb.net/ar/fatwa/321901/</a>",
-    "IslamWeb. (2021). The ruling on delaying the completion of the Quran beyond forty days (Fatwa No. 440122). <a href='https://www.islamweb.net/ar/fatwa/440122/'>https://www.islamweb.net/ar/fatwa/440122/</a>",
-    "IslamWeb. (2004). The basis on which the Quran was divided into parts, groups and quarters (Fatwa No. 51626). <a href='https://www.islamweb.net/ar/fatwa/51626/'>https://www.islamweb.net/ar/fatwa/51626/</a>",
-    "IslamWeb. (2004). Dua after completing the Quran and gathering people for it is recommended (Fatwa No. 57078). <a href='https://www.islamweb.net/ar/fatwa/57078/'>https://www.islamweb.net/ar/fatwa/57078/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "quran-memorization-planner",
     "memorize-quran-fast-guide",
     "new-muslim-first-surahs",
     "surah-mulk-before-sleep"
+  ],
+  "refs": [
+    "IslamWeb. (2016). The shortest and longest period for completing the Quran (Fatwa No. 321901). <a href=\"https://www.islamweb.net/ar/fatwa/321901/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/321901/</a>",
+    "IslamWeb. (2021). The ruling on delaying the completion of the Quran beyond forty days (Fatwa No. 440122). <a href=\"https://www.islamweb.net/ar/fatwa/440122/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/440122/</a>",
+    "IslamWeb. (2004). The basis on which the Quran was divided into parts, groups and quarters (Fatwa No. 51626). <a href=\"https://www.islamweb.net/ar/fatwa/51626/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/51626/</a>",
+    "IslamWeb. (2004). Dua after completing the Quran and gathering people for it is recommended (Fatwa No. 57078). <a href=\"https://www.islamweb.net/ar/fatwa/57078/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/57078/</a>"
   ]
 }

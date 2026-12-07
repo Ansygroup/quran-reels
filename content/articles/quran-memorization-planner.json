@@ -1,15 +1,15 @@
 {
   "slug": "quran-memorization-planner",
   "lang": "en",
-  "kicker": "A Quran Memorization Planner That Survives a Bad Week",
+  "kicker": "Study planning",
   "title": "A Quran Memorization Planner That Survives a Bad Week | Quran Reels",
   "h1": "A Quran Memorization Planner That Survives a Bad Week",
   "desc": "Build a hifz plan with real columns, a 12-week sprint, a repair rule for missed days, and a monthly audit that tells you what you actually hold.",
   "kw": "quran memorization planner, hifz plan template, quran study schedule, hifz tracker, quran revision plan",
   "published": "2026-12-07T17:55:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "A Quran Memorization Planner That Surviv",
-  "cardNote": "Build a hifz plan with real columns, a 12-week sprint, a repair rule f",
+  "cardTitle": "Memorization planner",
+  "cardNote": "A plan that survives",
   "hero": {
     "src": "/img/articles/quran-memorization-planner.jpg",
     "og": "/img/articles/quran-memorization-planner-og.jpg",
@@ -47,11 +47,8 @@
       "x": "Whatever you write the plan in — paper, a spreadsheet, a notes app — it needs five columns and no more. More columns means more maintenance, and maintenance is the thing that dies first."
     },
     {
-      "t": "p",
-      "x": "<i>The five columns of a working hifz planner.</i>"
-    },
-    {
       "t": "table",
+      "caption": "The five columns of a working hifz planner.",
       "head": [
         "Column",
         "What goes in it",
@@ -98,18 +95,18 @@
       "x": "Fill these in once, in pen, and do not change them mid-sprint."
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
-        "<b>Daily new portion:</b> start with what you can memorize in twenty minutes and still recite cleanly the next morning. Most people overestimate this on day one by a factor of two.",
-        "<b>Daily review ceiling:</b> the number of pages you can recite in your review block. Write the number down; it is the hard limit on how much new material you can add.",
-        "<b>Weekly test day:</b> one day with no new material, where you recite the week's portion closed book and mark each page clean or shaky."
+        "<strong>Daily new portion:</strong> start with what you can memorize in twenty minutes and still recite cleanly the next morning. Most people overestimate this on day one by a factor of two.",
+        "<strong>Daily review ceiling:</strong> the number of pages you can recite in your review block. Write the number down; it is the hard limit on how much new material you can add.",
+        "<strong>Weekly test day:</strong> one day with no new material, where you recite the week's portion closed book and mark each page clean or shaky."
       ]
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>A useful check</b> Divide your review ceiling by four. If that number is smaller than your planned weekly new pages, your plan will collapse within two months. Reduce the new portion now, while it is still a decision rather than a rescue.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "A useful check",
+      "x": "Divide your review ceiling by four. If that number is smaller than your planned weekly new pages, your plan will collapse within two months. Reduce the new portion now, while it is still a decision rather than a rescue."
     },
     {
       "t": "p",
@@ -124,11 +121,8 @@
       "x": "A sprint has a shape: a gentle first two weeks, a steady middle, and a deliberate taper. The taper is not a reward, it is where the sprint's material gets locked in."
     },
     {
-      "t": "p",
-      "x": "<i>Shape of a twelve-week sprint.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Shape of a twelve-week sprint.",
       "head": [
         "Weeks",
         "New material",
@@ -182,7 +176,7 @@
     },
     {
       "t": "p",
-      "x": "This is the part that decides whether the plan survives. Write it down before you need it, in one sentence, and obey it without discussion: <i>if I miss a day, I do not add new material until the review is current; if I miss a week, I drop back one step on the new portion for two weeks.</i>"
+      "x": "This is the part that decides whether the plan survives. Write it down before you need it, in one sentence, and obey it without discussion: <em>if I miss a day, I do not add new material until the review is current; if I miss a week, I drop back one step on the new portion for two weeks.</em>"
     },
     {
       "t": "p",
@@ -294,7 +288,7 @@
     },
     {
       "t": "p",
-      "x": "The targets come in month two, when you know what a session produces. Setting a page target in month one is guessing, and guessed targets are the ones people abandon. The structure for a longer plan is in <a href='/en/articles/quran-khatma-30-days/'>a khatma plan built on daily portions</a>, and the numbers behind pace are in <a href='/en/articles/memorize-quran-fast-guide/'>the guide to memorising faster</a>."
+      "x": "The targets come in month two, when you know what a session produces. Setting a page target in month one is guessing, and guessed targets are the ones people abandon. The structure for a longer plan is in <a href=\"/en/articles/quran-khatma-30-days/\">a khatma plan built on daily portions</a>, and the numbers behind pace are in <a href=\"/en/articles/memorize-quran-fast-guide/\">the guide to memorising faster</a>."
     },
     {
       "t": "h2",
@@ -307,9 +301,9 @@
     {
       "t": "ul",
       "items": [
-        "<b>Six or more clean:</b> your schedule is working. Change nothing.",
-        "<b>Three to five clean:</b> reduce the new portion by a quarter and keep the review where it is.",
-        "<b>Two or fewer clean:</b> stop new material for two weeks and rebuild the review blocks from the oldest material forward."
+        "<strong>Six or more clean:</strong> your schedule is working. Change nothing.",
+        "<strong>Three to five clean:</strong> reduce the new portion by a quarter and keep the review where it is.",
+        "<strong>Two or fewer clean:</strong> stop new material for two weeks and rebuild the review blocks from the oldest material forward."
       ]
     },
     {
@@ -333,7 +327,7 @@
       "x": "What not to put in the planner"
     },
     {
-      "t": "ul",
+      "t": "ol",
       "items": [
         "Minutes studied. It rewards sitting, not remembering, and it is the easiest number to inflate.",
         "Page counts alone, without a status. A page count with no test is a record of exposure, not of memory.",
@@ -395,7 +389,7 @@
     },
     {
       "t": "p",
-      "x": "Changing method is more disruptive, because it invalidates your measurements. If you change method, mark the date in the planner and treat the following month as a new baseline. Without that mark, the audit will compare two different methods and conclude nothing. On choosing a voice for this purpose, <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> is the place to start."
+      "x": "Changing method is more disruptive, because it invalidates your measurements. If you change method, mark the date in the planner and treat the following month as a new baseline. Without that mark, the audit will compare two different methods and conclude nothing. On choosing a voice for this purpose, <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> is the place to start."
     },
     {
       "t": "h2",
@@ -407,7 +401,7 @@
     },
     {
       "t": "p",
-      "x": "Keep the child's plan visibly separate from yours. Two planners on one page become a comparison, and comparison is what makes a slower child decide they cannot do it. The structure for children is set out in <a href='/en/articles/new-muslim-first-surahs/'>the order a beginner learns in</a>, applied with smaller portions."
+      "x": "Keep the child's plan visibly separate from yours. Two planners on one page become a comparison, and comparison is what makes a slower child decide they cannot do it. The structure for children is set out in <a href=\"/en/articles/new-muslim-first-surahs/\">the order a beginner learns in</a>, applied with smaller portions."
     },
     {
       "t": "h2",
@@ -439,9 +433,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "h3",
@@ -450,53 +444,37 @@
     {
       "t": "p",
       "x": "The daily act is one line: date, portion, minutes. If filling it takes more than ten seconds, the planner is too complicated and will be abandoned in the first busy week. Boring is the feature, not the compromise."
-    },
-    {
-      "t": "p",
-      "x": "Start with what you can recite cleanly the next morning, which for most people is one page or less. Your daily review ceiling, not ambition, decides whether you can raise it."
-    },
-    {
-      "t": "p",
-      "x": "Do not double up. Add no new material until the review is current, then resume. If you miss a week, drop back one step on the new portion for two weeks."
-    },
-    {
-      "t": "p",
-      "x": "Weekly, closed book, on the week's new material, and monthly on eight randomly chosen pages from everything you have memorized."
-    },
-    {
-      "t": "p",
-      "x": "What matters is that it takes seconds to fill in and that the status column gets used. Paper is usually faster; an app is fine if it does not turn logging into a task of its own."
     }
   ],
   "faq": [
     [
       "How many pages a day should a hifz plan include?",
-      ""
+      "Start with what you can recite cleanly the next morning, which for most people is one page or less. Your daily review ceiling, not ambition, decides whether you can raise it."
     ],
     [
       "What should I do on a day I miss?",
-      ""
+      "Do not double up. Add no new material until the review is current, then resume. If you miss a week, drop back one step on the new portion for two weeks."
     ],
     [
       "How often should I test myself?",
-      ""
+      "Weekly, closed book, on the week's new material, and monthly on eight randomly chosen pages from everything you have memorized."
     ],
     [
       "Is a paper planner better than an app?",
-      ""
+      "What matters is that it takes seconds to fill in and that the status column gets used. Paper is usually faster; an app is fine if it does not turn logging into a task of its own."
     ]
-  ],
-  "refs": [
-    "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin, 132</i>(3), 354–380. <a href='https://doi.org/10.1037/0033-2909.132.3.354'>https://doi.org/10.1037/0033-2909.132.3.354</a>",
-    "Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science, 17</i>(3), 249–255. <a href='https://doi.org/10.1111/j.1467-9280.2006.01693.x'>https://doi.org/10.1111/j.1467-9280.2006.01693.x</a>"
   ],
   "cta": {
     "text": "Turn your memorized pages into shareable videos",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Start now"
   },
   "related": [
     "memorize-quran-fast-guide",
     "quran-video-how-to-first-video"
+  ],
+  "refs": [
+    "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380. <a href=\"https://doi.org/10.1037/0033-2909.132.3.354\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1037/0033-2909.132.3.354</a>",
+    "Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <em>Psychological Science, 17</em>(3), 249–255. <a href=\"https://doi.org/10.1111/j.1467-9280.2006.01693.x\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1111/j.1467-9280.2006.01693.x</a>"
   ]
 }

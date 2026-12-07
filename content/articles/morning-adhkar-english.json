@@ -1,15 +1,15 @@
 {
   "slug": "morning-adhkar-english",
   "lang": "en",
-  "kicker": "Morning Adhkar in English",
+  "kicker": "Adhkar",
   "title": "Morning Adhkar in English: When to Say Them, What to Say, and What to Do If You Miss Them | Quran Reels",
   "h1": "Morning adhkar in English: when to say them, what to say, and what to do if you miss them",
   "desc": "The real time window for morning adhkar, the difference between the best time and the valid time, whether they are obligatory, what to do if you miss them, and a short core set that fits a working morning.",
   "kw": "morning adhkar english, adhkar as sabah, morning remembrance time, morning adhkar after fajr, what to say in the morning, adhkar translation",
   "published": "2026-12-07T21:00:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Morning Adhkar in English",
-  "cardNote": "The real time window for morning adhkar, the difference between the be",
+  "cardTitle": "Morning adhkar",
+  "cardNote": "Time, text, habit",
   "hero": {
     "src": "/img/articles/morning-adhkar-english.jpg",
     "og": "/img/articles/morning-adhkar-english-og.jpg",
@@ -154,18 +154,18 @@
     },
     {
       "t": "p",
-      "x": "If you are also building a Quran habit, the same principle applies, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> uses the same logic of small additions. The morning window itself is the one most people can protect, and if you want to know exactly when it starts in your city, <a href='/en/articles/prayer-times-calculation-guide/'>how prayer times are calculated</a> explains the difference between two timetables."
+      "x": "If you are also building a Quran habit, the same principle applies, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> uses the same logic of small additions. The morning window itself is the one most people can protect, and if you want to know exactly when it starts in your city, <a href=\"/en/articles/prayer-times-calculation-guide/\">how prayer times are calculated</a> explains the difference between two timetables."
     },
     {
       "t": "p",
-      "x": "And if the night is where your routine is weakest, <a href='/en/articles/surah-mulk-before-sleep/'>the guide to reciting Surah Al-Mulk before sleep</a> pairs naturally with a morning set: one closes the day, the other opens it. For the prayer that often comes just before the morning adhkar, <a href='/en/articles/witr-prayer-guide/'>the guide to witr</a> covers its time and forms."
+      "x": "And if the night is where your routine is weakest, <a href=\"/en/articles/surah-mulk-before-sleep/\">the guide to reciting Surah Al-Mulk before sleep</a> pairs naturally with a morning set: one closes the day, the other opens it. For the prayer that often comes just before the morning adhkar, <a href=\"/en/articles/witr-prayer-guide/\">the guide to witr</a> covers its time and forms."
     },
     {
       "t": "h2",
       "x": "A routine that fits a real morning"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Decide the anchor: after Fajr if you pray it, or with the first cup of tea if you do not.",
         "Keep the text where the anchor happens, not in a folder you have to remember.",
@@ -278,7 +278,7 @@
       "x": "A concrete morning, so the guidance is not left abstract. The person prays Fajr at home, and the clock is six forty."
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Six forty: the three surahs, three times each. Under four minutes at a moderate pace.",
         "Six forty-four: the morning supplication from Ibn Mas'ud, once, unhurried. About a minute.",
@@ -337,67 +337,47 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "Between the Fajr prayer and sunrise, whether at the beginning or the end of that period."
-    },
-    {
-      "t": "p",
-      "x": "The wider window is valid: morning in the language runs from the middle of the night to noon. A fatwa notes there is no harm in saying them after sunrise if you were busy."
-    },
-    {
-      "t": "p",
-      "x": "No. They are recommended, not obligatory, and whoever misses them commits no sin, though a Muslim should be keen to keep them."
-    },
-    {
-      "t": "p",
-      "x": "Yes. There is no connection between the two sets, and neither depends on the other."
-    },
-    {
-      "t": "p",
-      "x": "Some scholars hold that adhkar with a specific time may be made up, and a fatwa notes this. Saying them late within the wider window is also permitted."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "When is the best time for morning adhkar?",
-      ""
+      "Between the Fajr prayer and sunrise, whether at the beginning or the end of that period."
     ],
     [
       "What if I say them later in the morning?",
-      ""
+      "The wider window is valid: morning in the language runs from the middle of the night to noon. A fatwa notes there is no harm in saying them after sunrise if you were busy."
     ],
     [
       "Are morning adhkar obligatory?",
-      ""
+      "No. They are recommended, not obligatory, and whoever misses them commits no sin, though a Muslim should be keen to keep them."
     ],
     [
       "If I miss the morning, can I still say the evening adhkar?",
-      ""
+      "Yes. There is no connection between the two sets, and neither depends on the other."
     ],
     [
       "Can I make up missed adhkar?",
-      ""
+      "Some scholars hold that adhkar with a specific time may be made up, and a fatwa notes this. Saying them late within the wider window is also permitted."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2010). The time of the morning and evening adhkar (Fatwa No. 133293). <a href='https://www.islamweb.net/ar/fatwa/133293/'>https://www.islamweb.net/ar/fatwa/133293/</a>",
-    "IslamWeb. (2014). No harm for one who did not say the morning adhkar to say the evening ones (Fatwa No. 241315). <a href='https://www.islamweb.net/ar/fatwa/241315/'>https://www.islamweb.net/ar/fatwa/241315/</a>",
-    "IslamWeb. (2011). The time of the morning and evening adhkar and making up what is missed (Fatwa No. 151295). <a href='https://www.islamweb.net/ar/fatwa/151295/'>https://www.islamweb.net/ar/fatwa/151295/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "surah-mulk-before-sleep",
     "witr-prayer-guide",
     "prayer-times-calculation-guide",
     "quran-memorization-planner"
+  ],
+  "refs": [
+    "IslamWeb. (2010). The time of the morning and evening adhkar (Fatwa No. 133293). <a href=\"https://www.islamweb.net/ar/fatwa/133293/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/133293/</a>",
+    "IslamWeb. (2014). No harm for one who did not say the morning adhkar to say the evening ones (Fatwa No. 241315). <a href=\"https://www.islamweb.net/ar/fatwa/241315/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/241315/</a>",
+    "IslamWeb. (2011). The time of the morning and evening adhkar and making up what is missed (Fatwa No. 151295). <a href=\"https://www.islamweb.net/ar/fatwa/151295/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/151295/</a>"
   ]
 }

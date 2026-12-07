@@ -1,15 +1,15 @@
 {
   "slug": "surah-mulk-before-sleep",
   "lang": "en",
-  "kicker": "Surah Al-Mulk Before Sleep",
+  "kicker": "Quran",
   "title": "Surah Al-Mulk Before Sleep: What the Hadiths Say, and How to Keep the Habit | Quran Reels",
   "h1": "Surah Al-Mulk before sleep: what the hadiths say, and how to keep the habit",
   "desc": "The narrations on reciting Surah Al-Mulk at night, how they were graded, whether it counts inside the night prayer, whether it must be at night, and a routine that survives a tired week.",
   "kw": "surah mulk before sleep, reading surah mulk every night, surah al mulk benefits, is surah mulk sunnah before sleeping, surah mulk 30 verses",
   "published": "2026-12-07T20:30:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Surah Al-Mulk Before Sleep",
-  "cardNote": "The narrations on reciting Surah Al-Mulk at night, how they were grade",
+  "cardTitle": "Surah Al-Mulk",
+  "cardNote": "The night habit",
   "hero": {
     "src": "/img/articles/surah-mulk-before-sleep.jpg",
     "og": "/img/articles/surah-mulk-before-sleep-og.jpg",
@@ -231,7 +231,7 @@
       "x": "A routine that survives a tired week"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Decide where it sits: inside a prayer you already pray, or on the bed before sleep. Pick one, not both.",
         "Keep a copy within reach, or a bookmark in the app you already use, so the decision is not made at midnight.",
@@ -293,11 +293,11 @@
     },
     {
       "t": "p",
-      "x": "If you are building a night routine around this surah, the natural next step is the prayer that closes the night, and <a href='/en/articles/witr-prayer-guide/'>the guide to witr</a> covers its time, its forms and what to do if you prayed it early and then woke. If you want to know when the night actually begins in your city, <a href='/en/articles/prayer-times-calculation-guide/'>how prayer times are calculated</a> explains the difference between two timetables."
+      "x": "If you are building a night routine around this surah, the natural next step is the prayer that closes the night, and <a href=\"/en/articles/witr-prayer-guide/\">the guide to witr</a> covers its time, its forms and what to do if you prayed it early and then woke. If you want to know when the night actually begins in your city, <a href=\"/en/articles/prayer-times-calculation-guide/\">how prayer times are calculated</a> explains the difference between two timetables."
     },
     {
       "t": "p",
-      "x": "And if reciting from memory is the part that stops you, a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is a way to build the surah into a schedule rather than waiting for a free evening. If you learn best by ear, the notes on <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> will save you from changing voice every month."
+      "x": "And if reciting from memory is the part that stops you, a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is a way to build the surah into a schedule rather than waiting for a free evening. If you learn best by ear, the notes on <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> will save you from changing voice every month."
     },
     {
       "t": "p",
@@ -305,67 +305,47 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "Yes. It is reported that the Prophet, peace be upon him, would not sleep until he had recited Alif Lam Mim Tanzil and Tabarak Alladhi bi yadihi al-mulk. The narration was graded authentic by several scholars."
-    },
-    {
-      "t": "p",
-      "x": "Yes. A fatwa states that if a person recites the two surahs in the night prayer before sleeping, that suffices him."
-    },
-    {
-      "t": "p",
-      "x": "No. The Quran may be recited at any time, so long as the reciter is not in a state of major impurity. Specifying certain surahs for certain times is a recommendation, not an obligation."
-    },
-    {
-      "t": "p",
-      "x": "Al-Albani graded that narration weak, and said only the words 'it is al-Mani'ah' are authentic from it. The practice itself is established by a separate authentic narration."
-    },
-    {
-      "t": "p",
-      "x": "The fatwa notes the reports that it intercedes and delivers from the punishment of the grave, and says what appears to be the case is that this happens for those among the people of sins who need it, with the caution that God knows best."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "Is reciting Surah Al-Mulk before sleep a sunnah?",
-      ""
+      "Yes. It is reported that the Prophet, peace be upon him, would not sleep until he had recited Alif Lam Mim Tanzil and Tabarak Alladhi bi yadihi al-mulk. The narration was graded authentic by several scholars."
     ],
     [
       "Does it count if I recite it inside the night prayer?",
-      ""
+      "Yes. A fatwa states that if a person recites the two surahs in the night prayer before sleeping, that suffices him."
     ],
     [
       "Must it be recited at night?",
-      ""
+      "No. The Quran may be recited at any time, so long as the reciter is not in a state of major impurity. Specifying certain surahs for certain times is a recommendation, not an obligation."
     ],
     [
       "Is the story of the Companion hearing it from a grave authentic?",
-      ""
+      "Al-Albani graded that narration weak, and said only the words 'it is al-Mani'ah' are authentic from it. The practice itself is established by a separate authentic narration."
     ],
     [
       "Does it protect a person who commits sins?",
-      ""
+      "The fatwa notes the reports that it intercedes and delivers from the punishment of the grave, and says what appears to be the case is that this happens for those among the people of sins who need it, with the caution that God knows best."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (n.d.). The virtue of reciting Surah Al-Mulk before sleep every night (Fatwa No. 67866). <a href='https://www.islamweb.net/ar/fatwa/67866/'>https://www.islamweb.net/ar/fatwa/67866/</a>",
-    "IslamWeb. (n.d.). The time at which Surah Al-Mulk is recited (Fatwa No. 256570). <a href='https://www.islamweb.net/ar/fatwa/256570/'>https://www.islamweb.net/ar/fatwa/256570/</a>",
-    "IslamWeb. (2010). The virtue of Surah Al-Mulk (Fatwa No. 141164). <a href='https://www.islamweb.net/ar/fatwa/141164/'>https://www.islamweb.net/ar/fatwa/141164/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "witr-prayer-guide",
     "prayer-times-calculation-guide",
     "quran-memorization-planner",
     "reciters-for-memorization"
+  ],
+  "refs": [
+    "IslamWeb. (n.d.). The virtue of reciting Surah Al-Mulk before sleep every night (Fatwa No. 67866). <a href=\"https://www.islamweb.net/ar/fatwa/67866/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/67866/</a>",
+    "IslamWeb. (n.d.). The time at which Surah Al-Mulk is recited (Fatwa No. 256570). <a href=\"https://www.islamweb.net/ar/fatwa/256570/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/256570/</a>",
+    "IslamWeb. (2010). The virtue of Surah Al-Mulk (Fatwa No. 141164). <a href=\"https://www.islamweb.net/ar/fatwa/141164/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/141164/</a>"
   ]
 }

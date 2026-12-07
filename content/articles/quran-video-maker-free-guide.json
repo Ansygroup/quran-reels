@@ -35,10 +35,6 @@
       "x": "When a tool says free, it is usually running one of five business models. Knowing which one you are looking at tells you where the limit will appear, long before you hit it."
     },
     {
-      "t": "p",
-      "x": "<i>Most complaints about free tools are really complaints about a limit the site never named.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "What the site says",
@@ -77,7 +73,8 @@
           "Nowhere, but quality varies",
           "Look for a named licence, not the word free"
         ]
-      ]
+      ],
+      "caption": "Most complaints about free tools are really complaints about a limit the site never named."
     },
     {
       "t": "h2",
@@ -88,7 +85,7 @@
       "x": "Ask these in order. The first one that fails ends the test, and you save the twenty minutes you would have spent building a video you cannot publish."
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Does the export carry a watermark? If yes, decide now whether you accept a brand mark sitting under a verse, because you cannot remove it later without re-editing.",
         "What does the export actually produce? Resolution, aspect ratio, and file format. A tool that exports 720p square is not the same product as one that exports 1080 by 1920 vertical.",
@@ -99,9 +96,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The ten-second test</b> Open the tool, pick any short verse, and go straight to export without touching the design. Whatever blocks you at that moment is the real product. Everything before it is marketing.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The ten-second test",
+      "x": "Open the tool, pick any short verse, and go straight to export without touching the design. Whatever blocks you at that moment is the real product. Everything before it is marketing."
     },
     {
       "t": "h2",
@@ -183,7 +180,7 @@
     },
     {
       "t": "p",
-      "x": "Free tiers typically cap resolution, bitrate, or both, and the cap that hurts a Quran video is bitrate, because text is the first thing it destroys. A free export at low bitrate looks acceptable in the editor and soft after upload, and the softness is permanent. The numbers behind that are in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
+      "x": "Free tiers typically cap resolution, bitrate, or both, and the cap that hurts a Quran video is bitrate, because text is the first thing it destroys. A free export at low bitrate looks acceptable in the editor and soft after upload, and the softness is permanent. The numbers behind that are in <a href=\"/en/articles/quran-video-export-specs/\">export settings that actually matter</a>."
     },
     {
       "t": "p",
@@ -319,7 +316,7 @@
     },
     {
       "t": "p",
-      "x": "The three-layer distinction matters here too, because an open image and an open recording are different grants. The layers and their limits are set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>, and the specific case of recitation files follows the same three layers."
+      "x": "The three-layer distinction matters here too, because an open image and an open recording are different grants. The layers and their limits are set out in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>, and the specific case of recitation files follows the same three layers."
     },
     {
       "t": "h2",
@@ -343,7 +340,7 @@
     },
     {
       "t": "p",
-      "x": "The phone editor route for the frame is covered in <a href='/en/articles/quran-video-editing-capcut/'>editing on CapCut</a>, and the ninety-minute version of the whole process is in <a href='/en/articles/quran-video-how-to-first-video/'>your first Quran video</a>. Both are free to follow, and both produce a file you can publish."
+      "x": "The phone editor route for the frame is covered in <a href=\"/en/articles/quran-video-editing-capcut/\">editing on CapCut</a>, and the ninety-minute version of the whole process is in <a href=\"/en/articles/quran-video-how-to-first-video/\">your first Quran video</a>. Both are free to follow, and both produce a file you can publish."
     },
     {
       "t": "p",
@@ -363,7 +360,7 @@
     },
     {
       "t": "p",
-      "x": "A generator is a different kind of free: it saves time, but it multiplies whatever licence mistake you feed it. What it automates, and what it should never be allowed to decide, is in <a href='/en/articles/quran-reels-generator-guide/'>the generator guide</a>."
+      "x": "A generator is a different kind of free: it saves time, but it multiplies whatever licence mistake you feed it. What it automates, and what it should never be allowed to decide, is in <a href=\"/en/articles/quran-reels-generator-guide/\">the generator guide</a>."
     },
     {
       "t": "h2",
@@ -387,63 +384,39 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
       "x": "The decision in one line: use free tools to learn the workflow, and pay only for the step that limits how often you can publish or how the verse looks. Everything else can wait until the workflow is stable, and by then you will know exactly which step that is."
-    },
-    {
-      "t": "p",
-      "x": "Free usually means free to try. Check the export step for a watermark, a resolution cap, or an export limit, because that is where the cost appears."
-    },
-    {
-      "t": "p",
-      "x": "Only if every part of the video is cleared for commercial use: the recitation, the background, the translation, and the tool's own terms. Monetisation turns personal use into commercial use."
-    },
-    {
-      "t": "p",
-      "x": "1080 by 1920 vertical for Shorts, Reels and status. Platforms re-encode everything, so contrast and font weight matter more than a higher bitrate."
-    },
-    {
-      "t": "p",
-      "x": "Not on this site: the maker runs in the browser and you can build and preview a clip without signing in. Accounts are for saving work and for the khatma tools."
-    },
-    {
-      "t": "p",
-      "x": "Because the free tier is funded by the brand mark. It is a legitimate model, but it changes what you can publish, so decide before you build a library."
-    },
-    {
-      "t": "p",
-      "x": "No. Being able to watch a recording is not a licence to republish it. Use recitations marked as licensed, or get written permission from the rights holder."
     }
   ],
   "faq": [
     [
       "Is a free Quran video maker really free?",
-      ""
+      "Free usually means free to try. Check the export step for a watermark, a resolution cap, or an export limit, because that is where the cost appears."
     ],
     [
       "Can I monetise videos made with a free tool?",
-      ""
+      "Only if every part of the video is cleared for commercial use: the recitation, the background, the translation, and the tool's own terms. Monetisation turns personal use into commercial use."
     ],
     [
       "What resolution should a Quran video be?",
-      ""
+      "1080 by 1920 vertical for Shorts, Reels and status. Platforms re-encode everything, so contrast and font weight matter more than a higher bitrate."
     ],
     [
       "Do I need an account to make a video?",
-      ""
+      "Not on this site: the maker runs in the browser and you can build and preview a clip without signing in. Accounts are for saving work and for the khatma tools."
     ],
     [
       "Why do some tools put a watermark on the video?",
-      ""
+      "Because the free tier is funded by the brand mark. It is a legitimate model, but it changes what you can publish, so decide before you build a library."
     ],
     [
       "Is it safe to use any recitation I find online?",
-      ""
+      "No. Being able to watch a recording is not a licence to republish it. Use recitations marked as licensed, or get written permission from the rights holder."
     ]
   ],
   "cta": {

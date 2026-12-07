@@ -31,10 +31,6 @@
       "x": "Two formats, two different jobs"
     },
     {
-      "t": "p",
-      "x": "<i>Pick one per series. Mixing formats inside a series makes every video feel like a different channel.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "Format",
@@ -67,7 +63,8 @@
           "Slowest",
           "Short passages with commentary"
         ]
-      ]
+      ],
+      "caption": "Pick one per series. Mixing formats inside a series makes every video feel like a different channel."
     },
     {
       "t": "p",
@@ -97,9 +94,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The back-translation check</b> Read your English line aloud and ask what an Arabic reader would think it says. If the two differ in emphasis, the line is doing too much work and the passage is too long.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The back-translation check",
+      "x": "Read your English line aloud and ask what an Arabic reader would think it says. If the two differ in emphasis, the line is doing too much work and the passage is too long."
     },
     {
       "t": "p",
@@ -128,10 +125,6 @@
     {
       "t": "p",
       "x": "Set the Arabic slightly larger and give it more line spacing than the English. Then check the smallest diacritic at 100 percent zoom on the export, because that is the first detail compression destroys."
-    },
-    {
-      "t": "p",
-      "x": "<i>Sizes assume 1080 px wide. Scale proportionally for other frames.</i>"
     },
     {
       "t": "table",
@@ -166,7 +159,8 @@
           "28–32 px",
           "Small but present"
         ]
-      ]
+      ],
+      "caption": "Sizes assume 1080 px wide. Scale proportionally for other frames."
     },
     {
       "t": "h2",
@@ -255,7 +249,7 @@
     },
     {
       "t": "p",
-      "x": "Check the publisher's page for the translation you intend to use, and record what it says. If the terms are unclear, use a translation whose terms are clear or whose age puts it in the public domain. The wider frame for these questions is in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+      "x": "Check the publisher's page for the translation you intend to use, and record what it says. If the terms are unclear, use a translation whose terms are clear or whose age puts it in the public domain. The wider frame for these questions is in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>."
     },
     {
       "t": "p",
@@ -347,7 +341,7 @@
     },
     {
       "t": "p",
-      "x": "It is not a fast workflow, and it produces a video that can be defended line by line. For content that puts a human rendering next to a sacred text, defensible is the standard worth aiming at. If you are still building the rest of the video, the steps are in <a href='/en/articles/quran-video-how-to-first-video/'>the first video walkthrough</a>, and the layout questions are covered in <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a>."
+      "x": "It is not a fast workflow, and it produces a video that can be defended line by line. For content that puts a human rendering next to a sacred text, defensible is the standard worth aiming at. If you are still building the rest of the video, the steps are in <a href=\"/en/articles/quran-video-how-to-first-video/\">the first video walkthrough</a>, and the layout questions are covered in <a href=\"/en/articles/quran-video-editing-capcut/\">editing on a phone</a>."
     },
     {
       "t": "p",
@@ -453,51 +447,31 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "One you can name and whose publisher's terms allow your use. Consistency matters more than which one you pick, because viewers learn to trust a named source."
-    },
-    {
-      "t": "p",
-      "x": "Shorten the passage, not the wording. Editing a translation produces a text nobody published, and it can shift the meaning."
-    },
-    {
-      "t": "p",
-      "x": "A translation is a separate creative work with its own rights. Check the publisher's terms, and keep the page you checked."
-    },
-    {
-      "t": "p",
-      "x": "No. Arabic needs slightly more size and more line spacing because of diacritics. Equal sizes make Arabic cramped and English sparse."
-    },
-    {
-      "t": "p",
-      "x": "The length of the recitation of that ayah plus about half a second. In sequential formats, hold the translation alone for a beat after the recitation moves on."
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     }
   ],
   "faq": [
     [
       "Which translation should I use in videos?",
-      ""
+      "One you can name and whose publisher's terms allow your use. Consistency matters more than which one you pick, because viewers learn to trust a named source."
     ],
     [
       "Can I shorten a translation to fit the screen?",
-      ""
+      "Shorten the passage, not the wording. Editing a translation produces a text nobody published, and it can shift the meaning."
     ],
     [
       "Do I need permission to use a translation?",
-      ""
+      "A translation is a separate creative work with its own rights. Check the publisher's terms, and keep the page you checked."
     ],
     [
       "Should Arabic and English be the same size?",
-      ""
+      "No. Arabic needs slightly more size and more line spacing because of diacritics. Equal sizes make Arabic cramped and English sparse."
     ],
     [
       "How long should each screen stay up?",
-      ""
+      "The length of the recitation of that ayah plus about half a second. In sequential formats, hold the translation alone for a beat after the recitation moves on."
     ]
   ],
   "cta": {

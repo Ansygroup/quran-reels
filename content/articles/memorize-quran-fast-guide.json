@@ -1,15 +1,15 @@
 {
   "slug": "memorize-quran-fast-guide",
   "lang": "en",
-  "kicker": "How to Memorize the Quran Faster",
+  "kicker": "Memorization",
   "title": "How to Memorize the Quran Faster: What Actually Sets the Pace | Quran Reels",
   "h1": "How to Memorize the Quran Faster: What Actually Sets the Pace",
   "desc": "Speed in memorization comes from review load and repetition spacing, not from longer sittings. A practical guide with realistic timelines, a weekly cycle, and the traps that slow you down.",
   "kw": "memorize quran fast, how to memorize quran quickly, quran memorization schedule, hifz speed, quran review routine",
   "published": "2026-12-07T17:40:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "How to Memorize the Quran Faster",
-  "cardNote": "Speed in memorization comes from review load and repetition spacing, n",
+  "cardTitle": "Memorize faster",
+  "cardNote": "What sets the pace",
   "hero": {
     "src": "/img/articles/memorize-quran-fast-guide.jpg",
     "og": "/img/articles/memorize-quran-fast-guide-og.jpg",
@@ -37,9 +37,9 @@
     {
       "t": "ul",
       "items": [
-        "<b>New portion</b> — how much fresh material you take in a session. This is the number everyone wants to raise.",
-        "<b>Review load</b> — how much old material you recite each day. This grows every time you add something, and it is the real ceiling.",
-        "<b>Retention check</b> — how you test whether a page is actually held, not just readable while the page is open."
+        "<strong>New portion</strong> — how much fresh material you take in a session. This is the number everyone wants to raise.",
+        "<strong>Review load</strong> — how much old material you recite each day. This grows every time you add something, and it is the real ceiling.",
+        "<strong>Retention check</strong> — how you test whether a page is actually held, not just readable while the page is open."
       ]
     },
     {
@@ -59,11 +59,8 @@
       "x": "The Quran is roughly 604 pages in the standard Madani printing. The table below assumes a five-day week with two days for consolidation, and a review load that stays sustainable. Treat it as a map, not a promise."
     },
     {
-      "t": "p",
-      "x": "<i>Approximate timelines at a five-day week. Review load is the daily recitation of previously memorized material.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Approximate timelines at a five-day week. Review load is the daily recitation of previously memorized material.",
       "head": [
         "Daily new portion",
         "Pages per week",
@@ -109,9 +106,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The test that matters</b> Pick a page you memorized three weeks ago, close the mushaf, and recite it. If you can, your pace is fine. If you cannot, adding more new material this week will only move the loss around.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The test that matters",
+      "x": "Pick a page you memorized three weeks ago, close the mushaf, and recite it. If you can, your pace is fine. If you cannot, adding more new material this week will only move the loss around."
     },
     {
       "t": "p",
@@ -126,11 +123,8 @@
       "x": "Speed comes from a cycle you can repeat without heroics, not from a perfect day. Here is one that works with five active days and two lighter ones."
     },
     {
-      "t": "p",
-      "x": "<i>A five-day cycle. The two lighter days are not rest days; they are the days the week is actually consolidated.</i>"
-    },
-    {
       "t": "table",
+      "caption": "A five-day cycle. The two lighter days are not rest days; they are the days the week is actually consolidated.",
       "head": [
         "Day",
         "New material",
@@ -211,13 +205,13 @@
       "x": "The traps that make you slower"
     },
     {
-      "t": "ul",
+      "t": "ol",
       "items": [
-        "<b>Memorizing from the same copy forever.</b> You may be memorizing the position on the page. Change the mushaf once your pages are stable and see what survives.",
-        "<b>Skipping the seam.</b> The last two lines of yesterday's portion and the first two of today's are where mistakes hide. Recite across the join, not each portion separately.",
-        "<b>Reviewing only the recent third.</b> The oldest material is the most expensive to lose and the cheapest to keep, because it needs the least time per page.",
-        "<b>Counting pages instead of testing them.</b> A page you cannot recite closed book is not memorized, whatever the tracker says.",
-        "<b>Restarting after a break.</b> A gap of two weeks does not erase the work; it damages the newest layer. Repair that layer instead of starting over."
+        "<strong>Memorizing from the same copy forever.</strong> You may be memorizing the position on the page. Change the mushaf once your pages are stable and see what survives.",
+        "<strong>Skipping the seam.</strong> The last two lines of yesterday's portion and the first two of today's are where mistakes hide. Recite across the join, not each portion separately.",
+        "<strong>Reviewing only the recent third.</strong> The oldest material is the most expensive to lose and the cheapest to keep, because it needs the least time per page.",
+        "<strong>Counting pages instead of testing them.</strong> A page you cannot recite closed book is not memorized, whatever the tracker says.",
+        "<strong>Restarting after a break.</strong> A gap of two weeks does not erase the work; it damages the newest layer. Repair that layer instead of starting over."
       ]
     },
     {
@@ -322,7 +316,7 @@
     },
     {
       "t": "p",
-      "x": "The shape is only useful if the days are named, and that is what a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is for: it puts the measuring week, the full week, the reduced week and the review day on a calendar you can actually keep, rather than leaving them as an intention."
+      "x": "The shape is only useful if the days are named, and that is what a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is for: it puts the measuring week, the full week, the reduced week and the review day on a calendar you can actually keep, rather than leaving them as an intention."
     },
     {
       "t": "p",
@@ -374,7 +368,7 @@
     },
     {
       "t": "p",
-      "x": "The fix is to work with one recording of a slow, clear reciter for that page and to compare your version against it word by word. This is also the point where the choice of reciter stops being a taste question, as <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> sets out."
+      "x": "The fix is to work with one recording of a slow, clear reciter for that page and to compare your version against it word by word. This is also the point where the choice of reciter stops being a taste question, as <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> sets out."
     },
     {
       "t": "h2",
@@ -410,7 +404,7 @@
     },
     {
       "t": "p",
-      "x": "A beginner is solving a different problem from a person with a plan: the first eight surahs are chosen for what prayer needs, not for what a schedule allows. The order to learn them in, with the fallback when memorising is slow, is in <a href='/en/articles/new-muslim-first-surahs/'>the guide for a new Muslim</a>."
+      "x": "A beginner is solving a different problem from a person with a plan: the first eight surahs are chosen for what prayer needs, not for what a schedule allows. The order to learn them in, with the fallback when memorising is slow, is in <a href=\"/en/articles/new-muslim-first-surahs/\">the guide for a new Muslim</a>."
     },
     {
       "t": "h2",
@@ -442,61 +436,45 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
       "x": "Every person who memorized quickly and kept it did so by revising more, not by working harder on new material. Speed is what the revision leaves behind, and chasing it directly produces the opposite."
-    },
-    {
-      "t": "p",
-      "x": "At one page a day on a five-day week, roughly two and a half years including review. At two pages a day, about fourteen months, but only if you can sustain a review load of 25 to 35 pages daily."
-    },
-    {
-      "t": "p",
-      "x": "Review. New material added on top of an unclean review does not increase what you hold; it just rotates which pages you are currently losing."
-    },
-    {
-      "t": "p",
-      "x": "Audio is for correction and for learning the page's rhythm. Recall has to be practiced without the reciter, or you are following rather than remembering."
-    },
-    {
-      "t": "p",
-      "x": "Stop adding new material, repair the weak layer with spaced repetition, then resume one step slower than before. Do not restart from page one."
     }
   ],
   "faq": [
     [
       "How long does it take to memorize the Quran?",
-      ""
+      "At one page a day on a five-day week, roughly two and a half years including review. At two pages a day, about fourteen months, but only if you can sustain a review load of 25 to 35 pages daily."
     ],
     [
       "Is it better to memorize more or review more?",
-      ""
+      "Review. New material added on top of an unclean review does not increase what you hold; it just rotates which pages you are currently losing."
     ],
     [
       "Can I memorize with audio only?",
-      ""
+      "Audio is for correction and for learning the page's rhythm. Recall has to be practiced without the reciter, or you are following rather than remembering."
     ],
     [
       "What if I forget pages I memorized months ago?",
-      ""
+      "Stop adding new material, repair the weak layer with spaced repetition, then resume one step slower than before. Do not restart from page one."
     ]
-  ],
-  "refs": [
-    "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin, 132</i>(3), 354–380. <a href='https://doi.org/10.1037/0033-2909.132.3.354'>https://doi.org/10.1037/0033-2909.132.3.354</a>",
-    "Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science, 17</i>(3), 249–255. <a href='https://doi.org/10.1111/j.1467-9280.2006.01693.x'>https://doi.org/10.1111/j.1467-9280.2006.01693.x</a>"
   ],
   "cta": {
     "text": "Turn a page you have memorized into a video in minutes",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Start now"
   },
   "related": [
     "quran-reels-generator-guide",
     "quran-memorization-planner",
     "quran-video-editing-capcut"
+  ],
+  "refs": [
+    "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380. <a href=\"https://doi.org/10.1037/0033-2909.132.3.354\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1037/0033-2909.132.3.354</a>",
+    "Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <em>Psychological Science, 17</em>(3), 249–255. <a href=\"https://doi.org/10.1111/j.1467-9280.2006.01693.x\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1111/j.1467-9280.2006.01693.x</a>"
   ]
 }

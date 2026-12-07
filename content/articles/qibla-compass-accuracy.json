@@ -1,15 +1,15 @@
 {
   "slug": "qibla-compass-accuracy",
   "lang": "en",
-  "kicker": "Qibla Compass Accuracy",
+  "kicker": "Qibla",
   "title": "Qibla Compass Accuracy: Why the Needle Drifts, and How Accurate It Really Is | Quran Reels",
   "h1": "Qibla compass accuracy: why the needle drifts, and how accurate it really is",
   "desc": "What a phone compass actually measures, why magnetic north is not true north, how much error is normal, what the fatwas say about praying after a wrong direction, and a five minute routine to check your qibla with confidence.",
   "kw": "qibla compass accuracy, phone compass qibla, magnetic declination qibla, qibla app wrong direction, how accurate is qibla compass, qibla direction error degrees",
   "published": "2026-12-07T18:40:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Qibla Compass Accuracy",
-  "cardNote": "What a phone compass actually measures, why magnetic north is not true",
+  "cardTitle": "Qibla compass accuracy",
+  "cardNote": "Drift, declination, and what is forgiven",
   "hero": {
     "src": "/img/articles/qibla-compass-accuracy.jpg",
     "og": "/img/articles/qibla-compass-accuracy-og.jpg",
@@ -171,7 +171,7 @@
       "x": "A five minute check that settles it"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Set the city by name in the app rather than relying on automatic location.",
         "Step at least two metres away from metal, speakers, and appliances, and hold the phone away from your body.",
@@ -269,7 +269,7 @@
     },
     {
       "t": "p",
-      "x": "If you want to put the extra certainty to use, the hour after Fajr is the best memorization window most people have, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is a practical way to build a routine around it. If you are still choosing whose voice to learn from, the notes on <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> will save you months. And if you would rather listen than read while you commute, <a href='/en/articles/memorize-quran-fast-guide/'>a faster memorization routine</a> explains how listening fits into repetition."
+      "x": "If you want to put the extra certainty to use, the hour after Fajr is the best memorization window most people have, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is a practical way to build a routine around it. If you are still choosing whose voice to learn from, the notes on <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> will save you months. And if you would rather listen than read while you commute, <a href=\"/en/articles/memorize-quran-fast-guide/\">a faster memorization routine</a> explains how listening fits into repetition."
     },
     {
       "t": "h2",
@@ -301,68 +301,48 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "Outdoors with calibration and a current magnetic model, roughly one to three degrees. Indoors near metal or electronics it can be ten to thirty degrees off without warning."
-    },
-    {
-      "t": "p",
-      "x": "The magnetometer is reading a disturbed or noisy field. Move away from metal, calibrate, and read the bearing in degrees instead of watching the arrow."
-    },
-    {
-      "t": "p",
-      "x": "If you made a genuine effort with the means available, no. If you prayed without effort or could have asked and did not, repetition is required. Repeating out of caution is permitted and more precautionary."
-    },
-    {
-      "t": "p",
-      "x": "One fatwa judged thirty degrees acceptable for a specific town, because it stayed within the direction of the Kaaba, while forty-eight degrees did not. It is a principle, not a universal threshold."
-    },
-    {
-      "t": "p",
-      "x": "It is the angle between magnetic north and true north at your location. Without correcting for it, a compass heading can be several degrees off, which shifts your qibla direction."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "How accurate is a phone qibla compass?",
-      ""
+      "Outdoors with calibration and a current magnetic model, roughly one to three degrees. Indoors near metal or electronics it can be ten to thirty degrees off without warning."
     ],
     [
       "Why does my qibla arrow keep moving?",
-      ""
+      "The magnetometer is reading a disturbed or noisy field. Move away from metal, calibrate, and read the bearing in degrees instead of watching the arrow."
     ],
     [
       "Do I have to repeat prayers if my qibla was wrong?",
-      ""
+      "If you made a genuine effort with the means available, no. If you prayed without effort or could have asked and did not, repetition is required. Repeating out of caution is permitted and more precautionary."
     ],
     [
       "Is thirty degrees of deviation acceptable?",
-      ""
+      "One fatwa judged thirty degrees acceptable for a specific town, because it stayed within the direction of the Kaaba, while forty-eight degrees did not. It is a principle, not a universal threshold."
     ],
     [
       "What is magnetic declination and why does it matter?",
-      ""
+      "It is the angle between magnetic north and true north at your location. Without correcting for it, a compass heading can be several degrees off, which shifts your qibla direction."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2014). Ruling on one who used modern devices to determine the qibla and then his error became clear (Fatwa No. 279778). <a href='https://www.islamweb.net/ar/fatwa/279778/'>https://www.islamweb.net/ar/fatwa/279778/</a>",
-    "IslamWeb. (2023). He prayed opposite the qibla based on an app, then learned it was inaccurate (Fatwa No. 469183). <a href='https://www.islamweb.net/ar/fatwa/469183/'>https://www.islamweb.net/ar/fatwa/469183/</a>",
-    "IslamWeb. (2002). Deviation from the qibla and its effect on the validity of prayer (Fatwa No. 23757). <a href='https://www.islamweb.net/ar/fatwa/23757/'>https://www.islamweb.net/ar/fatwa/23757/</a>",
-    "National Centers for Environmental Information. (2025). World Magnetic Model (WMM). <a href='https://www.ncei.noaa.gov/products/world-magnetic-model'>https://www.ncei.noaa.gov/products/world-magnetic-model</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "quran-memorization-planner",
     "reciters-for-memorization",
     "memorize-quran-fast-guide",
     "quran-video-maker-free-guide"
+  ],
+  "refs": [
+    "IslamWeb. (2014). Ruling on one who used modern devices to determine the qibla and then his error became clear (Fatwa No. 279778). <a href=\"https://www.islamweb.net/ar/fatwa/279778/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/279778/</a>",
+    "IslamWeb. (2023). He prayed opposite the qibla based on an app, then learned it was inaccurate (Fatwa No. 469183). <a href=\"https://www.islamweb.net/ar/fatwa/469183/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/469183/</a>",
+    "IslamWeb. (2002). Deviation from the qibla and its effect on the validity of prayer (Fatwa No. 23757). <a href=\"https://www.islamweb.net/ar/fatwa/23757/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/23757/</a>",
+    "National Centers for Environmental Information. (2025). World Magnetic Model (WMM). <a href=\"https://www.ncei.noaa.gov/products/world-magnetic-model\" target=\"_blank\" rel=\"noopener\">https://www.ncei.noaa.gov/products/world-magnetic-model</a>"
   ]
 }

@@ -1,15 +1,15 @@
 {
   "slug": "zakat-gold-savings-guide",
   "lang": "en",
-  "kicker": "Gold as Savings",
+  "kicker": "Zakat",
   "title": "Gold as Savings: How Zakat Works When You Buy and Hold | Quran Reels",
   "h1": "Gold as Savings: How Zakat Works When You Buy and Hold",
   "desc": "If you save in gold rather than wear it, zakat is due. How to convert karats to pure grams, find your nisab in local currency, and keep a ledger that survives the year.",
   "kw": "zakat on gold savings, gold nisab, zakat on gold investment, karat to pure gold, gold zakat ledger",
   "published": "2026-12-07T18:45:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Gold as Savings",
-  "cardNote": "If you save in gold rather than wear it, zakat is due. How to convert ",
+  "cardTitle": "Gold savings",
+  "cardNote": "Zakat on what you hold",
   "hero": {
     "src": "/img/articles/zakat-gold-savings-guide.jpg",
     "og": "/img/articles/zakat-gold-savings-guide-og.jpg",
@@ -47,11 +47,8 @@
       "x": "Zakat is calculated on pure gold, not on the total weight of the piece. A 21-karat chain is 87.5 percent gold; the rest is alloy, and alloy is not zakatable. This is where most people overestimate what they hold, or underestimate it by weighing mixed karats together."
     },
     {
-      "t": "p",
-      "x": "<i>Pure gold content by karat. For exact figures, have the pieces assayed rather than relying on the nominal karat.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Pure gold content by karat. For exact figures, have the pieces assayed rather than relying on the nominal karat.",
       "head": [
         "Karat",
         "Gold content",
@@ -98,11 +95,8 @@
       "x": "The nisab for gold is 85 grams of pure gold, derived from the mithqal of 4.25 grams multiplied by twenty dinars. The nisab for silver is 595 grams. For cash and trade goods, the nisab is the value of whichever of the two is lower, because that is more beneficial to the poor and safer for the obligation."
     },
     {
-      "t": "p",
-      "x": "<i>Nisab thresholds in the present weight system, as stated in the referenced fatwas.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Nisab thresholds in the present weight system, as stated in the referenced fatwas.",
       "head": [
         "Asset",
         "Nisab",
@@ -151,11 +145,8 @@
       "x": "Gold accumulates in a way cash does not: a gift here, a purchase there, a piece sold to cover an emergency. A single page solves it."
     },
     {
-      "t": "p",
-      "x": "<i>Five columns are enough to reconstruct your position at any date.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Five columns are enough to reconstruct your position at any date.",
       "head": [
         "Column",
         "Example entry",
@@ -202,7 +193,7 @@
       "x": "Prices below are illustrative only, chosen so the arithmetic is visible. Substitute the 24-karat price on your own date."
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Holdings: 60 g of 21-karat jewellery kept unworn, plus 20 g of 24-karat coins.",
         "Pure grams: 60 × 21 ÷ 24 = 52.5, plus 20 = 72.5 g. Below 85, so no zakat on the gold alone.",
@@ -237,13 +228,13 @@
       "x": "Mistakes that cost money in both directions"
     },
     {
-      "t": "ul",
+      "t": "ol",
       "items": [
-        "<b>Valuing by weight.</b> Zakat is a percentage of value, and value comes from pure grams and the day's price, not from how heavy the box is.",
-        "<b>Using the purchase price.</b> Gold bought at a third of today's price is still valued at today's price.",
-        "<b>Forgetting cash.</b> Salary left in an account is part of the same pot and often pushes a borderline holding over the nisab.",
-        "<b>Deducting the jeweller's making charge.</b> You are valuing metal, not craftsmanship.",
-        "<b>Paying in gold without converting.</b> Paying in gold is permitted, but you still have to know what 2.5 percent of the value is before you break a bar."
+        "<strong>Valuing by weight.</strong> Zakat is a percentage of value, and value comes from pure grams and the day's price, not from how heavy the box is.",
+        "<strong>Using the purchase price.</strong> Gold bought at a third of today's price is still valued at today's price.",
+        "<strong>Forgetting cash.</strong> Salary left in an account is part of the same pot and often pushes a borderline holding over the nisab.",
+        "<strong>Deducting the jeweller's making charge.</strong> You are valuing metal, not craftsmanship.",
+        "<strong>Paying in gold without converting.</strong> Paying in gold is permitted, but you still have to know what 2.5 percent of the value is before you break a bar."
       ]
     },
     {
@@ -295,11 +286,8 @@
       "x": "Gold and silver have different thresholds, and cash follows whichever is lower in value. When the two are far apart, as they usually are, the choice changes the answer. The table below shows the same holding tested both ways at illustrative prices."
     },
     {
-      "t": "p",
-      "x": "<i>Illustrative prices only. Substitute the 24-karat gold and pure silver prices on your own date.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Illustrative prices only. Substitute the 24-karat gold and pure silver prices on your own date.",
       "head": [
         "Test",
         "Threshold",
@@ -370,11 +358,8 @@
       "x": "Abstract instructions are easy to agree with and hard to follow. Here is what the ledger actually looks like across twelve months for a household that buys occasionally."
     },
     {
-      "t": "p",
-      "x": "<i>A worked ledger year. Figures are illustrative; the pure-gram column is the one that matters.</i>"
-    },
-    {
       "t": "table",
+      "caption": "A worked ledger year. Figures are illustrative; the pure-gram column is the one that matters.",
       "head": [
         "Month",
         "Event",
@@ -448,7 +433,7 @@
     },
     {
       "t": "p",
-      "x": "The same is true of inheritance: the arithmetic is the easy part, and the order of the rights is where the mistakes live. A walkthrough of the method, with the same caveat that final shares belong with a scholar, is in <a href='/en/articles/islamic-inheritance-calculator-guide/'>the inheritance guide</a>."
+      "x": "The same is true of inheritance: the arithmetic is the easy part, and the order of the rights is where the mistakes live. A walkthrough of the method, with the same caveat that final shares belong with a scholar, is in <a href=\"/en/articles/islamic-inheritance-calculator-guide/\">the inheritance guide</a>."
     },
     {
       "t": "h2",
@@ -512,7 +497,7 @@
     },
     {
       "t": "p",
-      "x": "If you hold gold alongside cash and savings, the same nisab test runs across the whole total, and the gold is valued at the price on the day the year completes, not the price you paid. For the video side of this site, the licensing question around recitation recordings is set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>, and <a href='/en/articles/reciters-for-memorization/'>how to judge a reciter</a> covers what to listen for when you pick one."
+      "x": "If you hold gold alongside cash and savings, the same nisab test runs across the whole total, and the gold is valued at the price on the day the year completes, not the price you paid. For the video side of this site, the licensing question around recitation recordings is set out in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>, and <a href=\"/en/articles/reciters-for-memorization/\">how to judge a reciter</a> covers what to listen for when you pick one."
     },
     {
       "t": "h2",
@@ -524,57 +509,41 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "Yes. Gold held as savings or investment is zakatable once it reaches 85 grams of pure gold and a lunar year passes, valued at the price on the day the obligation falls due."
-    },
-    {
-      "t": "p",
-      "x": "Pure gold. Convert each karat group separately: 21-karat is 87.5 percent gold, 18-karat is 75 percent, and so on."
-    },
-    {
-      "t": "p",
-      "x": "85 grams of pure gold, based on a mithqal of 4.25 grams multiplied by twenty dinars. The silver nisab is 595 grams."
-    },
-    {
-      "t": "p",
-      "x": "Yes. Gold, silver, cash and trade goods form one pool, and the nisab is tested against the total."
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     }
   ],
   "faq": [
     [
       "Is zakat due on gold I bought as an investment?",
-      ""
+      "Yes. Gold held as savings or investment is zakatable once it reaches 85 grams of pure gold and a lunar year passes, valued at the price on the day the obligation falls due."
     ],
     [
       "Do I calculate on total weight or pure gold?",
-      ""
+      "Pure gold. Convert each karat group separately: 21-karat is 87.5 percent gold, 18-karat is 75 percent, and so on."
     ],
     [
       "What is the nisab for gold in grams?",
-      ""
+      "85 grams of pure gold, based on a mithqal of 4.25 grams multiplied by twenty dinars. The silver nisab is 595 grams."
     ],
     [
       "Should I add my cash to my gold?",
-      ""
+      "Yes. Gold, silver, cash and trade goods form one pool, and the nisab is tested against the total."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2025, June 19). The correct view is that the nisab of gold is 85 grams of 24-karat gold (Fatwa No. 514738). <a href='https://www.islamweb.net/ar/fatwa/514738/'>https://www.islamweb.net/ar/fatwa/514738/</a>",
-    "IslamWeb. (2012, February 26). How to calculate zakat on gold (Fatwa No. 174299). <a href='https://www.islamweb.net/ar/fatwa/174299/'>https://www.islamweb.net/ar/fatwa/174299/</a>",
-    "IslamWeb. (2003, December 22). The amount of nisab in gold and silver (Fatwa No. 41547). <a href='https://www.islamweb.net/ar/fatwa/41547/'>https://www.islamweb.net/ar/fatwa/41547/</a>"
   ],
   "cta": {
     "text": "Turn a surah you have memorized into a video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Start now"
   },
   "related": [
     "quran-audio-download-rights",
     "reciters-for-memorization"
+  ],
+  "refs": [
+    "IslamWeb. (2025, June 19). The correct view is that the nisab of gold is 85 grams of 24-karat gold (Fatwa No. 514738). <a href=\"https://www.islamweb.net/ar/fatwa/514738/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/514738/</a>",
+    "IslamWeb. (2012, February 26). How to calculate zakat on gold (Fatwa No. 174299). <a href=\"https://www.islamweb.net/ar/fatwa/174299/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/174299/</a>",
+    "IslamWeb. (2003, December 22). The amount of nisab in gold and silver (Fatwa No. 41547). <a href=\"https://www.islamweb.net/ar/fatwa/41547/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/41547/</a>"
   ]
 }

@@ -1,15 +1,15 @@
 {
   "slug": "islamic-inheritance-calculator-guide",
   "lang": "en",
-  "kicker": "Islamic Inheritance Calculation",
+  "kicker": "Inheritance",
   "title": "Islamic Inheritance Calculation: How the Method Works, and Why a Calculator Is Not Enough | Quran Reels",
   "h1": "Islamic inheritance calculation: how the method works, and why a calculator is not enough",
   "desc": "The order of rights before division, fixed shares versus residue, how al-awl and al-tasib work, the cases that must never be computed automatically, and what to bring to a scholar when the estate is complicated.",
   "kw": "islamic inheritance calculation, how to calculate inheritance in islam, al awl inheritance, asaba residue inheritance, inheritance shares fixed portion, islamic inheritance rules steps",
   "published": "2026-12-07T19:30:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Islamic Inheritance Calculation",
-  "cardNote": "The order of rights before division, fixed shares versus residue, how ",
+  "cardTitle": "Inheritance calculation",
+  "cardNote": "Method, not machine",
   "hero": {
     "src": "/img/articles/islamic-inheritance-calculator-guide.jpg",
     "og": "/img/articles/islamic-inheritance-calculator-guide-og.jpg",
@@ -47,11 +47,8 @@
       "x": "That order is why a calculation cannot begin with a list of names. If a deferred dowry is outstanding, it is a debt and comes before the will and before the division. A family that divides first and asks about debts afterwards has divided money that was not all theirs to divide."
     },
     {
-      "t": "p",
-      "x": "<i>The five rights attached to an estate, in the order the scholars set out.</i>"
-    },
-    {
       "t": "table",
+      "caption": "The five rights attached to an estate, in the order the scholars set out.",
       "head": [
         "Order",
         "What comes out",
@@ -142,20 +139,9 @@
       "x": "The linguistic root means increase: the shares increased beyond the base of the problem, and the effect is a proportional reduction in everyone's portion. The fatwa that explains this gives a worked case, and it is worth quoting exactly rather than paraphrasing, because the numbers are the point."
     },
     {
-      "t": "callout",
-      "title": "",
-      "x": "The base of this problem is twenty-four, and the shares of the heirs are twenty-seven. The method is that the base of the problem is raised to twenty-seven, and the estate is divided into twenty-seven shares: four shares for the father, four for the mother, four for each daughter, and three for the wife.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": ">"
-    },
-    {
-      "t": "callout",
-      "title": "",
-      "x": "— Fatwa No. 177043, IslamWeb",
-      "kind": "tip"
+      "t": "quote",
+      "text": "The base of this problem is twenty-four, and the shares of the heirs are twenty-seven. The method is that the base of the problem is raised to twenty-seven, and the estate is divided into twenty-seven shares: four shares for the father, four for the mother, four for each daughter, and three for the wife.",
+      "cite": "Fatwa No. 177043, IslamWeb"
     },
     {
       "t": "p",
@@ -278,7 +264,7 @@
       "x": "What to bring to a scholar"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "The date of death, because inheritance is fixed at that moment and not before or after.",
         "A complete list of relatives alive at that date, including those who died earlier and those born later, so nobody is counted in the wrong place.",
@@ -324,7 +310,7 @@
     },
     {
       "t": "p",
-      "x": "If you want to keep building a habit of learning, the hour after Fajr is the one most people can protect, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is a practical way to use it. If you are still settling your prayer schedule around study or work, <a href='/en/articles/prayer-times-calculation-guide/'>the guide to how prayer times are calculated</a> explains why two timetables differ. And if you are beginning at the beginning, <a href='/en/articles/memorize-quran-fast-guide/'>a realistic memorization routine</a> is a better first step than a long list of intentions."
+      "x": "If you want to keep building a habit of learning, the hour after Fajr is the one most people can protect, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is a practical way to use it. If you are still settling your prayer schedule around study or work, <a href=\"/en/articles/prayer-times-calculation-guide/\">the guide to how prayer times are calculated</a> explains why two timetables differ. And if you are beginning at the beginning, <a href=\"/en/articles/memorize-quran-fast-guide/\">a realistic memorization routine</a> is a better first step than a long list of intentions."
     },
     {
       "t": "p",
@@ -332,69 +318,49 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar or a recognised fatwa body. This article explains a method for general understanding and is not a fatwa, and the final calculation of any estate belongs with them.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "You can learn the method and follow the reasoning. The final calculation should be checked by a scholar or a recognised fatwa body, especially where a grandfather, siblings, a pregnancy, a missing heir or an undated will is involved."
-    },
-    {
-      "t": "p",
-      "x": "It is the proportional reduction applied when the fixed portions add up to more than the estate. The base of the problem is raised so the shares fit, and every heir's portion shrinks in the same proportion."
-    },
-    {
-      "t": "p",
-      "x": "It is inheriting without a stated portion, taking the remainder after the fixed shares. The asaba fall into three categories: by themselves, through another, and alongside another."
-    },
-    {
-      "t": "p",
-      "x": "No. She takes one eighth if the deceased has a descendant who inherits, and one quarter if there is no such descendant. Wives share in that portion."
-    },
-    {
-      "t": "p",
-      "x": "Because the estate is not all the heirs' property until preparation costs, debts and a valid will are settled. Dividing first can distribute money that belongs to a creditor."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar or a recognised fatwa body. This article explains a method for general understanding and is not a fatwa, and the final calculation of any estate belongs with them."
     }
   ],
   "faq": [
     [
       "Can I calculate my family's inheritance myself?",
-      ""
+      "You can learn the method and follow the reasoning. The final calculation should be checked by a scholar or a recognised fatwa body, especially where a grandfather, siblings, a pregnancy, a missing heir or an undated will is involved."
     ],
     [
       "What is al-awl in inheritance?",
-      ""
+      "It is the proportional reduction applied when the fixed portions add up to more than the estate. The base of the problem is raised so the shares fit, and every heir's portion shrinks in the same proportion."
     ],
     [
       "What is al-tasib?",
-      ""
+      "It is inheriting without a stated portion, taking the remainder after the fixed shares. The asaba fall into three categories: by themselves, through another, and alongside another."
     ],
     [
       "Does the wife always get one eighth?",
-      ""
+      "No. She takes one eighth if the deceased has a descendant who inherits, and one quarter if there is no such descendant. Wives share in that portion."
     ],
     [
       "Why does the order of rights matter before dividing?",
-      ""
+      "Because the estate is not all the heirs' property until preparation costs, debts and a valid will are settled. Dividing first can distribute money that belongs to a creditor."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2002). Five rights attached to the estate of the deceased (Fatwa No. 21998). <a href='https://www.islamweb.net/ar/fatwa/21998/'>https://www.islamweb.net/ar/fatwa/21998/</a>",
-    "IslamWeb. (2008). Matters that must precede dividing the estate among the heirs (Fatwa No. 110702). <a href='https://www.islamweb.net/ar/fatwa/110702/'>https://www.islamweb.net/ar/fatwa/110702/</a>",
-    "IslamWeb. (2010). How the remainder of the estate is divided after the fixed-share holders (Fatwa No. 140532). <a href='https://www.islamweb.net/ar/fatwa/140532/'>https://www.islamweb.net/ar/fatwa/140532/</a>",
-    "IslamWeb. (2012). The question of al-awl in inheritance (Fatwa No. 177043). <a href='https://www.islamweb.net/ar/fatwa/177043/'>https://www.islamweb.net/ar/fatwa/177043/</a>",
-    "IslamWeb. (2010). The asaba in inheritance (Fatwa No. 133406). <a href='https://www.islamweb.net/ar/fatwa/133406/'>https://www.islamweb.net/ar/fatwa/133406/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "prayer-times-calculation-guide",
     "quran-memorization-planner",
     "memorize-quran-fast-guide",
     "reciters-for-memorization"
+  ],
+  "refs": [
+    "IslamWeb. (2002). Five rights attached to the estate of the deceased (Fatwa No. 21998). <a href=\"https://www.islamweb.net/ar/fatwa/21998/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/21998/</a>",
+    "IslamWeb. (2008). Matters that must precede dividing the estate among the heirs (Fatwa No. 110702). <a href=\"https://www.islamweb.net/ar/fatwa/110702/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/110702/</a>",
+    "IslamWeb. (2010). How the remainder of the estate is divided after the fixed-share holders (Fatwa No. 140532). <a href=\"https://www.islamweb.net/ar/fatwa/140532/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/140532/</a>",
+    "IslamWeb. (2012). The question of al-awl in inheritance (Fatwa No. 177043). <a href=\"https://www.islamweb.net/ar/fatwa/177043/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/177043/</a>",
+    "IslamWeb. (2010). The asaba in inheritance (Fatwa No. 133406). <a href=\"https://www.islamweb.net/ar/fatwa/133406/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/133406/</a>"
   ]
 }

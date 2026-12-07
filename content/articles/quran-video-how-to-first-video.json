@@ -69,13 +69,13 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Trim on the pause, never mid-word</b> Set your in and out points where the reciter breathes. A cut in the middle of a word is audible even to a listener who does not speak Arabic, because the pitch falls off a cliff.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "Trim on the pause, never mid-word",
+      "x": "Set your in and out points where the reciter breathes. A cut in the middle of a word is audible even to a listener who does not speak Arabic, because the pitch falls off a cliff."
     },
     {
       "t": "p",
-      "x": "The licence question is not a formality here. Before you place a file, read what its publisher allows, because the three layers of text, recitation and recording are separate rights, as <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a> sets out. Two minutes now saves a deleted channel later."
+      "x": "The licence question is not a formality here. Before you place a file, read what its publisher allows, because the three layers of text, recitation and recording are separate rights, as <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a> sets out. Two minutes now saves a deleted channel later."
     },
     {
       "t": "h2",
@@ -84,10 +84,6 @@
     {
       "t": "p",
       "x": "Decide the shape before you touch the text. Vertical for short-form feeds, horizontal for long-form. Pick one now, because the text size that works vertically is unreadable horizontally, and resizing later means redoing the layout."
-    },
-    {
-      "t": "p",
-      "x": "<i>Text sizes assume one line of Arabic per screen. Two lines need a larger frame or a shorter passage.</i>"
     },
     {
       "t": "table",
@@ -116,7 +112,8 @@
           "48–64 px",
           "120 px sides"
         ]
-      ]
+      ],
+      "caption": "Text sizes assume one line of Arabic per screen. Two lines need a larger frame or a shorter passage."
     },
     {
       "t": "p",
@@ -132,7 +129,7 @@
     },
     {
       "t": "p",
-      "x": "If your tool makes every frame look the same as everyone else's, that is the point of a first video: speed over originality. Once you have published one, the phone editor route in <a href='/en/articles/quran-video-editing-capcut/'>editing on CapCut</a> gives you more control for the second."
+      "x": "If your tool makes every frame look the same as everyone else's, that is the point of a first video: speed over originality. Once you have published one, the phone editor route in <a href=\"/en/articles/quran-video-editing-capcut/\">editing on CapCut</a> gives you more control for the second."
     },
     {
       "t": "h2",
@@ -148,7 +145,7 @@
     },
     {
       "t": "p",
-      "x": "If the export panel offers presets, take the one that matches the platform and change only what you understand. A preset you have not read is a setting you cannot repeat, and the numbers behind the main platforms are covered in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
+      "x": "If the export panel offers presets, take the one that matches the platform and change only what you understand. A preset you have not read is a setting you cannot repeat, and the numbers behind the main platforms are covered in <a href=\"/en/articles/quran-video-export-specs/\">export settings that actually matter</a>."
     },
     {
       "t": "h2",
@@ -404,55 +401,35 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
       "x": "A fourth mistake belongs on the list: text that appears before the audio and leaves before the line is finished. It reads as a machine, and viewers notice it even when they cannot name it. Let the text follow the voice."
-    },
-    {
-      "t": "p",
-      "x": "20 to 40 seconds of recitation, roughly 15 to 25 words. Long enough to carry a complete meaning, short enough that you can finish the edit in one sitting."
-    },
-    {
-      "t": "p",
-      "x": "No, not without permission or a licence. Being publicly listenable is not permission to republish. Use your own recording, licensed audio, or audio you have written permission for, and keep the licence page saved."
-    },
-    {
-      "t": "p",
-      "x": "H.264 MP4, 1080 pixels on the short side, 30 fps, audio at 192 kbps or above. Skip 4K for a first upload."
-    },
-    {
-      "t": "p",
-      "x": "Usually the safe margins, not the font size. Platform captions and buttons cover the bottom of vertical video, so keep text 180 pixels clear of the top and bottom edges."
-    },
-    {
-      "t": "p",
-      "x": "No, and it is a bad idea. It competes with the recitation, and it also tends to trigger copyright claims on its own."
     }
   ],
   "faq": [
     [
       "How long should my first Quran video be?",
-      ""
+      "20 to 40 seconds of recitation, roughly 15 to 25 words. Long enough to carry a complete meaning, short enough that you can finish the edit in one sitting."
     ],
     [
       "Can I use a reciter's audio from YouTube?",
-      ""
+      "No, not without permission or a licence. Being publicly listenable is not permission to republish. Use your own recording, licensed audio, or audio you have written permission for, and keep the licence page saved."
     ],
     [
       "What export settings should I use?",
-      ""
+      "H.264 MP4, 1080 pixels on the short side, 30 fps, audio at 192 kbps or above. Skip 4K for a first upload."
     ],
     [
       "Why is my text unreadable on a phone?",
-      ""
+      "Usually the safe margins, not the font size. Platform captions and buttons cover the bottom of vertical video, so keep text 180 pixels clear of the top and bottom edges."
     ],
     [
       "Do I need music behind the recitation?",
-      ""
+      "No, and it is a bad idea. It competes with the recitation, and it also tends to trigger copyright claims on its own."
     ]
   ],
   "cta": {

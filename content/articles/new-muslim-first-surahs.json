@@ -1,15 +1,15 @@
 {
   "slug": "new-muslim-first-surahs",
   "lang": "en",
-  "kicker": "First Surahs for a New Muslim",
+  "kicker": "New Muslims",
   "title": "First Surahs for a New Muslim: What to Learn First, in What Order, and What to Do Until You Can | Quran Reels",
   "h1": "First surahs for a new Muslim: what to learn first, in what order, and what to do until you can",
   "desc": "The order a new Muslim should learn surahs in, why Al-Fatiha comes first, what the fatwas say to do when memorising is slow, and why transliteration is a bridge and not a substitute.",
   "kw": "first surahs for new muslim, new muslim learn quran, surah to memorize first, al fatiha for beginners, learn quran order, new shahada quran",
   "published": "2026-12-07T21:30:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "First Surahs for a New Muslim",
-  "cardNote": "The order a new Muslim should learn surahs in, why Al-Fatiha comes fir",
+  "cardTitle": "First surahs",
+  "cardNote": "Order and method",
   "hero": {
     "src": "/img/articles/new-muslim-first-surahs.jpg",
     "og": "/img/articles/new-muslim-first-surahs-og.jpg",
@@ -164,9 +164,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Madhhab note</b> The majority position, quoted in the fatwas above, is that the Quran may not be recited in another language in or outside the prayer, and that transliteration should not replace the Arabic. Some Hanafis permitted a small amount in writing. The practical difference is small: everyone agrees the Arabic must be learned for the prayer, and everyone agrees a translation may be read for understanding.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "Madhhab note",
+      "x": "The majority position, quoted in the fatwas above, is that the Quran may not be recited in another language in or outside the prayer, and that transliteration should not replace the Arabic. Some Hanafis permitted a small amount in writing. The practical difference is small: everyone agrees the Arabic must be learned for the prayer, and everyone agrees a translation may be read for understanding."
     },
     {
       "t": "h2",
@@ -193,7 +193,7 @@
       "x": "What follows is a schedule built from the order above. It assumes fifteen minutes a day and no prior Arabic. It is a plan, not a ruling, and it should bend around a teacher's advice."
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Week 1: Al-Fatiha only. Listen to one reciter, repeat verse by verse, and say it in every prayer even imperfectly. Meaning in English by the end of the week.",
         "Week 2: Al-Fatiha with fewer hesitations, plus Surah Al-Ikhlas. Two surahs, one of them already familiar from repetition.",
@@ -209,7 +209,7 @@
     },
     {
       "t": "p",
-      "x": "If the pace feels slow, the thing to add is not more surahs but more listening. Hearing a surah recited correctly for a week before attempting it cuts the learning time, and it builds the ear that tajweed later depends on. A <a href='/en/articles/memorize-quran-fast-guide/'>guide to memorising faster</a> covers that method in detail, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week planner</a> is useful once the first eight are in place."
+      "x": "If the pace feels slow, the thing to add is not more surahs but more listening. Hearing a surah recited correctly for a week before attempting it cuts the learning time, and it builds the ear that tajweed later depends on. A <a href=\"/en/articles/memorize-quran-fast-guide/\">guide to memorising faster</a> covers that method in detail, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week planner</a> is useful once the first eight are in place."
     },
     {
       "t": "h2",
@@ -253,7 +253,7 @@
     },
     {
       "t": "p",
-      "x": "Once eight surahs are usable, the next habit that keeps the reading moving is a daily portion of the whole book rather than more memorisation. How a thirty-day portion is built, and what to do when the middle of it collapses, is in <a href='/en/articles/quran-khatma-30-days/'>the thirty-day khatma plan</a>."
+      "x": "Once eight surahs are usable, the next habit that keeps the reading moving is a daily portion of the whole book rather than more memorisation. How a thirty-day portion is built, and what to do when the middle of it collapses, is in <a href=\"/en/articles/quran-khatma-30-days/\">the thirty-day khatma plan</a>."
     },
     {
       "t": "h2",
@@ -317,73 +317,53 @@
     },
     {
       "t": "p",
-      "x": "What is worth worrying about is consistency. Ten minutes every day for a year outperforms two hours on a Sunday, and the surahs learned slowly with the ear are the ones that stay. If you also want a night routine to pair with the morning, <a href='/en/articles/surah-mulk-before-sleep/'>the guide to reciting Surah Al-Mulk before sleep</a> starts with a short surah habit, and <a href='/en/articles/prayer-times-calculation-guide/'>how prayer times are calculated</a> helps a new Muslim know when the five prayers actually fall in a city with two timetables."
+      "x": "What is worth worrying about is consistency. Ten minutes every day for a year outperforms two hours on a Sunday, and the surahs learned slowly with the ear are the ones that stay. If you also want a night routine to pair with the morning, <a href=\"/en/articles/surah-mulk-before-sleep/\">the guide to reciting Surah Al-Mulk before sleep</a> starts with a short surah habit, and <a href=\"/en/articles/prayer-times-calculation-guide/\">how prayer times are calculated</a> helps a new Muslim know when the five prayers actually fall in a city with two timetables."
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "Al-Fatiha. A fatwa on what to teach a person who has just accepted Islam names memorising Al-Fatiha alongside learning the prayer and purification in practice."
-    },
-    {
-      "t": "p",
-      "x": "Al-Fatiha is the one required recitation. The short surahs after it are recommended additions, and most beginners add Al-Ikhlas, Al-Falaq, Al-Nas and Al-Kawthar first."
-    },
-    {
-      "t": "p",
-      "x": "A fatwa sets out a ladder: repeat one memorised verse seven times, or repeat what you have until it equals seven verses, or recite other Quran equal to it, or say the words of remembrance taught in the hadith."
-    },
-    {
-      "t": "p",
-      "x": "The majority hold that the Quran is not recited in other languages, and that writing it in foreign letters should not replace the Arabic. Transliteration and translation are tools for learning and understanding, not a form of prayer."
-    },
-    {
-      "t": "p",
-      "x": "No. The fatwas say the prayer is obligatory and may not be delayed for this reason: pray behind an imam who recites correctly if you can, and otherwise pray with what you are able."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "Which surah should a new Muslim learn first?",
-      ""
+      "Al-Fatiha. A fatwa on what to teach a person who has just accepted Islam names memorising Al-Fatiha alongside learning the prayer and purification in practice."
     ],
     [
       "How many surahs do I need for prayer?",
-      ""
+      "Al-Fatiha is the one required recitation. The short surahs after it are recommended additions, and most beginners add Al-Ikhlas, Al-Falaq, Al-Nas and Al-Kawthar first."
     ],
     [
       "What if I cannot memorise Al-Fatiha yet?",
-      ""
+      "A fatwa sets out a ladder: repeat one memorised verse seven times, or repeat what you have until it equals seven verses, or recite other Quran equal to it, or say the words of remembrance taught in the hadith."
     ],
     [
       "Is it allowed to read the surah in English letters while learning?",
-      ""
+      "The majority hold that the Quran is not recited in other languages, and that writing it in foreign letters should not replace the Arabic. Transliteration and translation are tools for learning and understanding, not a form of prayer."
     ],
     [
       "Should I delay praying until I have memorised?",
-      ""
+      "No. The fatwas say the prayer is obligatory and may not be delayed for this reason: pray behind an imam who recites correctly if you can, and otherwise pray with what you are able."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (2005). The most important things to teach one who has entered Islam (Fatwa No. 63889). <a href='https://www.islamweb.net/ar/fatwa/63889/'>https://www.islamweb.net/ar/fatwa/63889/</a>",
-    "IslamWeb. (2007). What is taught to new converts (Fatwa No. 95461). <a href='https://www.islamweb.net/ar/fatwa/95461/'>https://www.islamweb.net/ar/fatwa/95461/</a>",
-    "IslamWeb. (2008). What is required of one unable to memorise Al-Fatiha (Fatwa No. 114239). <a href='https://www.islamweb.net/ar/fatwa/114239/'>https://www.islamweb.net/ar/fatwa/114239/</a>",
-    "IslamWeb. (2008). The ruling on reciting the Quran in a language other than Arabic (Fatwa No. 111542). <a href='https://www.islamweb.net/ar/fatwa/111542/'>https://www.islamweb.net/ar/fatwa/111542/</a>",
-    "IslamWeb. (2016). The ruling on reciting the Quran and adhkar in foreign letters (Fatwa No. 333079). <a href='https://www.islamweb.net/ar/fatwa/333079/'>https://www.islamweb.net/ar/fatwa/333079/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "quran-memorization-planner",
     "memorize-quran-fast-guide",
     "surah-mulk-before-sleep",
     "prayer-times-calculation-guide"
+  ],
+  "refs": [
+    "IslamWeb. (2005). The most important things to teach one who has entered Islam (Fatwa No. 63889). <a href=\"https://www.islamweb.net/ar/fatwa/63889/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/63889/</a>",
+    "IslamWeb. (2007). What is taught to new converts (Fatwa No. 95461). <a href=\"https://www.islamweb.net/ar/fatwa/95461/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/95461/</a>",
+    "IslamWeb. (2008). What is required of one unable to memorise Al-Fatiha (Fatwa No. 114239). <a href=\"https://www.islamweb.net/ar/fatwa/114239/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/114239/</a>",
+    "IslamWeb. (2008). The ruling on reciting the Quran in a language other than Arabic (Fatwa No. 111542). <a href=\"https://www.islamweb.net/ar/fatwa/111542/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/111542/</a>",
+    "IslamWeb. (2016). The ruling on reciting the Quran and adhkar in foreign letters (Fatwa No. 333079). <a href=\"https://www.islamweb.net/ar/fatwa/333079/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/333079/</a>"
   ]
 }

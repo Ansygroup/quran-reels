@@ -35,10 +35,6 @@
       "x": "People describe resolution by the number they see in the menu, which is usually the long side. What matters for text sharpness is the short side, because that is where a line of text has the fewest pixels to work with."
     },
     {
-      "t": "p",
-      "x": "<i>Keep the short side at 1080 or above whenever text is on screen.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "Frame",
@@ -77,7 +73,8 @@
           "3840",
           "Unnecessary for a first series"
         ]
-      ]
+      ],
+      "caption": "Keep the short side at 1080 or above whenever text is on screen."
     },
     {
       "t": "p",
@@ -94,10 +91,6 @@
     {
       "t": "p",
       "x": "This is where most Quran videos fail. A default preset often targets a bitrate that is fine for talking heads and too low for dense text. Raise it until the text stops shimmering, then stop."
-    },
-    {
-      "t": "p",
-      "x": "<i>Two-pass encoding at a target bitrate gives more predictable results than a quality slider.</i>"
     },
     {
       "t": "table",
@@ -127,7 +120,8 @@
           "4–6 Mbps",
           "Text is the reason for the high numbers above"
         ]
-      ]
+      ],
+      "caption": "Two-pass encoding at a target bitrate gives more predictable results than a quality slider."
     },
     {
       "t": "p",
@@ -172,13 +166,13 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The phone test</b> Play the export on a phone speaker at 40 percent volume. If the words are still distinguishable, the audio survives real viewing conditions. Laptop speakers flatter everything.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The phone test",
+      "x": "Play the export on a phone speaker at 40 percent volume. If the words are still distinguishable, the audio survives real viewing conditions. Laptop speakers flatter everything."
     },
     {
       "t": "p",
-      "x": "Viewers forgive a slightly soft picture and do not forgive a recitation that sounds thin or clipped. Check the audio on a phone speaker, not on headphones, because most of your audience will hear it that way. The editing side of this is covered in <a href='/en/articles/quran-video-editing-capcut/'>editing on CapCut</a>."
+      "x": "Viewers forgive a slightly soft picture and do not forgive a recitation that sounds thin or clipped. Check the audio on a phone speaker, not on headphones, because most of your audience will hear it that way. The editing side of this is covered in <a href=\"/en/articles/quran-video-editing-capcut/\">editing on CapCut</a>."
     },
     {
       "t": "h2",
@@ -394,7 +388,7 @@
     },
     {
       "t": "p",
-      "x": "And one refusal has nothing to do with settings: a rights claim on the audio. If the file is rejected for a claim rather than a format, re-exporting will not help, and the answer is a recording you are allowed to publish. The three layers of that question are set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+      "x": "And one refusal has nothing to do with settings: a rights claim on the audio. If the file is rejected for a claim rather than a format, re-exporting will not help, and the answer is a recording you are allowed to publish. The three layers of that question are set out in <a href=\"/en/articles/quran-copyright-explained/\">Quran copyright explained</a>."
     },
     {
       "t": "h2",
@@ -413,7 +407,7 @@
       "x": "A checklist you can reuse"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Short side at 1080, frame rate 30, constant.",
         "Bitrate at 10 Mbps for static text, 16 for moving footage.",
@@ -445,55 +439,35 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
-      "x": "If you are making your first video and this list feels long, start with the three that matter most: the text readable on a phone, the audio clean on a speaker, and the file plays to the end. The rest can wait for video two, as <a href='/en/articles/quran-video-how-to-first-video/'>the ninety-minute first video</a> sets out."
-    },
-    {
-      "t": "p",
-      "x": "Almost always bitrate. Text has sharp edges that a low bitrate cannot preserve. Raise the target bitrate to 10 Mbps or more for static text and check the smallest diacritic at 100 percent zoom."
-    },
-    {
-      "t": "p",
-      "x": "No. Platforms re-encode and often serve a lower resolution to mobile viewers. A clean 1080 file at a good bitrate looks better than a 4K file at a low one."
-    },
-    {
-      "t": "p",
-      "x": "30 fps, constant. Sixty doubles the data for no visible gain with mostly static content, and variable frame rate causes audio drift."
-    },
-    {
-      "t": "p",
-      "x": "AAC at 192 kbps or higher at 48 kHz, with peaks around −1 dB so platform processing does not clip the recitation."
-    },
-    {
-      "t": "p",
-      "x": "H.264 in MP4 is the safest choice. H.265 is smaller but slower and less reliably supported by older upload pipelines."
+      "x": "If you are making your first video and this list feels long, start with the three that matter most: the text readable on a phone, the audio clean on a speaker, and the file plays to the end. The rest can wait for video two, as <a href=\"/en/articles/quran-video-how-to-first-video/\">the ninety-minute first video</a> sets out."
     }
   ],
   "faq": [
     [
       "Why does my Arabic text blur after uploading?",
-      ""
+      "Almost always bitrate. Text has sharp edges that a low bitrate cannot preserve. Raise the target bitrate to 10 Mbps or more for static text and check the smallest diacritic at 100 percent zoom."
     ],
     [
       "Should I export Quran videos in 4K?",
-      ""
+      "No. Platforms re-encode and often serve a lower resolution to mobile viewers. A clean 1080 file at a good bitrate looks better than a 4K file at a low one."
     ],
     [
       "What frame rate is best?",
-      ""
+      "30 fps, constant. Sixty doubles the data for no visible gain with mostly static content, and variable frame rate causes audio drift."
     ],
     [
       "What audio bitrate should I use?",
-      ""
+      "AAC at 192 kbps or higher at 48 kHz, with peaks around −1 dB so platform processing does not clip the recitation."
     ],
     [
       "Does the file format matter?",
-      ""
+      "H.264 in MP4 is the safest choice. H.265 is smaller but slower and less reliably supported by older upload pipelines."
     ]
   ],
   "cta": {

@@ -1,15 +1,15 @@
 {
   "slug": "witr-prayer-guide",
   "lang": "en",
-  "kicker": "Witr Prayer",
+  "kicker": "Prayer",
   "title": "Witr Prayer: Its Time, Its Forms, and How Many Rak'ahs | Quran Reels",
   "h1": "Witr prayer: its time, its forms, and how many rak'ahs",
   "desc": "When witr begins and ends, the minimum and maximum number of rak'ahs, the forms the schools differ on, whether to pray it early or late, what to do if you prayed it and then woke for tahajjud, and the qunut question.",
   "kw": "witr prayer, how many rakat witr, witr time, witr after isha, qunut in witr, witr prayer guide, praying witr late",
   "published": "2026-12-07T20:00:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "Witr Prayer",
-  "cardNote": "When witr begins and ends, the minimum and maximum number of rak'ahs, ",
+  "cardTitle": "Witr prayer",
+  "cardNote": "Time, forms, rak'ahs",
   "hero": {
     "src": "/img/articles/witr-prayer-guide.jpg",
     "og": "/img/articles/witr-prayer-guide-og.jpg",
@@ -60,7 +60,7 @@
     },
     {
       "t": "p",
-      "x": "If you are unsure when dawn begins in your city, that is a prayer-time question rather than a witr question, and <a href='/en/articles/prayer-times-calculation-guide/'>the guide to how prayer times are calculated</a> explains why two apps can give you Fajr a quarter of an hour apart."
+      "x": "If you are unsure when dawn begins in your city, that is a prayer-time question rather than a witr question, and <a href=\"/en/articles/prayer-times-calculation-guide/\">the guide to how prayer times are calculated</a> explains why two apps can give you Fajr a quarter of an hour apart."
     },
     {
       "t": "p",
@@ -192,7 +192,7 @@
       "x": "A practical routine that survives a tired night"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Decide before Isha whether you are an early witr person or a late one, honestly, based on the last month rather than on hope.",
         "If early: pray the two rak'ahs after Isha, then one rak'ah, and finish.",
@@ -210,7 +210,7 @@
     },
     {
       "t": "p",
-      "x": "The same logic applies to the other end of the day: a short set attached to an anchor that already exists survives a bad week, and a long one does not. The morning set, its window and its five core items are in <a href='/en/articles/morning-adhkar-english/'>the morning adhkar guide</a>."
+      "x": "The same logic applies to the other end of the day: a short set attached to an anchor that already exists survives a bad week, and a long one does not. The morning set, its window and its five core items are in <a href=\"/en/articles/morning-adhkar-english/\">the morning adhkar guide</a>."
     },
     {
       "t": "h2",
@@ -274,7 +274,7 @@
     },
     {
       "t": "p",
-      "x": "That is also why it pairs well with memorization. The last third of the night and the hour after Fajr are the two windows most people can protect, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is one way to put the second one to use. If you are choosing what to listen to while you review, the notes on <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> apply to listening as much as to memorizing. And if you would rather build a routine around a single short surah, <a href='/en/articles/memorize-quran-fast-guide/'>a realistic memorization routine</a> starts smaller than most people expect."
+      "x": "That is also why it pairs well with memorization. The last third of the night and the hour after Fajr are the two windows most people can protect, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is one way to put the second one to use. If you are choosing what to listen to while you review, the notes on <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> apply to listening as much as to memorizing. And if you would rather build a routine around a single short surah, <a href=\"/en/articles/memorize-quran-fast-guide/\">a realistic memorization routine</a> starts smaller than most people expect."
     },
     {
       "t": "h2",
@@ -306,68 +306,48 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
-    },
-    {
-      "t": "p",
-      "x": "One rak'ah, according to the correct view among the scholars, and the minimum of completeness is three. Praying three is better, to leave the disagreement of those who said the minimum is three."
-    },
-    {
-      "t": "p",
-      "x": "It begins when the Isha prayer is completed and ends at the break of dawn."
-    },
-    {
-      "t": "p",
-      "x": "Late is better for the person who is confident he will wake, and early is better for the person who fears he will not. The hadith of Jabir states exactly this criterion."
-    },
-    {
-      "t": "p",
-      "x": "No. You may pray tahajjud, and you do not repeat witr. This is the well-known position and that of the majority. Another view is to pray one rak'ah to break the earlier witr, then pray witr at the end."
-    },
-    {
-      "t": "p",
-      "x": "No. The scholars have three positions, and Ibn Taymiyyah's conclusion as quoted is that it is a permitted supplication: whoever wishes may do it and whoever wishes may leave it."
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     }
   ],
   "faq": [
     [
       "What is the minimum number of rak'ahs for witr?",
-      ""
+      "One rak'ah, according to the correct view among the scholars, and the minimum of completeness is three. Praying three is better, to leave the disagreement of those who said the minimum is three."
     ],
     [
       "When does witr time begin and end?",
-      ""
+      "It begins when the Isha prayer is completed and ends at the break of dawn."
     ],
     [
       "Is it better to pray witr early or late?",
-      ""
+      "Late is better for the person who is confident he will wake, and early is better for the person who fears he will not. The hadith of Jabir states exactly this criterion."
     ],
     [
       "I prayed witr and then woke up. Do I pray it again?",
-      ""
+      "No. You may pray tahajjud, and you do not repeat witr. This is the well-known position and that of the majority. Another view is to pray one rak'ah to break the earlier witr, then pray witr at the end."
     ],
     [
       "Is qunut in witr required?",
-      ""
+      "No. The scholars have three positions, and Ibn Taymiyyah's conclusion as quoted is that it is a permitted supplication: whoever wishes may do it and whoever wishes may leave it."
     ]
-  ],
-  "refs": [
-    "IslamWeb. (n.d.). How to pray witr (Fatwa No. 1313). <a href='https://www.islamweb.net/ar/fatwa/1313/'>https://www.islamweb.net/ar/fatwa/1313/</a>",
-    "IslamWeb. (n.d.). The least and the most of witr (Fatwa No. 22091). <a href='https://www.islamweb.net/ar/fatwa/22091/'>https://www.islamweb.net/ar/fatwa/22091/</a>",
-    "IslamWeb. (2001). You may pray witr at the beginning of the night, and delaying it is better (Fatwa No. 2165). <a href='https://www.islamweb.net/ar/fatwa/2165/'>https://www.islamweb.net/ar/fatwa/2165/</a>",
-    "IslamWeb. (n.d.). The positions of the scholars on qunut in witr (Fatwa No. 329758). <a href='https://www.islamweb.net/ar/fatwa/329758/'>https://www.islamweb.net/ar/fatwa/329758/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "prayer-times-calculation-guide",
     "quran-memorization-planner",
     "reciters-for-memorization",
     "memorize-quran-fast-guide"
+  ],
+  "refs": [
+    "IslamWeb. (n.d.). How to pray witr (Fatwa No. 1313). <a href=\"https://www.islamweb.net/ar/fatwa/1313/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/1313/</a>",
+    "IslamWeb. (n.d.). The least and the most of witr (Fatwa No. 22091). <a href=\"https://www.islamweb.net/ar/fatwa/22091/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/22091/</a>",
+    "IslamWeb. (2001). You may pray witr at the beginning of the night, and delaying it is better (Fatwa No. 2165). <a href=\"https://www.islamweb.net/ar/fatwa/2165/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/2165/</a>",
+    "IslamWeb. (n.d.). The positions of the scholars on qunut in witr (Fatwa No. 329758). <a href=\"https://www.islamweb.net/ar/fatwa/329758/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/329758/</a>"
   ]
 }

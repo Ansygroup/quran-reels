@@ -31,10 +31,6 @@
       "x": "Three layers, three different answers"
     },
     {
-      "t": "p",
-      "x": "<i>Most disputes are about the third row, argued with language from the first.</i>"
-    },
-    {
       "t": "table",
       "head": [
         "Layer",
@@ -62,7 +58,8 @@
           "Its translator or publisher",
           "Separate rights; check the publisher's terms"
         ]
-      ]
+      ],
+      "caption": "Most disputes are about the third row, argued with language from the first."
     },
     {
       "t": "p",
@@ -86,9 +83,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>The one-line version</b> Listening is not owning. Permission to hear a file is not permission to republish it, and the sharia reasoning and the licence both point the same way.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "The one-line version",
+      "x": "Listening is not owning. Permission to hear a file is not permission to republish it, and the sharia reasoning and the licence both point the same way."
     },
     {
       "t": "p",
@@ -141,7 +138,7 @@
       "x": "Practical decisions for a channel"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Decide the source of every audio track before you edit, not after.",
         "Save the licence page or the written permission next to the project file.",
@@ -160,7 +157,7 @@
     },
     {
       "t": "p",
-      "x": "Batch tools raise the same question at a different scale: a generator that pulls assets automatically can repeat one licence mistake across fifty videos before anyone notices. The settings that keep a batch defensible are in <a href='/en/articles/quran-reels-generator-guide/'>the generator guide</a>."
+      "x": "Batch tools raise the same question at a different scale: a generator that pulls assets automatically can repeat one licence mistake across fifty videos before anyone notices. The settings that keep a batch defensible are in <a href=\"/en/articles/quran-reels-generator-guide/\">the generator guide</a>."
     },
     {
       "t": "h2",
@@ -280,7 +277,7 @@
     },
     {
       "t": "p",
-      "x": "For Quran videos the simplest position is also the best one: no background audio under the recitation. It removes a whole category of claims, and it usually sounds better, as the section on mixing in <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a> explains."
+      "x": "For Quran videos the simplest position is also the best one: no background audio under the recitation. It removes a whole category of claims, and it usually sounds better, as the section on mixing in <a href=\"/en/articles/quran-video-editing-capcut/\">editing on a phone</a> explains."
     },
     {
       "t": "h2",
@@ -388,9 +385,9 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "About this article",
+      "x": "Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust."
     },
     {
       "t": "p",
@@ -398,49 +395,29 @@
     },
     {
       "t": "p",
-      "x": "If you want the practical side of sourcing and downloading, the steps are always the same: find the licence, save the link, keep a copy. The cost of free tools, including what their libraries allow, is covered in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs you</a>."
-    },
-    {
-      "t": "p",
-      "x": "The revealed text is not owned by anyone. A reciter's performance and the specific recording are separate, and those are where rights exist."
-    },
-    {
-      "t": "p",
-      "x": "No. Public availability is not a licence. You need your own recording, a licence that permits your use, or written permission."
-    },
-    {
-      "t": "p",
-      "x": "Dar al-Ifta's 1984 fatwa on authors' rights holds that a creator's right is protected and that using a work without permission is not permitted. It concerns books, but the principle is about effort and property, not about the medium."
-    },
-    {
-      "t": "p",
-      "x": "Credit satisfies attribution requirements in some licences and does nothing for licences that forbid reuse. It is necessary in most cases and sufficient in none by itself."
-    },
-    {
-      "t": "p",
-      "x": "Yes. A translation is a separate creative work with its own translator and publisher, so check their terms independently of the Arabic text."
+      "x": "If you want the practical side of sourcing and downloading, the steps are always the same: find the licence, save the link, keep a copy. The cost of free tools, including what their libraries allow, is covered in <a href=\"/en/articles/quran-video-maker-free-guide/\">what free actually costs you</a>."
     }
   ],
   "faq": [
     [
       "Is the Quran copyrighted?",
-      ""
+      "The revealed text is not owned by anyone. A reciter's performance and the specific recording are separate, and those are where rights exist."
     ],
     [
       "Can I use any recitation I find online?",
-      ""
+      "No. Public availability is not a licence. You need your own recording, a licence that permits your use, or written permission."
     ],
     [
       "Does Islamic law recognise copyright?",
-      ""
+      "Dar al-Ifta's 1984 fatwa on authors' rights holds that a creator's right is protected and that using a work without permission is not permitted. It concerns books, but the principle is about effort and property, not about the medium."
     ],
     [
       "What if I credit the reciter?",
-      ""
+      "Credit satisfies attribution requirements in some licences and does nothing for licences that forbid reuse. It is necessary in most cases and sufficient in none by itself."
     ],
     [
       "Do translations have separate rights?",
-      ""
+      "Yes. A translation is a separate creative work with its own translator and publisher, so check their terms independently of the Arabic text."
     ]
   ],
   "cta": {

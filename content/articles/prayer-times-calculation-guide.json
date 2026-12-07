@@ -1,15 +1,15 @@
 {
   "slug": "prayer-times-calculation-guide",
   "lang": "en",
-  "kicker": "How Prayer Times Are Calculated",
+  "kicker": "Prayer times",
   "title": "How Prayer Times Are Calculated: Angles, Methods, and Why Two Apps Disagree | Quran Reels",
   "h1": "How prayer times are calculated: angles, methods, and why two apps disagree",
   "desc": "What a prayer-time app actually computes, why the Muslim World League uses 18 degrees and ISNA uses 15, how the Asr shadow factor differs between schools, what happens where twilight never ends, and how to check your own timetable in five minutes.",
   "kw": "prayer time calculation, fajr angle 18 degrees, isha angle calculation, asr shadow factor, prayer times high latitude, calculation method MWL ISNA, why prayer times differ",
   "published": "2026-12-07T18:20:00+02:00",
   "publishedHuman": "December 7, 2026",
-  "cardTitle": "How Prayer Times Are Calculated",
-  "cardNote": "What a prayer-time app actually computes, why the Muslim World League ",
+  "cardTitle": "Prayer time calculation",
+  "cardNote": "Angles, methods, differences",
   "hero": {
     "src": "/img/articles/prayer-times-calculation-guide.jpg",
     "og": "/img/articles/prayer-times-calculation-guide-og.jpg",
@@ -87,11 +87,8 @@
       "x": "Here are the published parameters, taken from the AlAdhan methods endpoint, which lists the angle each authority specifies. These are the numbers behind the method names you see in an app's settings."
     },
     {
-      "t": "p",
-      "x": "<i>Published parameters for common calculation methods, from the AlAdhan methods endpoint.</i>"
-    },
-    {
       "t": "table",
+      "caption": "Published parameters for common calculation methods, from the AlAdhan methods endpoint.",
       "head": [
         "Method",
         "Fajr",
@@ -301,7 +298,7 @@
       "x": "Checking your own timetable in five minutes"
     },
     {
-      "t": "ol",
+      "t": "steps",
       "items": [
         "Open the app settings and find the named calculation method. If there is no named method, treat the app as a rough aid only.",
         "Confirm the city and coordinates. Type the city by name rather than trusting automatic location.",
@@ -339,7 +336,7 @@
     },
     {
       "t": "p",
-      "x": "The failure pattern is the same wherever a tool does the arithmetic: the output looks precise, so nobody checks the input. That is why the inheritance guides insist that a calculated share is a starting point and not a ruling, as in <a href='/en/articles/islamic-inheritance-calculator-guide/'>the inheritance calculator walkthrough</a>."
+      "x": "The failure pattern is the same wherever a tool does the arithmetic: the output looks precise, so nobody checks the input. That is why the inheritance guides insist that a calculated share is a starting point and not a ruling, as in <a href=\"/en/articles/islamic-inheritance-calculator-guide/\">the inheritance calculator walkthrough</a>."
     },
     {
       "t": "h2",
@@ -355,7 +352,7 @@
     },
     {
       "t": "p",
-      "x": "If you are building a habit around the prayer times, the hour after Fajr is the one most worth protecting, and a <a href='/en/articles/quran-memorization-planner/'>week-by-week memorization planner</a> is a practical way to put that hour to work. If you listen to a reciter on the way to work, the notes on <a href='/en/articles/reciters-for-memorization/'>choosing a reciter for memorization</a> apply to listening as much as to memorizing. And if you want to turn a quiet stretch after Isha into something published, the <a href='/en/quran-video-maker/'>Quran video maker</a> starts from a single page of text."
+      "x": "If you are building a habit around the prayer times, the hour after Fajr is the one most worth protecting, and a <a href=\"/en/articles/quran-memorization-planner/\">week-by-week memorization planner</a> is a practical way to put that hour to work. If you listen to a reciter on the way to work, the notes on <a href=\"/en/articles/reciters-for-memorization/\">choosing a reciter for memorization</a> apply to listening as much as to memorizing. And if you want to turn a quiet stretch after Isha into something published, the <a href=\"/en/quran-video-maker/\">Quran video maker</a> starts from a single page of text."
     },
     {
       "t": "p",
@@ -367,75 +364,55 @@
     },
     {
       "t": "callout",
-      "title": "",
-      "x": "<b>Note</b> Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa.",
-      "kind": "tip"
+      "kind": "tip",
+      "title": "Note",
+      "x": "Quran Reels collects and organises this material and shows its sources. Rulings belong to scholars: for your own case, ask a trusted scholar. This article is for general understanding, not a fatwa."
     },
     {
       "t": "p",
-      "x": "Two other tools in the same family deserve the same suspicion. The compass that points to the qibla has its own accuracy limits on a phone, set out in <a href='/en/articles/qibla-compass-accuracy/'>the qibla compass guide</a>, and the window you are aiming at when you pray at dawn is described in <a href='/en/articles/morning-adhkar-english/'>the morning adhkar guide</a>."
-    },
-    {
-      "t": "p",
-      "x": "Most often because they use different twilight angles. The Muslim World League uses 18 degrees and ISNA uses 15, and a larger angle means a darker sky, so the Fajr is earlier. A difference of ten to twenty minutes is usually a method difference, not an error."
-    },
-    {
-      "t": "p",
-      "x": "Use the method of the authority closest to where you live, because its angles were computed for that latitude and convention. Where a local mosque issues a timetable from trustworthy scholars, that takes precedence."
-    },
-    {
-      "t": "p",
-      "x": "Because of the shadow factor. The majority of jurists use a shadow equal to the object's height; the well-known Hanafi position uses twice the height. Both exclude the noon shadow."
-    },
-    {
-      "t": "p",
-      "x": "Estimate Isha by reference to the nearest city where the twilight does disappear, as the fatwa states. Hardship alone does not license moving the prayer where the twilight does disappear."
-    },
-    {
-      "t": "p",
-      "x": "If you relied on a timetable adopted by trustworthy scholars, or made a genuine effort with the means available, the difference does not invalidate the prayer. If you neglected an available means of checking, that is a different case and worth asking a scholar about."
+      "x": "Two other tools in the same family deserve the same suspicion. The compass that points to the qibla has its own accuracy limits on a phone, set out in <a href=\"/en/articles/qibla-compass-accuracy/\">the qibla compass guide</a>, and the window you are aiming at when you pray at dawn is described in <a href=\"/en/articles/morning-adhkar-english/\">the morning adhkar guide</a>."
     }
   ],
   "faq": [
     [
       "Why do two prayer apps show different Fajr times for the same city?",
-      ""
+      "Most often because they use different twilight angles. The Muslim World League uses 18 degrees and ISNA uses 15, and a larger angle means a darker sky, so the Fajr is earlier. A difference of ten to twenty minutes is usually a method difference, not an error."
     ],
     [
       "Which calculation method should I use?",
-      ""
+      "Use the method of the authority closest to where you live, because its angles were computed for that latitude and convention. Where a local mosque issues a timetable from trustworthy scholars, that takes precedence."
     ],
     [
       "Why is Asr sometimes an hour later in one timetable?",
-      ""
+      "Because of the shadow factor. The majority of jurists use a shadow equal to the object's height; the well-known Hanafi position uses twice the height. Both exclude the noon shadow."
     ],
     [
       "What do I do where the twilight never disappears in summer?",
-      ""
+      "Estimate Isha by reference to the nearest city where the twilight does disappear, as the fatwa states. Hardship alone does not license moving the prayer where the twilight does disappear."
     ],
     [
       "Do I have to repeat prayers offered on a wrong timetable?",
-      ""
+      "If you relied on a timetable adopted by trustworthy scholars, or made a genuine effort with the means available, the difference does not invalidate the prayer. If you neglected an available means of checking, that is a different case and worth asking a scholar about."
     ]
-  ],
-  "refs": [
-    "AlAdhan. (n.d.). Prayer time calculation methods. <a href='https://aladhan.com/calculation-methods'>https://aladhan.com/calculation-methods</a>",
-    "AlAdhan. (n.d.). Methods endpoint (published calculation parameters). <a href='https://api.aladhan.com/v1/methods'>https://api.aladhan.com/v1/methods</a>",
-    "Hamid, Z. (n.d.). Prayer times calculation. Pray Times. <a href='http://praytimes.org/calculation'>http://praytimes.org/calculation</a>",
-    "IslamWeb. (2004). The difference in timetables regarding prayer times (Fatwa No. 54171). <a href='https://www.islamweb.net/ar/fatwa/54171/'>https://www.islamweb.net/ar/fatwa/54171/</a>",
-    "IslamWeb. (2009). Ruling on praying Asr when the shadow of a thing equals its length (Fatwa No. 117832). <a href='https://www.islamweb.net/ar/fatwa/117832/'>https://www.islamweb.net/ar/fatwa/117832/</a>",
-    "IslamWeb. (2004). Praying Isha early in lands where twilight disappears late (Fatwa No. 50117). <a href='https://www.islamweb.net/ar/fatwa/50117/'>https://www.islamweb.net/ar/fatwa/50117/</a>",
-    "IslamWeb. (2014). A resident outside his country and how to know prayer times (Fatwa No. 275260). <a href='https://www.islamweb.net/ar/fatwa/275260/'>https://www.islamweb.net/ar/fatwa/275260/</a>"
   ],
   "cta": {
     "text": "Turn a page of Quran into a calm video",
     "href": "/en/quran-video-maker/",
-    "label": "Open the maker"
+    "label": "Open the video maker"
   },
   "related": [
     "quran-memorization-planner",
     "memorize-quran-fast-guide",
     "reciters-for-memorization",
     "quran-video-maker-free-guide"
+  ],
+  "refs": [
+    "AlAdhan. (n.d.). Prayer time calculation methods. <a href=\"https://aladhan.com/calculation-methods\" target=\"_blank\" rel=\"noopener\">https://aladhan.com/calculation-methods</a>",
+    "AlAdhan. (n.d.). Methods endpoint (published calculation parameters). <a href=\"https://api.aladhan.com/v1/methods\" target=\"_blank\" rel=\"noopener\">https://api.aladhan.com/v1/methods</a>",
+    "Hamid, Z. (n.d.). Prayer times calculation. Pray Times. <a href=\"http://praytimes.org/calculation\" target=\"_blank\" rel=\"noopener\">http://praytimes.org/calculation</a>",
+    "IslamWeb. (2004). The difference in timetables regarding prayer times (Fatwa No. 54171). <a href=\"https://www.islamweb.net/ar/fatwa/54171/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/54171/</a>",
+    "IslamWeb. (2009). Ruling on praying Asr when the shadow of a thing equals its length (Fatwa No. 117832). <a href=\"https://www.islamweb.net/ar/fatwa/117832/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/117832/</a>",
+    "IslamWeb. (2004). Praying Isha early in lands where twilight disappears late (Fatwa No. 50117). <a href=\"https://www.islamweb.net/ar/fatwa/50117/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/50117/</a>",
+    "IslamWeb. (2014). A resident outside his country and how to know prayer times (Fatwa No. 275260). <a href=\"https://www.islamweb.net/ar/fatwa/275260/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/275260/</a>"
   ]
 }
