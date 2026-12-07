@@ -131,6 +131,9 @@ function page(a, all) {
   const readMin = Math.max(3, Math.round(wc / (lang === "en" ? 220 : 190)));
   const img = a.hero.src;
   const ogImg = a.hero.og || img;
+  /* أبعاد الهيرو الحقيقية: مش كل صورة مربعة، والقص على ١:١ كان بيقطع الصور العريضة */
+  const dims = imgDims(path.join(PUBLIC, img));
+  const heroW = dims ? dims[0] : 1200, heroH = dims ? dims[1] : 1200;
   const tocHtml = toc.length >= 3
     ? '<nav class="ed-toc" aria-label="' + t.toc + '"><h2>' + t.toc + "</h2><ol>" + toc.map(([id, x]) => '<li><a href="#' + id + '">' + x + "</a></li>").join("") + "</ol></nav>"
     : "";
@@ -189,12 +192,28 @@ function page(a, all) {
     '<h1 class="ed-h1">' + a.h1 + "</h1>" +
     '<p class="ed-dek">' + a.dek + "</p>" +
     '<div class="ed-meta">' + metaLine + "</div></header>" +
-    '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="1200" height="1200" fetchpriority="high" decoding="async">' +
+    '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="' + heroW + '" height="' + heroH + '" style="aspect-ratio:' + heroW + '/' + heroH + '" fetchpriority="high" decoding="async">' +
     (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
     tocHtml +
     '<article class="ed-body">' + html + "</article>" +
     faqHtml + ctaHtml + refsHtml + relHtml +
     "</div></main>" + footer(lang) + "\n</body>\n</html>\n";
+}
+
+/* أبعاد صورة JPEG/PNG بالبايتات، عشان نكتب width/height وaspect-ratio الصح */
+function imgDims(file) {
+  try {
+    const d = fs.readFileSync(file);
+    if (d[0] === 0x89 && d[1] === 0x50) return [d.readUInt32BE(16), d.readUInt32BE(20)];
+    let i = 2;
+    while (i < d.length) {
+      if (d[i] !== 0xFF) { i++; continue; }
+      const m = d[i + 1];
+      if (m >= 0xC0 && m <= 0xC3) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+      i += 2 + d.readUInt16BE(i + 2);
+    }
+  } catch { return null; }
+  return null;
 }
 
 function main() {
