@@ -8,6 +8,8 @@
 
 import { normalizeSettings } from "./schedule.mjs";
 
+import { blobs, LOCK_PREFIX } from "./blobstore.mjs";
+
 export const K = {
   index: "ap:index",
   users: "ap:users",
@@ -137,7 +139,7 @@ export async function addToLibrary(kv, uid, item) {
   const list = await getLibrary(kv, uid);
   const entry = {
     id: crypto.randomUUID(),
-    r2_key: String(item.r2_key || ""),
+    blob_key: String(item.blob_key || item.r2_key || ""),
     title: String(item.title || "ريلز قرآن").slice(0, 100),
     caption: String(item.caption || "").slice(0, 4000),
     hashtags: String(item.hashtags || "").slice(0, 500),
@@ -147,11 +149,16 @@ export async function addToLibrary(kv, uid, item) {
     added_at: new Date().toISOString(),
     used_at: null,
   };
-  if (!entry.r2_key) throw new Error("r2_key مطلوب");
+  if (!entry.blob_key) throw new Error("blob_key مطلوب");
   const next = [entry, ...list].slice(0, MAX_LIBRARY);
   await putJson(kv, K.library(uid), next);
   await addToUsers(kv, uid);
   return entry;
+}
+
+/** مفتاح الفيديو في التخزين (بندعم السجلات القديمة اللي كانت r2_key). */
+export function blobKeyOf(video) {
+  return String((video && (video.blob_key || video.r2_key)) || "");
 }
 
 /** Next unused video, oldest first, so the queue drains in the order it was filled. */
@@ -160,9 +167,11 @@ export function pickNextVideo(list) {
   return unused.length ? unused[unused.length - 1] : null;
 }
 
-export async function markVideoUsed(kv, uid, videoId, usedAt = new Date().toISOString()) {
+export async function markVideoUsed(kv, uid, videoId, usedAt = new Date().toISOString(), meta = {}) {
   const list = await getLibrary(kv, uid);
-  const next = list.map(v => (v.id === videoId ? { ...v, used_at: usedAt } : v));
+  const next = list.map(v => (v.id === videoId
+    ? { ...v, used_at: usedAt, yt_id: meta.yt_id ?? v.yt_id ?? null, url: meta.url ?? v.url ?? null }
+    : v));
   await putJson(kv, K.library(uid), next);
   return next;
 }
@@ -214,16 +223,21 @@ export async function purgeUser(env, uid) {
   const kv = env.KV;
   const library = await getLibrary(kv, uid);
   let objects = 0;
+  const store = blobs(env);
   for (const v of library) {
-    if (!v.r2_key) continue;
-    try { await env.VIDEOS.delete(v.r2_key); objects++; } catch { /* object may be gone */ }
+    const key = blobKeyOf(v);
+    if (!key) continue;
+    try { await store.delete(key); objects++; } catch { /* already gone */ }
   }
   const slotKeys = await listKeys(kv, `ap:slots:${uid}:`);
   for (const k of slotKeys) await kv.delete(k);
-  try {
-    const locks = await env.VIDEOS.list({ prefix: `locks/${uid}/` });
-    for (const o of locks.objects || []) await env.VIDEOS.delete(o.key);
-  } catch { /* bucket may not support list in tests */ }
+  for (const k of await listKeys(kv, `${LOCK_PREFIX}${uid}/`)) await kv.delete(k); // أقفال النسخة القديمة
+  if (env.DB) {
+    try {
+      await ensureClaimTable(env.DB);
+      await env.DB.prepare("DELETE FROM slot_claims WHERE uid = ?").bind(uid).run();
+    } catch { /* الجدول ممكن مايكونش موجود */ }
+  }
   await kv.delete(K.library(uid));
   await kv.delete(K.notif(uid));
   await kv.delete(K.conn(uid));
@@ -234,14 +248,15 @@ export async function purgeUser(env, uid) {
 }
 
 /**
- * Enforces the retention the privacy page states: library videos are removed from
- * storage 30 days after they were published, and slot logs older than 12 months are
- * deleted. Safe to run repeatedly.
+ * الاحتفاظ: البلوب ماله لازمة بعد الرفع، فبيتمسح فورًا (هنا بنعوّض لو المسح الفوري
+ * فشل)، والفيديوهات اللي لسه ما اترفعتش أو فشلت بتتمسح بعد **٧ أيام**.
+ * سجلات النشر القديمة (١٢ شهر) زي ما هي. آمن إنه يتكرر.
  */
-export async function retentionSweep(env, now = new Date(), { videoTtlDays = 30, logTtlDays = 365 } = {}) {
+export async function retentionSweep(env, now = new Date(), { pendingTtlDays = 7, logTtlDays = 365 } = {}) {
   const kv = env.KV;
-  const out = { users: 0, objects: 0, slotDays: 0 };
-  const cutoff = now.getTime() - videoTtlDays * 86400000;
+  const store = blobs(env);
+  const out = { users: 0, objects: 0, slotDays: 0, dropped: 0 };
+  const pendingCutoff = now.getTime() - pendingTtlDays * 86400000;
   const logCutoff = new Date(now.getTime() - logTtlDays * 86400000).toISOString().slice(0, 10);
   for (const uid of await listUsers(kv)) {
     out.users++;
@@ -249,10 +264,24 @@ export async function retentionSweep(env, now = new Date(), { videoTtlDays = 30,
     const kept = [];
     let changed = false;
     for (const v of library) {
-      if (v.used_at && Date.parse(v.used_at) < cutoff) {
-        try { await env.VIDEOS.delete(v.r2_key); out.objects++; } catch { /* ignore */ }
+      const key = blobKeyOf(v);
+      if (v.used_at) {
+        // اترفع على يوتيوب: الملف نفسه مالوش لازمة، بنمسحه لو لسه موجود
+        if (key) {
+          try { await store.delete(key); out.objects++; } catch { /* already gone */ }
+        }
+        kept.push(v);
+        continue;
+      }
+      if (Date.parse(v.added_at || 0) < pendingCutoff) {
+        if (key) {
+          try { await store.delete(key); out.objects++; } catch { /* already gone */ }
+        }
         changed = true;
-      } else kept.push(v);
+        out.dropped++;
+        continue;
+      }
+      kept.push(v);
     }
     if (changed) await putJson(kv, K.library(uid), kept);
     for (const key of await listKeys(kv, `ap:slots:${uid}:`)) {
@@ -264,29 +293,54 @@ export async function retentionSweep(env, now = new Date(), { videoTtlDays = 30,
 }
 
 /**
- * Atomic create-once claim for one slot, backed by an R2 conditional put.
+ * حجز السلوت قبل الرفع — ذرّي على D1.
  *
- * Cloudflare documents that competing conditional writes to the same key are
- * serialized and that If-None-Match: * is safe for create-once semantics:
- * https://developers.cloudflare.com/r2/reference/consistency/ (Conditional writes)
- * The Workers API returns null when the precondition fails.
- *
- * This is what makes two cron invocations running at the same instant safe: only
- * one of them can hold the claim for a slot, so only one uploads.
+ * `INSERT … ON CONFLICT(uid, slot) DO UPDATE … WHERE slot_claims.at < ?` جملة واحدة:
+ * D1 بترجّع `meta.changes === 1` لو الصف اتكتب (جديد أو استرجاع قفل قديم)،
+ * و`0` لو القفل قائم وحد تاني شايله. يعني كورنين في نفس اللحظة: واحد بس بيرفع.
+ * https://developers.cloudflare.com/d1/
  */
-export async function claimSlot(env, uid, slotKey) {
-  if (!env.VIDEOS) return { claimed: false, reason: "no_store" };
-  const key = `locks/${uid}/${slotKey}.json`;
-  const out = await env.VIDEOS.put(
-    key,
-    JSON.stringify({ uid, slot: slotKey, at: new Date().toISOString() }),
-    { onlyIf: { etagDoesNotMatch: "*" }, httpMetadata: { contentType: "application/json" } },
-  );
-  return out ? { claimed: true, key } : { claimed: false, reason: "held" };
+export const LEASE_TTL_MS = 30 * 60 * 1000;
+
+export const CLAIM_SCHEMA = `CREATE TABLE IF NOT EXISTS slot_claims (
+  uid TEXT NOT NULL,
+  slot TEXT NOT NULL,
+  token TEXT NOT NULL,
+  at TEXT NOT NULL,
+  PRIMARY KEY (uid, slot)
+)`;
+
+/* CREATE TABLE IF NOT EXISTS آمنة ومتكررة، وبنشغّلها قبل كل حجز بدل ما نخزّن حالة
+ * في الـisolate (الحالة المخزّنة كانت بتخلي السلوك يعتمد على مين شغّل الأول). */
+async function ensureClaimTable(db) {
+  await db.prepare(CLAIM_SCHEMA).run();
 }
 
-/** Releases a claim only when the upload provably never started. */
-export async function releaseSlotClaim(env, uid, slotKey) {
-  if (!env.VIDEOS) return;
-  try { await env.VIDEOS.delete(`locks/${uid}/${slotKey}.json`); } catch { /* already gone */ }
+export async function claimSlot(env, uid, slotKey, { nowMs = Date.now() } = {}) {
+  const db = env && env.DB;
+  if (!db) return { claimed: false, reason: "no_db" };
+  await ensureClaimTable(db);
+  const token = crypto.randomUUID();
+  const at = new Date(nowMs).toISOString();
+  const staleBefore = new Date(nowMs - LEASE_TTL_MS).toISOString();
+  const res = await db.prepare(
+    `INSERT INTO slot_claims (uid, slot, token, at) VALUES (?, ?, ?, ?)
+     ON CONFLICT(uid, slot) DO UPDATE SET token = excluded.token, at = excluded.at
+     WHERE slot_claims.at < ?`,
+  ).bind(uid, slotKey, token, at, staleBefore).run();
+  const changed = Number(res && res.meta && res.meta.changes) || 0;
+  if (!changed) return { claimed: false, reason: "held" };
+  return { claimed: true, token };
+}
+
+/** بيفكّ القفل بتاعنا بس (لو التوكن اتغيّر يبقى مش بتاعنا). */
+export async function releaseSlotClaim(env, uid, slotKey, token) {
+  const db = env && env.DB;
+  if (!db) return;
+  await ensureClaimTable(db);
+  if (token) {
+    await db.prepare("DELETE FROM slot_claims WHERE uid = ? AND slot = ? AND token = ?").bind(uid, slotKey, token).run();
+  } else {
+    await db.prepare("DELETE FROM slot_claims WHERE uid = ? AND slot = ?").bind(uid, slotKey).run();
+  }
 }

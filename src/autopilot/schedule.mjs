@@ -123,6 +123,23 @@ export function dueSlot(settings, now, processed = new Set(), graceMs = SLOT_GRA
   return pick;
 }
 
+/**
+ * Slots whose grace window has fully passed, so they can no longer be uploaded.
+ *
+ * The cron uses this to mark them skipped and tell the user, instead of letting a
+ * slot disappear with no explanation. Same 2-hour window as `dueSlot`.
+ */
+export function missedSlots(settings, now, graceMs = SLOT_GRACE_MS) {
+  const s = normalizeSettings(settings);
+  const today = localDayKey(now, s.tz);
+  return [
+    ...daySlots(shiftDay(today, -1), s),
+    ...daySlots(today, s),
+  ]
+    .filter(slot => now.getTime() - slot.at.getTime() > graceMs)
+    .sort((a, b) => a.at - b.at);
+}
+
 /** Next slot after `now`, used for the "next upload" line in the UI. */
 export function nextSlot(settings, now) {
   const s = normalizeSettings(settings);

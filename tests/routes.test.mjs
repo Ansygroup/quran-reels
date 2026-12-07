@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 class FakeKV {
   constructor() { this.map = new Map(); }
@@ -14,13 +15,14 @@ class FakeKV {
 
 const VIDEOS = {
   store: new Map(),
+  deleted: [],
   async get() { return { arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer }; },
   async put(k, v, opts = {}) {
     if (opts.onlyIf && opts.onlyIf.etagDoesNotMatch === "*" && VIDEOS.store.has(k)) return null;
     VIDEOS.store.set(k, v);
     return { key: k };
   },
-  async delete(k) { VIDEOS.store.delete(k); },
+  async delete(k) { VIDEOS.deleted.push(k); VIDEOS.store.delete(k); },
   async list({ prefix = "" } = {}) {
     return { objects: [...VIDEOS.store.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) };
   },
@@ -51,7 +53,8 @@ function googleFetch({ tokenStatus = 200, putThrows = false } = {}) {
 }
 
 async function setup({ enabled = true, perDay = 3, startHour = 8, quota } = {}) {
-  VIDEOS.store.clear(); // slot claims live in R2; each test starts with a clean bucket
+  VIDEOS.store.clear(); // بلوبات الاختبار
+  VIDEOS.deleted.length = 0;
   const kv = new FakeKV();
   const tokenKey = randomKeyB64url();
   await S.saveSettings(kv, "u1", { enabled, per_day: perDay, start_hour: startHour, tz: "Africa/Cairo" }, null);
@@ -59,9 +62,10 @@ async function setup({ enabled = true, perDay = 3, startHour = 8, quota } = {}) 
     platform: "youtube", channel_id: "c1", channel_title: "قناة تجريبية",
     refresh_token: await seal(tokenKey, "refresh-token"), status: "connected",
   });
-  await S.addToLibrary(kv, "u1", { r2_key: "u/u1/a.mp4", title: "فيديو ١", caption: "وصف", hashtags: "#quran" });
+  await S.addToLibrary(kv, "u1", { blob_key: "u/u1/a.mp4", title: "فيديو ١", caption: "وصف", hashtags: "#quran" });
+  VIDEOS.store.set("u/u1/a.mp4", new Uint8Array([1, 2, 3, 4]).buffer);
   if (quota !== undefined) await kv.put("ap:quota:2026-12-06", String(quota));
-  return { kv, env: { KV: kv, VIDEOS, GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec", TOKEN_KEY: tokenKey, FIREBASE_PROJECT_ID: "p" } };
+  return { kv, env: { KV: kv, VIDEOS, DB: new FakeD1(), GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec", TOKEN_KEY: tokenKey, FIREBASE_PROJECT_ID: "p" } };
 }
 
 const SLOT_NOW = new Date("2026-12-07T06:05:00.000Z"); // 08:05 Cairo
@@ -81,6 +85,13 @@ test("one due slot uploads exactly one library video and schedules it", async ()
   const library = await S.getLibrary(kv, "u1");
   assert.ok(library[0].used_at);
   assert.equal((await S.getNotifications(kv, "u1"))[0].kind, "uploaded");
+
+  // البلوب بيتمسح فورًا بعد الرفع، والميتاداتا بس هي اللي بتفضل
+  console.log("blob deleted =", JSON.stringify(VIDEOS.deleted), "| yt_id =", library[0].yt_id, "| url =", library[0].url);
+  assert.ok(VIDEOS.deleted.includes("u/u1/a.mp4"), "البلوب اتمسح بعد الرفع");
+  assert.equal(VIDEOS.store.has("u/u1/a.mp4"), false);
+  assert.equal(library[0].yt_id, "vid-1");
+  assert.ok(String(library[0].url || "").includes("vid-1"));
 });
 
 test("the same slot is never uploaded twice", async () => {

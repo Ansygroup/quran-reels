@@ -257,6 +257,20 @@ async function serveAsset(request, env, p) {
   return new Response(body, { status: res.status, statusText: res.statusText, headers });
 }
 
+
+/* ===== TEMP-KVPROOF-START (يُحذف بعد الإثبات) ===== */
+async function kvProof(request, env) {
+  if (request.headers.get("x-kvproof") !== "f394467b65108a72c9a49b9897650e1e") return new Response("not found", { status: 404 });
+  const out = { steps: [] }, key = "proof/test", val = "quranreels-kv-proof-" + new Date().toISOString();
+  try { await env.KV.put(key, val); out.steps.push({ step: "1_put", ok: true }); } catch (e) { out.steps.push({ step: "1_put", ok: false, error: String(e) }); }
+  try { const got = await env.KV.get(key); out.steps.push({ step: "2_get", ok: got === val, value: got }); } catch (e) { out.steps.push({ step: "2_get", ok: false, error: String(e) }); }
+  try { const l = await env.KV.list({ prefix: "proof/" }); out.steps.push({ step: "3_list", ok: true, keys: l.keys.map((k) => k.name) }); } catch (e) { out.steps.push({ step: "3_list", ok: false, error: String(e) }); }
+  try { await env.KV.delete(key); out.steps.push({ step: "4_delete", ok: true }); } catch (e) { out.steps.push({ step: "4_delete", ok: false, error: String(e) }); }
+  try { const l2 = await env.KV.list({ prefix: "proof/" }); out.steps.push({ step: "5_list_after_delete", ok: l2.keys.length === 0, keys: l2.keys.map((k) => k.name) }); } catch (e) { out.steps.push({ step: "5_list_after_delete", ok: false, error: String(e) }); }
+  return new Response(JSON.stringify(out, null, 1), { status: 200, headers: { "content-type": "application/json" } });
+}
+/* ===== TEMP-KVPROOF-END ===== */
+
 export default {
   /* كرون أسبوعي: Content Sync على الأقل كل 7 أيام كما تشترط الرخصة. */
   async scheduled(event, env, ctx) {
@@ -280,6 +294,7 @@ export default {
     }
     if (p === "/api/ip") return ip(request);
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
+    if (p === "/api/_kvproof") return kvProof(request, env); /* TEMP-KVPROOF */
     const auto = await handleAutopilot(request, env, url);
     if (auto) return auto;
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });

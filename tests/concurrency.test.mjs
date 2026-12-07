@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 class SlowKV {
   constructor() { this.map = new Map(); }
@@ -48,11 +49,12 @@ async function makeEnv() {
     platform: "youtube", channel_id: "c1", channel_title: "قناة", status: "connected",
     refresh_token: await seal(tokenKey, "refresh"),
   });
-  await S.addToLibrary(kv, "u1", { r2_key: "u/u1/a.mp4", title: "أ" });
-  await S.addToLibrary(kv, "u1", { r2_key: "u/u1/b.mp4", title: "ب" });
+  await S.addToLibrary(kv, "u1", { blob_key: "u/u1/a.mp4", title: "أ" });
+  await S.addToLibrary(kv, "u1", { blob_key: "u/u1/b.mp4", title: "ب" });
   r2.store.set("u/u1/a.mp4", new Uint8Array([1, 2, 3, 4]).buffer);
   r2.store.set("u/u1/b.mp4", new Uint8Array([5, 6, 7, 8]).buffer);
-  return { kv, r2, env: { KV: kv, VIDEOS: r2, GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec", TOKEN_KEY: tokenKey } };
+  const db = new FakeD1();
+  return { kv, r2, db, env: { KV: kv, VIDEOS: r2, DB: db, GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec", TOKEN_KEY: tokenKey } };
 }
 
 function googleFetch({ initStatus = 200 } = {}) {
@@ -79,7 +81,7 @@ function googleFetch({ initStatus = 200 } = {}) {
 const NOW = new Date("2026-12-07T06:05:00.000Z"); // 08:05 Cairo
 
 test("كورتين في نفس اللحظة: رفعة واحدة بالظبط", async () => {
-  const { r2, env } = await makeEnv();
+  const { kv, r2, db, env } = await makeEnv();
   const g = googleFetch();
   const [a, b] = await Promise.all([
     runAutopilot(env, NOW, { fetchImpl: g.impl }),
@@ -88,27 +90,27 @@ test("كورتين في نفس اللحظة: رفعة واحدة بالظبط", 
   console.log("run A =", JSON.stringify(a));
   console.log("run B =", JSON.stringify(b));
   console.log("upload init calls =", g.calls.init, "| put calls =", g.calls.put);
-  console.log("R2 claim keys =", JSON.stringify([...r2.store.keys()].filter(k => k.startsWith("locks/"))));
+  console.log("D1 claims =", JSON.stringify([...db.claims.values()]));
 
   assert.equal(a.uploaded + b.uploaded, 1, "بالظبط رفعة واحدة");
   assert.equal(g.calls.init, 1, "نداء بدء رفع واحد بس");
   assert.ok(a.skipped + b.skipped >= 1, "الكورن التاني شاف السلوت محجوز وخرج");
   assert.equal((await S.getLibrary(env.KV, "u1")).filter(v => v.used_at).length, 1);
-  const locks = [...r2.store.keys()].filter(k => k.startsWith("locks/u1/"));
-  assert.equal(locks.length, 1, "قفل واحد بس اتحجز للسلوت");
+  const locks = [...db.claims.values()].filter(c => c.uid === "u1");
+  assert.equal(locks.length, 1, "صف حجز واحد بس اتحجز للسلوت");
 });
 
 test("لو الرفع فشل قبل ما يبدأ، الحجز بيتفكّ والمحاولة اللي بعدها بترفع", async () => {
-  const { r2, env } = await makeEnv();
+  const { kv, r2, db, env } = await makeEnv();
   const first = googleFetch({ initStatus: 503 });
   const run1 = await runAutopilot(env, NOW, { fetchImpl: first.impl });
   console.log("run 1 (init 503) =", JSON.stringify(run1));
-  console.log("claim after failure =", JSON.stringify([...r2.store.keys()].filter(k => k.startsWith("locks/"))));
+  console.log("claims after failure =", JSON.stringify([...db.claims.values()]));
   const slot = await S.getSlot(env.KV, "u1", "2026-12-07T08");
   console.log("slot after failure =", JSON.stringify(slot));
   assert.equal(run1.uploaded, 0);
   assert.equal(slot.state, "retry");
-  assert.deepEqual([...r2.store.keys()].filter(k => k.startsWith("locks/")), []);
+  assert.deepEqual([...db.claims.values()], []);
 
   const second = googleFetch();
   const run2 = await runAutopilot(env, new Date(NOW.getTime() + 90_000), { fetchImpl: second.impl });

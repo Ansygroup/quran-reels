@@ -8,12 +8,13 @@
  *   ctx.waitUntil(runAutopilot(env));
  */
 
-import { dueSlot, nextSlot, localDayKey, shiftDay } from "./schedule.mjs";
+import { dueSlot, nextSlot, missedSlots, localDayKey, shiftDay } from "./schedule.mjs";
 import { reserveUpload, releaseUpload, readUsage, DAILY_UPLOAD_CAP } from "./quota.mjs";
 import { seal, open, b64urlEncode, b64urlDecode } from "./tokens.mjs";
 import { requireUser } from "./firebase-auth.mjs";
 import * as YT from "./youtube.mjs";
 import * as S from "./store.mjs";
+import { blobs, BLOB_MAX_BYTES, oversizeMessage, sizeLabel } from "./blobstore.mjs";
 
 const MAX_BODY = 8 * 1024 * 1024; // metadata only; the video bytes go to R2
 const UPLOAD_LEASE_MS = 30 * 60 * 1000;
@@ -131,6 +132,39 @@ async function accessTokenFor(env, conn, fetchImpl = fetch) {
   return t.access_token;
 }
 
+/** Slots the panel shows as skipped/failed instead of silently missing. */
+async function missedForDay(kv, uid, settings, now) {
+  const today = localDayKey(now, settings.tz);
+  const records = {
+    ...(await S.getDaySlots(kv, uid, shiftDay(today, -1))),
+    ...(await S.getDaySlots(kv, uid, today)),
+  };
+  return Object.values(records)
+    .filter(rec => rec && ["skipped", "failed", "unknown"].includes(rec.state))
+    .map(rec => ({ slot: rec.slot, state: rec.state, reason: rec.reason || null, at: rec.at || rec.publish_at || null }))
+    .sort((a, b) => String(a.slot).localeCompare(String(b.slot)));
+}
+
+/** حالة الإعداد اللي المستخدم لازم يشوفها: تخزين الفيديو وقفل السلوتات. */
+function healthOf(env) {
+  const storage = !!env.KV;
+  const lock = !!env.DB;
+  return { ok: storage && lock, storage, lock };
+}
+
+/** تحذير يومي واحد لكل مستخدم مفعّل لما قفل السلوتات ناقص. */
+async function warnMissingLock(env, now) {
+  const flag = `ap:health:missing_lock:${now.toISOString().slice(0, 10)}`;
+  if (await env.KV.get(flag)) return;
+  await env.KV.put(flag, "1");
+  for (const uid of await S.listEnabledUsers(env.KV)) {
+    await S.notify(env.KV, uid, {
+      kind: "config_error",
+      text: "الأتمتة متوقفة: إعداد على السيرفر ناقص، ومفيش نشر لحد ما يتصلّح. كلّمنا على support@chatora.us.ci",
+    });
+  }
+}
+
 async function autopilotApi(request, env, url) {
   const uid = await requireUser(request, env);
   if (!uid) return json(401, { error: "سجل الدخول أولًا" });
@@ -147,6 +181,8 @@ async function autopilotApi(request, env, url) {
       library: { total: library.length, unused: library.filter(v => !v.used_at).length },
       next_slot: next ? { key: next.key, at: next.at.toISOString() } : null,
       quota: { used: await readUsage(env.KV, now), cap: DAILY_UPLOAD_CAP },
+      health: healthOf(env),
+      missed: await missedForDay(env.KV, uid, settings, now),
       notifications: await S.getNotifications(env.KV, uid),
     });
   }
@@ -203,17 +239,19 @@ async function publishApi(request, env) {
 
   // 1) Browser uploads a finished MP4/WebM straight into R2 under the user's prefix.
   if (ct.includes("multipart/form-data")) {
-    if (!env.VIDEOS) return json(503, { error: "تخزين الفيديو غير مهيّأ" });
     const form = await request.formData();
     const file = form.get("video");
     if (!file || typeof file === "string") return json(400, { error: "ملف الفيديو مطلوب" });
+    // الحارس قبل قراءة الملف في الذاكرة وقبل أي كتابة: KV سقفها 25 ميجا للقيمة.
+    const declared = Number(file.size || 0);
+    if (declared > BLOB_MAX_BYTES) return json(413, { error: oversizeMessage(declared), limit_bytes: BLOB_MAX_BYTES, size_bytes: declared });
     const bytes = await file.arrayBuffer();
     if (bytes.byteLength === 0) return json(400, { error: "ملف فارغ" });
-    if (bytes.byteLength > 200 * 1024 * 1024) return json(413, { error: "الملف أكبر من 200 ميجا" });
-    const key = `u/${uid}/${crypto.randomUUID()}.${/webm/i.test(file.type) ? "webm" : "mp4"}`;
-    await env.VIDEOS.put(key, bytes, { httpMetadata: { contentType: file.type || "video/mp4" } });
+    if (bytes.byteLength > BLOB_MAX_BYTES) return json(413, { error: oversizeMessage(bytes.byteLength), limit_bytes: BLOB_MAX_BYTES, size_bytes: bytes.byteLength });
+    const key = `${"vid:"}${uid}/${crypto.randomUUID()}.${/webm/i.test(file.type) ? "webm" : "mp4"}`;
+    await blobs(env).put(key, bytes);
     const entry = await S.addToLibrary(env.KV, uid, {
-      r2_key: key,
+      blob_key: key,
       title: form.get("title"),
       caption: form.get("caption"),
       hashtags: form.get("hashtags"),
@@ -252,8 +290,16 @@ async function publishApi(request, env) {
 /* --------------------------------------------------------------------- upload */
 
 async function uploadOne(env, uid, conn, video, publishAt, fetchImpl = fetch) {
-  const object = await env.VIDEOS.get(video.r2_key);
-  if (!object) throw Object.assign(new Error("ملف الفيديو مش موجود في التخزين"), { kind: "permanent", phase: "init" });
+  const key = S.blobKeyOf(video);
+  const object = key ? await blobs(env).get(key) : null;
+  if (!object) {
+    /* KV بتقرأ eventual: الفيديو المرفوع من المتصفح ممكن مايبانش لثواني في مركز
+     * بيانات تاني، فده خطأ يستاهل إعادة محاولة مش فشل نهائي. */
+    throw Object.assign(
+      new Error("ملف الفيديو لسه مابانش في التخزين — إعادة محاولة"),
+      { kind: "retry", phase: "init" },
+    );
+  }
   const bytes = await object.arrayBuffer();
   const accessToken = await accessTokenFor(env, conn, fetchImpl);
   const out = await YT.uploadVideo({
@@ -264,7 +310,10 @@ async function uploadOne(env, uid, conn, video, publishAt, fetchImpl = fetch) {
     publishAt,
     fetchImpl,
   });
-  await S.markVideoUsed(env.KV, uid, video.id, new Date().toISOString());
+  await S.markVideoUsed(env.KV, uid, video.id, new Date().toISOString(), { yt_id: out.videoId, url: out.url });
+  /* بعد رفع ناجح البلوب مالوش لازمة: بنمسحه فورًا ونسيب الميتاداتا بس (كيلوبايتات).
+   * لو المسح فشل، التنظيف اليومي بيعوّضه. */
+  try { await blobs(env).delete(key); } catch { /* retentionSweep بيعوّض */ }
   return out;
 }
 
@@ -280,8 +329,12 @@ function backoffFor(attempts) {
  * retried automatically.
  */
 export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } = {}) {
-  const summary = { at: now.toISOString(), users: 0, uploaded: 0, deferred: 0, failed: 0, skipped: 0, quota_used: 0 };
-  if (!env.KV || !env.VIDEOS) return { ...summary, error: "bindings_missing" };
+  const summary = { at: now.toISOString(), users: 0, uploaded: 0, deferred: 0, failed: 0, skipped: 0, missed: 0, quota_used: 0 };
+  if (!env.KV || !env.DB) {
+    /* الإعداد الناقص لازم يبان للمستخدم مش يفضل في اللوج بس. */
+    if (env.KV && !env.DB) await warnMissingLock(env, now);
+    return { ...summary, error: "bindings_missing", health: healthOf(env) };
+  }
 
   const users = await S.listEnabledUsers(env.KV);
   summary.users = users.length;
@@ -303,6 +356,22 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
     const processed = new Set(Object.entries(slots)
       .filter(([, rec]) => rec && rec.state !== "retry")
       .map(([hour, rec]) => rec.slot || `${rec.slot_day || ""}T${hour}`));
+
+    /* A slot whose 2-hour window closed with no record at all is marked skipped and
+     * surfaced to the user, so a video never just goes missing from the schedule. */
+    const since = Date.parse(settings.updated_at || 0) || 0; // لا نعلّم سلوتات قبل ما المستخدم يشغّل الأتمتة
+    for (const slot of missedSlots(settings, now)) {
+      if (slot.at.getTime() < since) continue;
+      if (await S.getSlot(env.KV, uid, slot.key)) continue;
+      await S.putSlot(env.KV, uid, slot.key, {
+        state: "skipped", reason: "no_attempt", at: slot.at.toISOString(), marked_at: now.toISOString(),
+      });
+      await S.notify(env.KV, uid, {
+        kind: "slot_skipped", slot: slot.key,
+        text: `سلوت \u2066${slot.key.replace("T", " ")}\u2069 عدّى من غير رفع — الفيديو ده مش هيتنشر.`,
+      });
+      summary.missed++;
+    }
 
     const due = dueSlot(settings, now, processed);
     if (!due) { summary.skipped++; continue; }
@@ -342,7 +411,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
     const reserved = await reserveUpload(env.KV, now);
     summary.quota_used = reserved.used;
     if (!reserved.ok) {
-      await S.releaseSlotClaim(env, uid, due.key);
+      await S.releaseSlotClaim(env, uid, due.key, claim.token);
       await S.notify(env.KV, uid, { kind: "quota", text: "حصة الرفع اليومية خلصت — الفيديوهات هتتنشر بكرة." });
       summary.deferred++;
       continue;
@@ -360,7 +429,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         state: "done", video_id: video.id, attempts: attempts + 1,
         yt_id: out.videoId, url: out.url, publish_at: due.at.toISOString(), at: now.toISOString(),
       });
-      await S.notify(env.KV, uid, { kind: "uploaded", slot: due.key, url: out.url, text: `تم رفع فيديو وجدولته ${due.key.replace("T", " ")}` });
+      await S.notify(env.KV, uid, { kind: "uploaded", slot: due.key, url: out.url, text: `تم رفع فيديو وجدولته \u2066${due.key.replace("T", " ")}\u2069` });
       summary.uploaded++;
     } catch (e) {
       const kind = e.kind || "retry";
@@ -370,7 +439,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
 
       if (kind === "auth") {
         await releaseUpload(env.KV, now);
-        await S.releaseSlotClaim(env, uid, due.key);
+        await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.saveConnection(env.KV, uid, { ...conn, status: "needs_reconnect", last_error: message });
         await S.forceSettings(env.KV, uid, { enabled: false });
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: "auth", error: message, attempts: attempts + 1 });
@@ -378,7 +447,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.failed++;
       } else if (kind === "quota") {
         await releaseUpload(env.KV, now);
-        await S.releaseSlotClaim(env, uid, due.key);
+        await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: "quota", error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "quota", text: "حصة يوتيوب اليومية خلصت — الفيديو هيتأجل لبكرة." });
         summary.deferred++;
@@ -389,7 +458,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.failed++;
       } else if (kind === "retry" && attempts + 1 < MAX_ATTEMPTS) {
         await releaseUpload(env.KV, now);
-        await S.releaseSlotClaim(env, uid, due.key);
+        await S.releaseSlotClaim(env, uid, due.key, claim.token);
         const wait = backoffFor(attempts);
         await S.putSlot(env.KV, uid, due.key, {
           state: "retry", video_id: video.id, attempts: attempts + 1, error: message,
@@ -398,7 +467,7 @@ export async function runAutopilot(env, now = new Date(), { fetchImpl = fetch } 
         summary.deferred++;
       } else {
         await releaseUpload(env.KV, now);
-        await S.releaseSlotClaim(env, uid, due.key);
+        await S.releaseSlotClaim(env, uid, due.key, claim.token);
         await S.putSlot(env.KV, uid, due.key, { state: "failed", reason: kind, error: message, attempts: attempts + 1 });
         await S.notify(env.KV, uid, { kind: "failed", slot: due.key, text: `فشل رفع الفيديو: ${message}` });
         summary.failed++;

@@ -12,8 +12,8 @@ class FakeKV {
 
 test("the library drains oldest first and never repeats a used video", async () => {
   const kv = new FakeKV();
-  const a = await S.addToLibrary(kv, "u1", { r2_key: "k/a.mp4", title: "a" });
-  const b = await S.addToLibrary(kv, "u1", { r2_key: "k/b.mp4", title: "b" });
+  const a = await S.addToLibrary(kv, "u1", { blob_key: "k/a.mp4", title: "a" });
+  const b = await S.addToLibrary(kv, "u1", { blob_key: "k/b.mp4", title: "b" });
   const list = await S.getLibrary(kv, "u1");
   assert.equal(S.pickNextVideo(list).id, a.id);
   await S.markVideoUsed(kv, "u1", a.id);
@@ -26,7 +26,7 @@ test("the library drains oldest first and never repeats a used video", async () 
 test("the library is capped and rejects an entry without a storage key", async () => {
   const kv = new FakeKV();
   for (let i = 0; i < S.MAX_LIBRARY + 5; i++) {
-    await S.addToLibrary(kv, "u1", { r2_key: `k/${i}.mp4`, title: `v${i}` });
+    await S.addToLibrary(kv, "u1", { blob_key: `k/${i}.mp4`, title: `v${i}` });
   }
   assert.equal((await S.getLibrary(kv, "u1")).length, S.MAX_LIBRARY);
   await assert.rejects(() => S.addToLibrary(kv, "u1", { title: "no key" }));

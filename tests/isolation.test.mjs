@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { handleAutopilot, runAutopilot } from "../src/autopilot/routes.mjs";
 import { seal, randomKeyB64url } from "../src/autopilot/tokens.mjs";
 import * as S from "../src/autopilot/store.mjs";
+import { FakeD1 } from "./helpers/fake-d1.mjs";
 
 const PROJECT = "booming-banner-477420-h3";
 const TOKEN_KEY = randomKeyB64url();
@@ -76,8 +77,8 @@ async function seed(kv, r2, uid, { channel, video, publishedAgoDays = 0 } = {}) 
     platform: "youtube", channel_id: `ch-${uid}`, channel_title: channel,
     refresh_token: await seal(TOKEN_KEY, `refresh-${uid}`), status: "connected",
   });
-  const item = await S.addToLibrary(kv, uid, { r2_key: `u/${uid}/v.mp4`, title: video });
-  await r2.put(item.r2_key, new Uint8Array([1, 2, 3]));
+  const item = await S.addToLibrary(kv, uid, { blob_key: `u/${uid}/v.mp4`, title: video });
+  await r2.put(item.blob_key, new Uint8Array([1, 2, 3]));
   if (publishedAgoDays) {
     await S.markVideoUsed(kv, uid, item.id, new Date(Date.now() - publishedAgoDays * 86400000).toISOString());
   }
@@ -91,7 +92,7 @@ test("عزل مستخدمين: كل واحد يشوف بياناته بس، وح
   const r2 = new FakeR2();
   const signer = await makeSigner();
   const env = {
-    KV: kv, VIDEOS: r2, GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec",
+    KV: kv, VIDEOS: r2, DB: new FakeD1(), GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "sec",
     TOKEN_KEY, OAUTH_STATE_KEY: "state-key-32-bytes-for-tests-abc", FIREBASE_PROJECT_ID: PROJECT,
   };
   const googleCalls = [];
@@ -194,7 +195,8 @@ test("عزل مستخدمين: كل واحد يشوف بياناته بس، وح
   console.log("R2 deleted after sweep =", JSON.stringify(r2.deleted));
   console.log("library B after sweep =", JSON.stringify((await S.getLibrary(kv, B)).map(v => v.title)));
   assert.ok(r2.deleted.includes(`u/${A}/v.mp4`));
-  assert.ok(!r2.deleted.includes(`u/${B}/v.mp4`));
+  // B اترفع برضه، فالبلوب بتاعه بيتمسح بالسياسة الجديدة، والميتاداتا بتفضل
+  assert.ok(r2.deleted.includes(`u/${B}/v.mp4`));
   assert.equal((await S.getLibrary(kv, B)).length, 1);
   assert.equal((await S.getLibrary(kv, B))[0].used_at !== null, true);
 
@@ -204,16 +206,16 @@ test("عزل مستخدمين: كل واحد يشوف بياناته بس، وح
   assert.ok(cron.uploaded <= 1);
 });
 
-test("الاحتفاظ يمسح القديم (40 يوم) ويسيب الجديد (يوم) — من غير أي حذف يدوي", async () => {
+test("الاحتفاظ يمسح بلوبات المنشور (قديم وجديد) ويسيب اللي لسه ما اترفعش", async () => {
   const kv = new FakeKV();
   const r2 = new FakeR2();
-  const env = { KV: kv, VIDEOS: r2, TOKEN_KEY };
-  const oldItem = await S.addToLibrary(kv, "userC", { r2_key: "u/userC/old.mp4", title: "قديم" });
-  const freshItem = await S.addToLibrary(kv, "userC", { r2_key: "u/userC/fresh.mp4", title: "جديد" });
-  const unusedItem = await S.addToLibrary(kv, "userC", { r2_key: "u/userC/unused.mp4", title: "لسه ماتنشرش" });
-  await r2.put(oldItem.r2_key, new Uint8Array([1]));
-  await r2.put(freshItem.r2_key, new Uint8Array([2]));
-  await r2.put(unusedItem.r2_key, new Uint8Array([3]));
+  const env = { KV: kv, VIDEOS: r2, DB: new FakeD1(), TOKEN_KEY };
+  const oldItem = await S.addToLibrary(kv, "userC", { blob_key: "u/userC/old.mp4", title: "قديم" });
+  const freshItem = await S.addToLibrary(kv, "userC", { blob_key: "u/userC/fresh.mp4", title: "جديد" });
+  const unusedItem = await S.addToLibrary(kv, "userC", { blob_key: "u/userC/unused.mp4", title: "لسه ماتنشرش" });
+  await r2.put(oldItem.blob_key, new Uint8Array([1]));
+  await r2.put(freshItem.blob_key, new Uint8Array([2]));
+  await r2.put(unusedItem.blob_key, new Uint8Array([3]));
   await S.markVideoUsed(kv, "userC", oldItem.id, new Date(Date.now() - 40 * 86400000).toISOString());
   await S.markVideoUsed(kv, "userC", freshItem.id, new Date(Date.now() - 1 * 86400000).toISOString());
 
@@ -221,6 +223,6 @@ test("الاحتفاظ يمسح القديم (40 يوم) ويسيب الجديد
   console.log("retentionSweep (userC) =", JSON.stringify(sweep));
   console.log("R2 deleted (userC) =", JSON.stringify(r2.deleted));
   console.log("library (userC) =", JSON.stringify((await S.getLibrary(kv, "userC")).map(v => v.title)));
-  assert.deepEqual(r2.deleted, ["u/userC/old.mp4"]);
-  assert.deepEqual((await S.getLibrary(kv, "userC")).map(v => v.title).sort(), ["جديد", "لسه ماتنشرش"].sort());
+  assert.deepEqual(r2.deleted.sort(), ["u/userC/fresh.mp4", "u/userC/old.mp4"]);
+  assert.deepEqual((await S.getLibrary(kv, "userC")).map(v => v.title).sort(), ["جديد", "قديم", "لسه ماتنشرش"].sort());
 });

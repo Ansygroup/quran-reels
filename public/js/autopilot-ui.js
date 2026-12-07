@@ -14,6 +14,8 @@
  */
 
 const API = "/api";
+/** نفس حد السيرفر (24 MiB) — السيرفر هو اللي بيرفض فعلًا، ده تحذير مبكر. */
+const MAX_VIDEO_BYTES = 24 * 1024 * 1024;
 
 const T = {
   title: "النشر التلقائي على يوتيوب",
@@ -33,7 +35,8 @@ const T = {
   unused: "جاهز للنشر",
   notifications: "آخر النتائج",
   upload: "أضف فيديو للمكتبة",
-  uploadHint: "اختر ملف MP4/WebM جاهز من جهازك.",
+  uploadHint: "اختر ملف MP4/WebM جاهز من جهازك — أقصى حجم ٢٤ ميجا (يكفي ريلز لحد ~٣ دقايق).",
+  tooBig: "الملف أكبر من الحد",
   titleField: "العنوان",
   captionField: "الوصف",
   tagsField: "وسوم (#quran #shorts)",
@@ -41,7 +44,19 @@ const T = {
   disconnect: "فصل القناة",
   purge: "حذف بياناتي",
   loginFirst: "سجّل الدخول الأول عشان تستخدم الأتمتة.",
+  healthBroken: "الأتمتة متوقفة حاليًا: إعداد على السيرفر ناقص، ومفيش أي فيديو هيتنشر لحد ما يتصلّح. كلّمنا على support@chatora.us.ci",
   ok: "تم",
+  chooseFile: "اختار ملف",
+  changeFile: "تغيير الملف",
+  noFile: "مفيش ملف مختار",
+  missedTitle: "سلوتات عدّت من غير نشر",
+  missedWhy: {
+    no_attempt: "مفيش محاولة اتسجلت",
+    abandoned_claim: "محاولة اتقطعت قبل ما تبدأ",
+    failed: "الرفع فشل",
+    unknown: "الرفع اتقطع بعد ما بدأ — راجع يوتيوب",
+  },
+  missedWhyOther: "من غير نشر",
 };
 
 function esc(value) {
@@ -76,14 +91,54 @@ async function call(path, { method = "GET", body, form, token } = {}) {
   return json;
 }
 
+/**
+ * وقت محلي مقروء. الساعة بتتحاط بعوازل BiDi (U+2066…U+2069) لأن "٠٤:٠٠" جوّا نص
+ * عربي بيتقلب بصريًا لـ"٠٠:٤٠" — الرقم يبقى صح في البيانات وغلط على الشاشة.
+ */
 function whenLocal(iso, tz) {
   if (!iso) return T.none;
   try {
-    return new Intl.DateTimeFormat("ar-EG", {
+    const d = new Date(iso);
+    const date = new Intl.DateTimeFormat("ar-EG", {
       timeZone: tz || undefined, weekday: "short", day: "2-digit", month: "short",
-      hour: "2-digit", minute: "2-digit", hour12: true,
-    }).format(new Date(iso));
+    }).format(d);
+    const time = new Intl.DateTimeFormat("ar-EG", {
+      timeZone: tz || undefined, hour: "2-digit", minute: "2-digit", hour12: true,
+    }).format(d);
+    return `${date}، \u2066${time}\u2069`;
   } catch { return iso; }
+}
+
+/** حجم الملف بالعربي، مش "2.4 MB". */
+function formatBytes(bytes) {
+  const n = Number(bytes) || 0;
+  const ar = new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 1 });
+  if (n >= 1024 * 1024) return `${ar.format(n / (1024 * 1024))} ميجا`;
+  if (n >= 1024) return `${ar.format(n / 1024)} كيلو`;
+  return `${ar.format(n)} بايت`;
+}
+
+/** ستايل صغير خاص بالمكوّن، عشان الحقل المخفي واللينك مايعتمدوش على ستايل الصفحة. */
+function ensureStyles() {
+  if (typeof document === "undefined" || document.getElementById("qr-autopilot-styles")) return;
+  const st = document.createElement("style");
+  st.id = "qr-autopilot-styles";
+  st.textContent = [
+    ".qr-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
+    ".qr-file-input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}",
+    ".qr-file-input:focus+.qr-file-btn,.qr-file-input:focus-visible+.qr-file-btn{outline:3px solid #1f5130;outline-offset:2px}",
+    ".qr-file-btn{cursor:pointer;display:inline-block}",
+    ".qr-file-meta{font-size:14px;opacity:.75}",
+    ".qr-link{color:inherit;text-decoration:none;border-bottom:1px solid rgba(31,81,48,.35)}",
+    ".qr-link:hover,.qr-link:focus-visible{border-bottom-color:currentColor}",
+    ".qr-alert{display:block;background:#fdecec;border:1px solid #e0b0b0;color:#8a1c1c;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:600;line-height:1.6}",
+  ].join("");
+  document.head.appendChild(st);
+}
+
+/** نفس الحماية للأرقام اللي جنب بعضها: "١ / ١٠٠" كان بيظهر "١٠٠ / ١". */
+function ltr(value) {
+  return `\u2066${value}\u2069`;
 }
 
 function statusBanner(mount) {
@@ -104,6 +159,7 @@ function statusBanner(mount) {
 
 export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) {
   if (!mount) return;
+  ensureStyles();
 
   const shell = (inner) => {
     mount.innerHTML = `
@@ -127,11 +183,12 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       wire(mount);
       return;
     }
-    const { settings, connection, library, next_slot, quota, notifications } = state;
+    const { settings, connection, library, next_slot, quota, notifications, missed, health } = state;
     const connected = connection && connection.status === "connected";
     const body = mount.querySelector("[data-body]");
 
     body.innerHTML = `
+      ${health && health.ok === false ? `<p class="qr-alert" role="alert" data-health-alert>${esc(T.healthBroken)}</p>` : ""}
       <p class="count-badge">${connected ? esc(T.connected) + " · " + esc(connection.channel_title || connection.channel_id) : esc(T.notConnected)}</p>
       ${connected ? `
         <div class="lp-cta" style="margin:12px 0">
@@ -153,23 +210,31 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         <button class="btn btn-em" data-act="save">${esc(T.save)}</button>
         <ul>
           <li>${esc(T.nextSlot)}: <b>${esc(whenLocal(next_slot && next_slot.at, settings.tz))}</b></li>
-          <li>${esc(T.quota)}: <b>${esc(quota.used)} / ${esc(quota.cap)}</b></li>
+          <li>${esc(T.quota)}: <b>${esc(ltr(`${quota.used} / ${quota.cap}`))}</b></li>
           <li>${esc(T.library)}: <b>${esc(library.unused)} ${esc(T.unused)}</b> (${esc(library.total)})</li>
         </ul>
+        ${(missed || []).length ? `<div class="count-badge" data-missed>
+          <b>${esc(T.missedTitle)}</b>
+          <ul>${missed.map(m => `<li>${esc(m.at ? whenLocal(m.at, settings.tz) : String(m.slot || "").replace("T", " "))} — ${esc(T.missedWhy[m.reason] || T.missedWhy[m.state] || T.missedWhyOther)}</li>`).join("")}</ul>
+        </div>` : ""}
       ` : `<div class="lp-cta" style="margin:12px 0">
              <button class="btn btn-em" data-act="connect">${esc(T.connect)}</button>
            </div>`}
       <h3>${esc(T.upload)}</h3>
       <p>${esc(T.uploadHint)}</p>
       <form data-upload>
-        <input type="file" name="video" accept="video/mp4,video/webm" required>
+        <div class="qr-file">
+          <input id="qr-video-file" class="qr-file-input" type="file" name="video" accept="video/mp4,video/webm">
+          <label class="btn btn-em qr-file-btn" for="qr-video-file">${esc(T.chooseFile)}</label>
+          <span class="qr-file-meta" data-file-meta aria-live="polite">${esc(T.noFile)}</span>
+        </div>
         <input name="title" placeholder="${esc(T.titleField)}" maxlength="100" required>
         <input name="caption" placeholder="${esc(T.captionField)}" maxlength="4000">
         <input name="hashtags" placeholder="${esc(T.tagsField)}" maxlength="500" value="#quran #shorts">
         <button class="btn btn-em" type="submit">${esc(T.send)}</button>
       </form>
       <h3>${esc(T.notifications)}</h3>
-      <ul>${(notifications || []).map(n => `<li>${esc(n.text)}${n.url ? ` · <a href="${esc(n.url)}" target="_blank" rel="noopener">YouTube</a>` : ""}</li>`).join("") || `<li>${esc(T.none)}</li>`}</ul>
+      <ul>${(notifications || []).map(n => `<li>${esc(n.text)}${n.url ? ` · <a class="qr-link" href="${esc(n.url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}</li>`).join("") || `<li>${esc(T.none)}</li>`}</ul>
     `;
     wire(mount, { state });
   };
@@ -217,11 +282,31 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         await render();
       } catch (e) { alert(e.message); }
     });
+    const fileInput = body.querySelector('input[name="video"]');
+    fileInput?.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      const meta = body.querySelector("[data-file-meta]");
+      const label = body.querySelector(".qr-file-btn");
+      if (!f) {
+        if (meta) meta.textContent = T.noFile;
+        if (label) label.textContent = T.chooseFile;
+        return;
+      }
+      if (f.size > MAX_VIDEO_BYTES) {
+        if (meta) meta.textContent = `${T.tooBig}: ${formatBytes(f.size)} — ${formatBytes(MAX_VIDEO_BYTES)}`;
+        if (label) label.textContent = T.changeFile;
+        return;
+      }
+      if (meta) meta.textContent = `${f.name} — ${formatBytes(f.size)}`;
+      if (label) label.textContent = T.changeFile;
+    });
+
     body.querySelector("[data-upload]")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const form = new FormData(ev.target);
       const file = form.get("video");
       if (!file || !file.size) return alert("اختر ملف الفيديو");
+      if (file.size > MAX_VIDEO_BYTES) return alert(`${T.tooBig}: ${formatBytes(file.size)} — ${formatBytes(MAX_VIDEO_BYTES)}`);
       const fd = new FormData();
       fd.append("video", file);
       fd.append("title", form.get("title") || "ريلز قرآن");
