@@ -12,6 +12,9 @@ const CONTENT = path.join(ROOT, "content", "articles");
 const CHECK = process.argv.includes("--check");
 
 /* مصدر واحد: نفس ملف public/keep-articles.json الذي يقراه الوركر وbuild_sitemap. */
+/* حارس: لا يعمل السكربت لو قائمة الفهرسة أقدم من المقالات المنشورة — وإلا مقالات حيّة تتحوّل noindex. */
+require("child_process").execFileSync(process.execPath, [path.join(__dirname, "check_keep_list.js")], { stdio: "inherit" });
+
 const KEEP = new Set(JSON.parse(fs.readFileSync(path.join(PUBLIC, "keep-articles.json"), "utf8")));
 
 const META_RE = /<meta\s+name="robots"[^>]*>/i;
