@@ -41,11 +41,15 @@ const pendingFetch = (calls, pending) => (url, { signal }) => {
   const retry = await player.prepare('reciter', verses, null, new AbortController().signal);
   assert.equal(retry.ok, 2); assert.equal(player.cache.size, 2);
 
-  calls = []; player = setup(async url => { calls.push(url); if (url.startsWith('/proxy')) throw Error('proxy down'); return ok(); });
-  const fallback = await player.prepare('reciter', [verses[0]], null, new AbortController().signal);
-  assert.equal(fallback.ok, 1); assert.equal(calls.length, 2); assert(calls[1].startsWith('https://everyayah.com/'));
+  // مصدر الصوت واحد فقط: مسار Quran Foundation. لا يوجد مصدر بديل، ولا يجوز أن يعود
+  // أي احتياطي إلى everyayah (المصدر غير المرخّص أُزيل من المشروع).
+  calls = []; player = setup(async url => { calls.push(url); throw Error('qf down'); });
+  const noSource = await player.prepare('reciter', [verses[0]], null, new AbortController().signal);
+  assert.equal(noSource.ok, 0, 'a failed QF fetch leaves the verse unprepared');
+  assert.equal(calls.length, 1, 'exactly one request per verse, no fallback host');
+  assert(calls[0].startsWith('/api/ayah-audio'), 'audio comes only from the Quran Foundation route');
   calls = []; player = setup(async url => { calls.push(url); return ok(); }); c = new AbortController();
   await assert.rejects(player.prepare('reciter', verses, () => c.abort(), c.signal), /aborted/);
   assert.equal(calls.length, 1); assert.equal(player.cache.size, 1, 'already decoded verse can be reused');
-  console.log('Audio preparation abort PASS: proxy/fallback fetch, decoding, late results, cached retry and progress');
+  console.log('Audio preparation abort PASS: QF-only fetch, decoding, late results, cached retry and progress');
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -145,6 +145,7 @@ npx vercel -Q "$PWD/.vcfg" deploy --prod --yes --scope ansygroups-projects
 - **الباقات** (مجاني/برو/مدى الحياة) معروضة كواجهة — الدفع الإلكتروني خطوة قادمة عند طلبك.
 
 ## ✅ الاختبارات
+- **نموذج التواصل مايتستش بـheadless.** `api.web3forms.com` بيرفض طلبات الـpreflight (OPTIONS ⇒ 403) وبيرد على طلبات الـheadless من غير هيدر `Access-Control-Allow-Origin`، فأي Playwright/Puppeteer بيعطي "فشل CORS" كاذب. الفورم بيبعت `multipart/form-data` (simple request بلا preflight) — وده يتأكد من متصفح حقيقي على الموقع الحي، بمراقبة رد الشبكة (لازم `{"success":true}`) ثم بوصول إيميل التنبيه فعليًا.
 
 - حزمة الاختبارات الدائمة داخل المشروع: **`tests/run.js`** (Playwright) — تُشغَّل ضد الإنتاج أو الخادم المحلي:
 

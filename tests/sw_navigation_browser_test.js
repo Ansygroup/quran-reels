@@ -3,6 +3,8 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
 const { chromium } = require('playwright-core'), chrome = require('@sparticuz/chromium').default;
 const sw = fs.readFileSync(path.join(__dirname, '../public/sw.js'));
+const CACHE_NAME = (sw.toString().match(/const CACHE = "([^"]+)"/) || [])[1];
+assert(CACHE_NAME, 'sw.js must declare a cache name');
 let rootMode = 'normal', rootText = 'HOME-INITIAL';
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://localhost');
@@ -37,7 +39,7 @@ const server = http.createServer((req, res) => {
     assert(await page.evaluate(() => !!navigator.serviceWorker.controller), 'fixture page controlled by service worker');
     return {ctx, page};
   }
-  const getShell = page => page.evaluate(async () => {const c = await caches.open('qr-v92'); const r = await c.match('/'); return r ? r.text() : null;});
+  const getShell = page => page.evaluate(async () => {const c = await caches.open(CACHE_NAME); const r = await c.match('/'); return r ? r.text() : null;});
   const offlineFailure = async (page, url) => { let failed = false; try { await page.goto(url); } catch { failed = true; } assert(failed, 'navigation should fail instead of displaying an unrelated shell'); };
   // An install served an error must not save it as a shell.
   rootMode = 'error';

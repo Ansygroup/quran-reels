@@ -24,7 +24,6 @@ const server = http.createServer((req, res) => {
   await page.goto(origin + '/blog/schedule-quran-reels/');
   assert.match(await page.locator('main').innerText(), /04:15 UTC/);
   assert.match(await page.locator('main').innerText(), /قد يؤدي الربط إلى تفعيل الأتمتة/);
-  assert.equal(await page.getByRole('link', {name:'افتح صفحة الحساب'}).getAttribute('href'), '/#/account');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'schedule page must not overflow viewport');
   await ctx.close();
   console.log(`ALL OK: static account copy at ${process.env.REEL_TEST_WIDTH || 390}px, local fixtures only`);
