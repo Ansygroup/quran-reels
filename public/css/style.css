@@ -568,8 +568,12 @@ table.tbl tr:hover td{background:rgba(255,255,255,.03)}
 }
 .cookie .btn{flex:0 0 auto}
 
+/* مساحة آمنة: الباند والكارت الثابتين تحت الشاشة ميتغطّوش أي خانة في الأداة،
+   والكارت يقعد فوق الباند مش فوق المحتوى */
+body.dock-on #toolMount{padding-bottom:calc(var(--band-h,0px) + var(--card-h,0px) + 28px)}
+
 /* toast */
-.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast-wrap{position:fixed;bottom:calc(22px + var(--band-h,0px));right:22px;z-index:300;display:flex;flex-direction:column;gap:10px}
 .toast{
   background:#10261e;border:1px solid rgba(45,212,160,.4);color:#d7fff0;padding:12px 18px;border-radius:14px;
   box-shadow:0 14px 34px rgba(0,0,0,.5);font-size:.9rem;animation:toastIn .3s ease;max-width:330px;

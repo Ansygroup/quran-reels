@@ -29,12 +29,26 @@ const store = {
 };
 
 /* ---------- إشعارات/تنبيهات ---------- */
+/* ---------- مساحة آمنة للشرايط الثابتة تحت الشاشة ---------- */
+/* باند الكوكيز وكارت الإشعارات مثبّتين فوق المحتوى، فبنحجز مسافتهم أسفل حاوية
+   الأداة (#toolMount) عشان مفيش خانة تفضل مغطّية، والكارت يقعد فوق الباند. */
+function syncDock() {
+  const band = $("#cookieBar");
+  const bandH = band && !band.hidden ? Math.ceil(band.offsetHeight) + 16 : 0;
+  const wrap = $(".toast-wrap");
+  const cardH = wrap && wrap.children.length ? Math.ceil(wrap.offsetHeight) + 22 : 0;
+  document.documentElement.style.setProperty("--band-h", bandH + "px");
+  document.documentElement.style.setProperty("--card-h", cardH + "px");
+  document.body.classList.toggle("dock-on", bandH + cardH > 0);
+}
+
 function toast(msg, type = "ok") {
   let wrap = $(".toast-wrap");
   if (!wrap) { wrap = el("div", { class: "toast-wrap" }); document.body.appendChild(wrap); }
   const t = el("div", { class: "toast" + (type === "err" ? " err" : "") }, esc(msg));
   wrap.appendChild(t);
-  setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".4s"; setTimeout(() => t.remove(), 420); }, 3400);
+  syncDock();
+  setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".4s"; setTimeout(() => { t.remove(); syncDock(); }, 420); }, 3400);
 }
 
 /* ---------- أرقام وعربية ---------- */

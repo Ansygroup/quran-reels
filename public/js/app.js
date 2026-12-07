@@ -133,8 +133,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   const cookieBar = $("#cookieBar"), cookieOk = $("#cookieOk");
   if (cookieBar && cookieOk && !store.get("cookieOk")) {
     cookieBar.hidden = false;
-    cookieOk.addEventListener("click", () => { store.set("cookieOk", 1); cookieBar.hidden = true; });
+    cookieOk.addEventListener("click", () => { store.set("cookieOk", 1); cookieBar.hidden = true; syncDock(); });
   }
+  /* مساحة آمنة: الشرائط الثابتة تحت الشاشة (باند الكوكيز + كارت الإشعارات) */
+  syncDock();
+  addEventListener("resize", syncDock);
+  const mountEl = $("#toolMount");
+  if (mountEl) new MutationObserver(syncDock).observe(mountEl, { childList: true, subtree: true });
 
   // روابط التمرير
   wireAnchor("navCreate", "create");
