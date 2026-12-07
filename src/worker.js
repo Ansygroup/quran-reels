@@ -1,5 +1,6 @@
 import KEEP_ARTICLES_JSON from "../public/keep-articles.json";
 import { handleAutopilot, runAutopilot } from "./autopilot/routes.mjs";
+import { handleCronApi } from "./cron_api.mjs";
 
 // Quran Reels on Cloudflare Workers: static site (assets) + the small public API that ran on Vercel.
 // Ported: /proxy (allow-listed CORS proxy with Range support), /api/ip, /api/app-config.
@@ -306,6 +307,9 @@ export default {
     }
     if (p === "/api/ip") return ip(request);
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
+    /* توافق رجعي: /api/cron/* بتاع سكربت GitHub Actions (تفاصيل القيد في src/cron_api.mjs). */
+    const cronApi = await handleCronApi(request, env, p);
+    if (cronApi) return cronApi;
     const auto = await handleAutopilot(request, env, url);
     if (auto) return auto;
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });
