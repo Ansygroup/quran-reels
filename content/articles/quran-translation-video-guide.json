@@ -31,6 +31,10 @@
       "x": "Two formats, two different jobs"
     },
     {
+      "t": "p",
+      "x": "<i>Pick one per series. Mixing formats inside a series makes every video feel like a different channel.</i>"
+    },
+    {
       "t": "table",
       "head": [
         "Format",
@@ -63,12 +67,15 @@
           "Slowest",
           "Short passages with commentary"
         ]
-      ],
-      "caption": "Pick one per series. Mixing formats inside a series makes every video feel like a different channel."
+      ]
     },
     {
       "t": "p",
       "x": "The split format is the most popular and the most often broken. On a vertical frame, two blocks of text with margins leaves very little room, and the fix is fewer words per screen, not a smaller font."
+    },
+    {
+      "t": "p",
+      "x": "The two formats are the study format, where the viewer wants to compare, and the watching format, where the viewer wants to follow. Most channels make the study format and publish it to an audience that wanted the watching one, which is why bilingual videos often look careful and feel slow."
     },
     {
       "t": "h2",
@@ -90,9 +97,13 @@
     },
     {
       "t": "callout",
-      "kind": "tip",
-      "title": "The back-translation check",
-      "x": "Read your English line aloud and ask what an Arabic reader would think it says. If the two differ in emphasis, the line is doing too much work and the passage is too long."
+      "title": "",
+      "x": "<b>The back-translation check</b> Read your English line aloud and ask what an Arabic reader would think it says. If the two differ in emphasis, the line is doing too much work and the passage is too long.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "Choose for the audience, not for the verse. A translation that is precise and slightly stiff works for a study audience and loses a casual one; a smooth translation gains the casual viewer and needs care on the verses where precision matters. Decide which audience the channel is for before choosing the text."
     },
     {
       "t": "h2",
@@ -117,6 +128,10 @@
     {
       "t": "p",
       "x": "Set the Arabic slightly larger and give it more line spacing than the English. Then check the smallest diacritic at 100 percent zoom on the export, because that is the first detail compression destroys."
+    },
+    {
+      "t": "p",
+      "x": "<i>Sizes assume 1080 px wide. Scale proportionally for other frames.</i>"
     },
     {
       "t": "table",
@@ -151,8 +166,7 @@
           "28–32 px",
           "Small but present"
         ]
-      ],
-      "caption": "Sizes assume 1080 px wide. Scale proportionally for other frames."
+      ]
     },
     {
       "t": "h2",
@@ -167,6 +181,10 @@
       "x": "For sequential formats, show the Arabic while it is recited, then hold the translation alone for a beat after the recitation moves on. That second beat is where comprehension happens, and cutting it to save time is why so many translation videos feel rushed."
     },
     {
+      "t": "p",
+      "x": "If the offset between the Arabic and the English drifts by the end of the video, the cause is usually a cut made after the offset was set. Set the offset last, after all cuts, and check the final ten seconds rather than the first."
+    },
+    {
       "t": "h2",
       "x": "Why two good translations disagree"
     },
@@ -177,6 +195,10 @@
     {
       "t": "p",
       "x": "Knowing this changes how you handle disagreement on screen. Instead of picking a side silently, you can present the passage without editorialising, or, if the difference matters to the video's point, say plainly that translations differ here. A viewer who is told the truth about interpretation trusts the channel more, not less."
+    },
+    {
+      "t": "p",
+      "x": "One more reason translations disagree: the target language has no exact equivalent for some Arabic terms, so each translator chooses a different approximation. Where that happens, a video is better off leaving the term in Arabic and explaining it in one line than pretending English has the word."
     },
     {
       "t": "h2",
@@ -201,6 +223,138 @@
     },
     {
       "t": "h2",
+      "x": "Which English translation, and why it is not one choice"
+    },
+    {
+      "t": "p",
+      "x": "There is no single English translation that is best for every verse. Some render meaning closely and read awkwardly; some read beautifully and blur a term that matters. For a video, the practical rule is to choose one translation and stay with it, so that a viewer who follows your channel hears the same voice."
+    },
+    {
+      "t": "p",
+      "x": "Then check the verses that matter to your video against a second translation. Where the two disagree on something important, say so in the description rather than pretending the disagreement does not exist. That is more honest and it is also more interesting to watch."
+    },
+    {
+      "t": "h2",
+      "x": "The text you put on screen is not the verse"
+    },
+    {
+      "t": "p",
+      "x": "An English translation is a human attempt to convey meaning, not the Quran itself. A video that places the translation where the verse normally sits invites viewers to treat it as the verse. The layout can prevent that: the Arabic stays primary, and the translation is clearly subordinate."
+    },
+    {
+      "t": "p",
+      "x": "Label it in the video itself, once, in small type: English rendering. It costs nothing and it settles the question a viewer would otherwise ask in the comments. The same distinction is why rights for the translation differ from rights for the text."
+    },
+    {
+      "t": "h2",
+      "x": "Rights: the translation belongs to its translator"
+    },
+    {
+      "t": "p",
+      "x": "A translation is a separate work with its own copyright, and being free to read online is not the same as being free to publish. Some translations are old enough to be in the public domain; many modern ones are not, and their publishers state terms on their sites."
+    },
+    {
+      "t": "p",
+      "x": "Check the publisher's page for the translation you intend to use, and record what it says. If the terms are unclear, use a translation whose terms are clear or whose age puts it in the public domain. The wider frame for these questions is in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+    },
+    {
+      "t": "p",
+      "x": "And note the edition, not just the name. Two translations by the same translator can exist in different editions with different wording, and the edition is what a viewer would compare against if they checked your line."
+    },
+    {
+      "t": "h2",
+      "x": "Two layouts that work on a phone"
+    },
+    {
+      "t": "p",
+      "x": "The first layout is stacked: Arabic on top, English beneath, both centred, with a visible gap. It reads in the order most viewers expect and it keeps the two languages from competing. The second is alternating: Arabic line, then its English, then the next Arabic line. It is clearer for study and slower for watching."
+    },
+    {
+      "t": "p",
+      "x": "Choose one and stay with it across videos. A channel that alternates layouts between videos makes each one feel like a different project, and the viewer has to relearn how to read the screen every time."
+    },
+    {
+      "t": "h2",
+      "x": "Timing two languages without losing the recitation"
+    },
+    {
+      "t": "p",
+      "x": "When two languages share the screen, the Arabic must follow the voice and the English must follow the Arabic. If the English arrives first, the viewer reads ahead and stops listening; if it arrives late, they wait for it and lose the recitation. The English should appear a beat after the Arabic line and stay until the next Arabic line begins."
+    },
+    {
+      "t": "p",
+      "x": "The practical method is to time the Arabic against the audio first, then offset the English by a fixed small delay for the whole video. A fixed offset looks consistent; per-line adjustments look nervous."
+    },
+    {
+      "t": "h2",
+      "x": "Where translations disagree, and what to do about it"
+    },
+    {
+      "t": "p",
+      "x": "Two translations can differ because the Arabic word has two senses, because the translators chose different English registers, or because one is more literal. For a video, the disagreement is not a problem to hide; it is a reason to keep the video short and the commentary honest."
+    },
+    {
+      "t": "p",
+      "x": "If a verse's meaning depends on a choice between two renderings, pick a verse that does not, or add one sentence of context in the description. A video that needs a footnote to be correct is a video that will be misunderstood by most of the people who see it."
+    },
+    {
+      "t": "p",
+      "x": "If you are unsure which rendering is right for a verse, that verse is not the one to build a video around. There are enough verses whose meaning is clear in any translation, and choosing one of those is not a compromise."
+    },
+    {
+      "t": "h2",
+      "x": "When commentary helps and when it hurts"
+    },
+    {
+      "t": "p",
+      "x": "Commentary helps when the verse is short and its context is not obvious, and it hurts when it takes more time than the verse itself. The ratio that works is one sentence of context to three or four lines of text, and it should come after the verse, not before."
+    },
+    {
+      "t": "p",
+      "x": "Commentary should also be attributable. If you are summarising a scholar's explanation, say whose it is; if it is your own reading, say that. A viewer who cannot tell the difference will assume the strongest reading is the text's."
+    },
+    {
+      "t": "h2",
+      "x": "The review step that catches the worst errors"
+    },
+    {
+      "t": "p",
+      "x": "Before publishing, have someone who reads both languages watch the video with the sound off and then with the sound on. With the sound off they check that the two languages line up on screen; with the sound on they check that the English corresponds to what is being recited at that moment."
+    },
+    {
+      "t": "p",
+      "x": "This takes ten minutes and catches the errors that are invisible to the person who built the video, because they know what they meant. It is the single highest-value step in the whole process, and it is the one most often skipped."
+    },
+    {
+      "t": "h2",
+      "x": "Errors that make a translation video misleading"
+    },
+    {
+      "t": "p",
+      "x": "The worst error is a translation line paired with the wrong Arabic line, which produces a meaning nobody wrote. The second is a translation that drops a qualifier, turning a conditional into a statement. The third is commentary placed where it reads as part of the verse."
+    },
+    {
+      "t": "p",
+      "x": "All three are caught by the review step above, and none is caught by reading the script in order. That is why the review is done on the finished video rather than on the text, and why it is worth doing even when the video is short."
+    },
+    {
+      "t": "h2",
+      "x": "A workflow that keeps both languages honest"
+    },
+    {
+      "t": "p",
+      "x": "The workflow is: choose the verse, choose one translation and record its terms, lay out both languages, time the Arabic to the audio, offset the English, add at most one sentence of context, review with the sound off and on, then publish with the translation named in the description."
+    },
+    {
+      "t": "p",
+      "x": "It is not a fast workflow, and it produces a video that can be defended line by line. For content that puts a human rendering next to a sacred text, defensible is the standard worth aiming at. If you are still building the rest of the video, the steps are in <a href='/en/articles/quran-video-how-to-first-video/'>the first video walkthrough</a>, and the layout questions are covered in <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a>."
+    },
+    {
+      "t": "p",
+      "x": "And write the translation and its edition into the description, every time. It takes one line, and it is the first thing anyone will ask for when they want to check your work."
+    },
+    {
+      "t": "h2",
       "x": "A review step worth the time"
     },
     {
@@ -214,6 +368,70 @@
     {
       "t": "p",
       "x": "This check takes about two minutes per video and it is the difference between a translation video that respects its audience and one that quietly misleads them."
+    },
+    {
+      "t": "p",
+      "x": "The reviewer should not be the person who made the video, and they should not need to know the software. All they need is both languages and the willingness to say that a line is in the wrong place."
+    },
+    {
+      "t": "h2",
+      "x": "Subtitles versus burned-in text for translations"
+    },
+    {
+      "t": "p",
+      "x": "A burned-in translation is part of the picture: it cannot be turned off, cannot be corrected later, and cannot be searched. An uploaded subtitle file can be switched off, corrected, and translated again into a third language without re-rendering the video."
+    },
+    {
+      "t": "p",
+      "x": "The split that works is to burn the Arabic into the picture and upload the English as a subtitle track. The verse always looks as designed, and the translation stays editable. It also lets a viewer who does not want the translation watch without it."
+    },
+    {
+      "t": "h3",
+      "x": "Typography for English under Arabic"
+    },
+    {
+      "t": "p",
+      "x": "English set under Arabic needs a different size and weight than it would need alone. The Arabic script carries more visual weight per word, so English at the same size looks smaller and thinner. Increase the English size slightly and use a regular weight rather than a light one."
+    },
+    {
+      "t": "p",
+      "x": "Line length matters too. English lines that run the full width under a short Arabic line look unbalanced, and lines that are too narrow break in the middle of a clause. Aim for lines of similar visual width to the Arabic above them, not similar word counts."
+    },
+    {
+      "t": "h2",
+      "x": "What a viewer actually reads"
+    },
+    {
+      "t": "p",
+      "x": "Most viewers read one language and glance at the other. That means the language they read must be complete and correctly placed, and the other must be present without competing. If you do not know which language your audience reads, look at which comments come in which language."
+    },
+    {
+      "t": "p",
+      "x": "This is also why bilingual videos perform better on channels that have decided who they are for. A video that tries to serve both audiences equally usually serves neither, because the layout has to choose a primary language whether or not the maker admits it."
+    },
+    {
+      "t": "p",
+      "x": "If your audience is mixed and you must choose, choose the language of the comments. The comments are the only evidence you have of who actually watches, and they are more reliable than the audience you imagined when you started."
+    },
+    {
+      "t": "h2",
+      "x": "Accessibility: the part that is easy to forget"
+    },
+    {
+      "t": "p",
+      "x": "A translation video is often watched with the sound off, which makes the on-screen text the whole content. That raises the bar on contrast and size, and it means the text must be readable at a glance rather than studied. Test it on a phone in daylight, as with any text-heavy video."
+    },
+    {
+      "t": "p",
+      "x": "It also means the video should make sense without audio. If the meaning depends on hearing the recitation, say so in the description, and consider a version with larger text for viewers who cannot hear it."
+    },
+    {
+      "t": "p",
+      "x": "And add a plain-language caption to any video that has no narration in the viewer language. A caption is not the same as a subtitle track, and it is the difference between a video that is accessible and one that is only accessible to people who already know the text."
+    },
+    {
+      "t": "p",
+      "x": "And keep the text off the very bottom of the frame. Captions and platform controls sit there, and a translation placed low will be covered on exactly the devices where the viewer needs it most."
     },
     {
       "t": "h2",
@@ -232,28 +450,54 @@
     {
       "t": "p",
       "x": "Each of these is a small editing slip with a large consequence: a viewer who does not read Arabic has no way to check, and takes your frame as the text. That is the responsibility the format carries."
+    },
+    {
+      "t": "callout",
+      "title": "",
+      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "One you can name and whose publisher's terms allow your use. Consistency matters more than which one you pick, because viewers learn to trust a named source."
+    },
+    {
+      "t": "p",
+      "x": "Shorten the passage, not the wording. Editing a translation produces a text nobody published, and it can shift the meaning."
+    },
+    {
+      "t": "p",
+      "x": "A translation is a separate creative work with its own rights. Check the publisher's terms, and keep the page you checked."
+    },
+    {
+      "t": "p",
+      "x": "No. Arabic needs slightly more size and more line spacing because of diacritics. Equal sizes make Arabic cramped and English sparse."
+    },
+    {
+      "t": "p",
+      "x": "The length of the recitation of that ayah plus about half a second. In sequential formats, hold the translation alone for a beat after the recitation moves on."
     }
   ],
   "faq": [
     [
       "Which translation should I use in videos?",
-      "One you can name and whose publisher's terms allow your use. Consistency matters more than which one you pick, because viewers learn to trust a named source."
+      ""
     ],
     [
       "Can I shorten a translation to fit the screen?",
-      "Shorten the passage, not the wording. Editing a translation produces a text nobody published, and it can shift the meaning."
+      ""
     ],
     [
       "Do I need permission to use a translation?",
-      "A translation is a separate creative work with its own rights. Check the publisher's terms, and keep the page you checked."
+      ""
     ],
     [
       "Should Arabic and English be the same size?",
-      "No. Arabic needs slightly more size and more line spacing because of diacritics. Equal sizes make Arabic cramped and English sparse."
+      ""
     ],
     [
       "How long should each screen stay up?",
-      "The length of the recitation of that ayah plus about half a second. In sequential formats, hold the translation alone for a beat after the recitation moves on."
+      ""
     ]
   ],
   "cta": {
