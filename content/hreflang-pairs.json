@@ -1,12 +1,50 @@
 [
-  {"ar": "/articles/islamic-inheritance-steps-ar/", "en": "/en/articles/islamic-inheritance-calculator-guide/"},
-  {"ar": "/articles/khatma-plan-30-days-ar/", "en": "/en/articles/quran-khatma-30-days/"},
-  {"ar": "/articles/prayer-times-by-location-ar/", "en": "/en/articles/prayer-times-calculation-guide/"},
-  {"ar": "/articles/qibla-from-my-location-ar/", "en": "/en/articles/qibla-compass-accuracy/"},
-  {"ar": "/articles/zakat-egp-calculator/", "en": "/en/articles/zakat-gold-savings-guide/"},
-  {"ar": "/ar/prayer-times/", "en": "/en/prayer-times/"},
-  {"ar": "/ar/quran-video-tiktok/", "en": "/en/quran-video-tiktok/"},
-  {"ar": "/ar/quran-video-with-translation/", "en": "/en/quran-video-with-translation/"},
-  {"ar": "/ar/islamic-tools/", "en": "/en/tools/"},
-  {"ar": "/articles/", "en": "/en/articles/"}
+ {
+  "ar": "/articles/islamic-inheritance-steps-ar/",
+  "en": "/en/articles/islamic-inheritance-calculator-guide/"
+ },
+ {
+  "ar": "/articles/khatma-plan-30-days-ar/",
+  "en": "/en/articles/quran-khatma-30-days/"
+ },
+ {
+  "ar": "/articles/prayer-times-by-location-ar/",
+  "en": "/en/articles/prayer-times-calculation-guide/"
+ },
+ {
+  "ar": "/articles/qibla-from-my-location-ar/",
+  "en": "/en/articles/qibla-compass-accuracy/"
+ },
+ {
+  "ar": "/articles/zakat-egp-calculator/",
+  "en": "/en/articles/zakat-gold-savings-guide/"
+ },
+ {
+  "ar": "/ar/prayer-times/",
+  "en": "/en/prayer-times/"
+ },
+ {
+  "ar": "/ar/quran-video-tiktok/",
+  "en": "/en/quran-video-tiktok/"
+ },
+ {
+  "ar": "/ar/quran-video-with-translation/",
+  "en": "/en/quran-video-with-translation/"
+ },
+ {
+  "ar": "/ar/islamic-tools/",
+  "en": "/en/tools/"
+ },
+ {
+  "ar": "/articles/",
+  "en": "/en/articles/"
+ },
+ {
+  "ar": "/ar/qibla-direction/",
+  "en": "/en/qibla-direction/"
+ },
+ {
+  "ar": "/ar/quran-video-maker/",
+  "en": "/en/quran-video-maker/"
+ }
 ]
