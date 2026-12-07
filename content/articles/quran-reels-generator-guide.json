@@ -31,6 +31,10 @@
       "x": "What a generator actually automates"
     },
     {
+      "t": "p",
+      "x": "<i>The bottom half of this table is where the videos live or die.</i>"
+    },
+    {
       "t": "table",
       "head": [
         "Step",
@@ -68,8 +72,7 @@
           "No",
           "And the most common weak point"
         ]
-      ],
-      "caption": "The bottom half of this table is where the videos live or die."
+      ]
     },
     {
       "t": "p",
@@ -97,6 +100,10 @@
       ]
     },
     {
+      "t": "p",
+      "x": "There is a second kind of sameness that is harder to see: the same verse. Channels that rely on a generator often reach for the same twenty short verses, because those fit the template, and a viewer who follows three such channels sees the same text three times in a week. Choosing a less common verse is free and immediately distinguishing."
+    },
+    {
       "t": "h2",
       "x": "The licence question nobody asks"
     },
@@ -107,6 +114,10 @@
     {
       "t": "p",
       "x": "Use your own recording, audio released under a licence that permits your use, or audio you have written permission for. Save the licence page or the message in the project folder. This takes two minutes and is the difference between a channel that survives a claim and one that starts over."
+    },
+    {
+      "t": "p",
+      "x": "Generators rarely display the licence of the audio they ship with, and some ship with music they have no right to redistribute. If your channel grows, that is the first thing a rights holder will find, and it is the one problem you cannot fix by re-exporting."
     },
     {
       "t": "h2",
@@ -122,16 +133,20 @@
     },
     {
       "t": "callout",
-      "kind": "tip",
-      "title": "The mute test",
-      "x": "Watch the export with the sound off. If you cannot follow which words are being said from the text alone, the timing is wrong, and most of your viewers will watch it exactly that way."
+      "title": "",
+      "x": "<b>The mute test</b> Watch the export with the sound off. If you cannot follow which words are being said from the text alone, the timing is wrong, and most of your viewers will watch it exactly that way.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "Reading speed is the setting generators never get right, because they time text to the audio rather than to a reader. A line that appears for two seconds may be perfect for a native reader and impossible for someone reading slowly, and the platform will count the exit as a content problem rather than a timing one."
     },
     {
       "t": "h2",
       "x": "A workflow that uses the tool properly"
     },
     {
-      "t": "steps",
+      "t": "ol",
       "items": [
         "Choose five passages for the week by hand, and write one sentence about why each one.",
         "Confirm the audio source and licence for each, and save the evidence.",
@@ -146,12 +161,128 @@
       "x": "That is roughly forty minutes for five videos once the preset exists. The generator did the rendering; you did the five decisions that make the videos worth publishing."
     },
     {
+      "t": "p",
+      "x": "The workflow that holds up is unglamorous: choose the verse and the recitation first, write the cut points down, build one video completely, watch it on a phone, then batch the rest using the same settings. The batch is fast because the decisions were made once, not because the tool is clever."
+    },
+    {
       "t": "h2",
       "x": "When a generator is the wrong tool"
     },
     {
       "t": "p",
       "x": "If your plan is to publish fifty videos a day from a spreadsheet of verses, a generator will do it and the account will not grow. Volume without selection is the fastest way to look like every other automated channel, and it also multiplies any rights mistake by fifty."
+    },
+    {
+      "t": "p",
+      "x": "A generator is the wrong tool when the video needs a human presence, a specific place, or a visual argument that builds across a minute. Those are worth editing by hand. Using a generator for them produces something that looks like every other video and says less. For those, <a href='/en/articles/quran-video-editing-capcut/'>editing on a phone</a> gives you the control a template cannot."
+    },
+    {
+      "t": "h2",
+      "x": "What you can safely let the tool decide"
+    },
+    {
+      "t": "p",
+      "x": "A generator makes hundreds of decisions you never see: where the line breaks, how long the text stays, how fast it fades, which font pairs with which background. Most of those decisions are fine. The ones that are not fine are the ones that touch the meaning of the verse, and those are the ones you must keep."
+    },
+    {
+      "t": "p",
+      "x": "The rule that works: let the tool decide anything a viewer would not notice, and decide yourself anything that changes what the verse appears to say. Line breaks and fades are invisible when they are wrong; a verse cut in the wrong place is not."
+    },
+    {
+      "t": "h2",
+      "x": "The three settings that ruin a batch"
+    },
+    {
+      "t": "p",
+      "x": "In practice, three settings cause most of the damage. Auto-trim, which cuts the recitation to fit a template length. Auto-break, which splits lines by character count rather than by meaning. Auto-speed, which stretches audio to fill a fixed duration. All three save minutes and cost credibility."
+    },
+    {
+      "t": "p",
+      "x": "Turn all three off before your first export, and turn them back on only for content where the meaning does not depend on where a line ends. If you cannot tell whether a setting affects meaning, test it on one verse you know well and listen to the result."
+    },
+    {
+      "t": "h2",
+      "x": "Templates and the illusion of variety"
+    },
+    {
+      "t": "p",
+      "x": "A template library feels like variety, but viewers recognise the template before they recognise the verse. Five templates rotated across twenty videos still produce a recognisable look. Real variety comes from changing what is on the screen, not from changing which frame surrounds it."
+    },
+    {
+      "t": "p",
+      "x": "The cheaper approach is one template used well, with variation inside it: different verse lengths, different amounts of text, different silences. That reads as a channel with a style. Ten templates used carelessly reads as ten channels, none of them yours."
+    },
+    {
+      "t": "h2",
+      "x": "Audio: what generators get wrong"
+    },
+    {
+      "t": "p",
+      "x": "Most generators ship with a small audio library, and most of that library is either unlicensed for your use or too compressed to sound good. The tool will not warn you. It will happily export a video built on a file you have no right to publish. The three layers that question splits into are explained in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+    },
+    {
+      "t": "p",
+      "x": "The fix is to bring your own audio and check it once, properly: who published it, what licence is stated, and whether republishing is allowed. Doing that check for one file takes two minutes and covers every video you build on it. Skipping it is the single most expensive shortcut in this workflow."
+    },
+    {
+      "t": "h2",
+      "x": "Export settings the tool hides"
+    },
+    {
+      "t": "p",
+      "x": "Generators often default to a resolution and bitrate chosen for file size rather than quality. A vertical video exported at a low bitrate looks acceptable on a phone and visibly soft on a larger screen, and platforms re-encode what you upload, so the loss compounds. Check the export panel once and set it deliberately. The numbers that matter, and what each platform does to them, are set out in <a href='/en/articles/quran-video-export-specs/'>export settings that actually matter</a>."
+    },
+    {
+      "t": "p",
+      "x": "Keep the settings you chose in a note, because the next update may reset them. A two-line note with resolution, frame rate and bitrate saves you from discovering a soft batch after you have published ten videos."
+    },
+    {
+      "t": "h2",
+      "x": "Working with a generator on a phone"
+    },
+    {
+      "t": "p",
+      "x": "Phone-based generators are genuinely useful when you are away from a desk, but they compress harder and give you less control over timing. Use them for drafts and for testing a verse, not for the final file of a video you care about. A draft made on a phone and finished on a desktop is a reasonable split."
+    },
+    {
+      "t": "p",
+      "x": "The other phone constraint is storage and heat. Long batches on a phone produce warm devices and interrupted exports, and an interrupted export can leave a half-written file that looks complete. Export one at a time and check each file plays to the end."
+    },
+    {
+      "t": "h2",
+      "x": "Collaboration: handing a batch to someone else"
+    },
+    {
+      "t": "p",
+      "x": "If someone else runs the tool for you, the risk shifts from settings to instructions. Write down what must never be automated: the verse text, the cut points, the audio source. Everything else can be delegated, but those three must be checked by a person who reads Arabic and knows the passage."
+    },
+    {
+      "t": "p",
+      "x": "Ask for the project files, not only the exports. A batch you cannot reopen is a batch you cannot correct, and corrections after publishing are the expensive kind."
+    },
+    {
+      "t": "h2",
+      "x": "Cost: what free tiers actually limit"
+    },
+    {
+      "t": "p",
+      "x": "Free tiers usually limit exports, watermark, or resolution, and the limit that hurts is not the watermark but the export count. A tool that allows three exports a month cannot support a channel that publishes daily, however good its templates are."
+    },
+    {
+      "t": "p",
+      "x": "Before paying, count what you actually need per week and compare that to the limit, not to the feature list. Most people need far fewer exports than they assume, and far more control over timing than any tier provides."
+    },
+    {
+      "t": "h2",
+      "x": "A checklist before you press export"
+    },
+    {
+      "t": "p",
+      "x": "Five things, in this order: the verse is complete and correctly cut, the line breaks fall at natural pauses, the audio is one you may publish, the text stays on screen long enough to read, and the file plays to the end. If all five hold, the video is ready regardless of how it looks."
+    },
+    {
+      "t": "p",
+      "x": "Keep the checklist where you export, not in a document you open monthly. A checklist you have to remember to consult is a checklist that will be skipped on the day you are in a hurry, which is the day it matters."
     },
     {
       "t": "h2",
@@ -168,6 +299,78 @@
     {
       "t": "p",
       "x": "And keep the batch to what you can actually check. Ten rendered videos you never watched is ten chances to publish a clipped word or a mistimed line. Five rendered and five checked beats ten rendered and none checked."
+    },
+    {
+      "t": "h2",
+      "x": "What a generator cannot fix"
+    },
+    {
+      "t": "p",
+      "x": "A generator cannot fix a bad verse choice, a recitation you do not have the right to use, or a cut that breaks a sentence. Those three account for most of the difference between a video that is watched and one that is skipped, and none of them lives in the tool."
+    },
+    {
+      "t": "p",
+      "x": "This is worth saying plainly because the marketing implies otherwise. The tool is fast at assembling; it is not making editorial decisions. Every minute you spend choosing the verse is worth more than an hour of template browsing."
+    },
+    {
+      "t": "h2",
+      "x": "Choosing a verse that fits a template"
+    },
+    {
+      "t": "p",
+      "x": "Most people do this backwards: they pick a template, then look for a verse that fits the space. The result is a verse chosen for its length rather than its meaning, and viewers hear that immediately even if they cannot say why."
+    },
+    {
+      "t": "p",
+      "x": "Choose the verse first, then adjust the template to it: change the font size, add a second screen, or let the text run longer. A template is a container, and containers can be resized. A verse cannot."
+    },
+    {
+      "t": "h2",
+      "x": "Subtitles and translations inside a generator"
+    },
+    {
+      "t": "p",
+      "x": "Generator subtitle tracks are convenient and usually wrong in the same way: they break at character limits, so the English line breaks in the middle of a clause while the Arabic above it stays whole. The mismatch makes the translation look careless even when the words are right."
+    },
+    {
+      "t": "p",
+      "x": "If you need a translation, set the line breaks yourself and check that each English line corresponds to a full Arabic phrase. That is slower than accepting the default, and it is the difference between a bilingual video and a video with two languages fighting each other."
+    },
+    {
+      "t": "h2",
+      "x": "One export, several platforms"
+    },
+    {
+      "t": "p",
+      "x": "A single export rarely fits every platform, but you do not need a new design for each one. Export once at the highest quality you can, then trim the length for the platforms that need it. Re-cropping a finished file is cheap; rebuilding the project for each platform is not."
+    },
+    {
+      "t": "p",
+      "x": "Keep the project file with the export. When a platform changes its preferred dimensions, you will want to re-export rather than start again, and the projects you kept are the only ones you can re-export."
+    },
+    {
+      "t": "h2",
+      "x": "Keeping a record of what you published"
+    },
+    {
+      "t": "p",
+      "x": "A simple log, one line per video: date, verse reference, reciter, template, and the licence source for the audio. It takes ten seconds and it answers the two questions that eventually arrive: what have I already published, and can I prove I was allowed to use this audio."
+    },
+    {
+      "t": "p",
+      "x": "The log also shows patterns you would otherwise miss, such as a template that keeps underperforming or a reciter whose files keep getting removed. Both are easier to see in a list than in memory."
+    },
+    {
+      "t": "h3",
+      "x": "The first ten videos"
+    },
+    {
+      "t": "p",
+      "x": "Treat the first ten as a calibration batch, not as a launch. Vary one thing at a time, keep everything else fixed, and write down what happened. Ten videos made this way teach more than fifty made in a hurry, because you can attribute the difference to a cause."
+    },
+    {
+      "t": "p",
+      "x": "By the end of ten you should know three things: which verse length your audience finishes, which template reads clearly on a phone, and how long your export and check cycle actually takes. Those three numbers are your real production plan."
     },
     {
       "t": "h2",
@@ -200,28 +403,62 @@
     {
       "t": "p",
       "x": "Fix it before the batch, not after. Editing five rendered videos is cheaper than re-rendering twenty."
+    },
+    {
+      "t": "callout",
+      "title": "",
+      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "Measure completion, not views. Views tell you that a thumbnail worked; completion tells you whether the verse and the timing held someone to the end. Ten videos with completion data are worth more than a hundred with views only, because only one of those numbers tells you what to change."
+    },
+    {
+      "t": "p",
+      "x": "Completion is the only number that tells you whether the verse and the timing held someone to the end, and it is the number a generator has no opinion about. Views tell you a thumbnail worked; completion tells you the video did. And neither number means anything if the verse was cut in the wrong place."
+    },
+    {
+      "t": "p",
+      "x": "It renders a frame with text and audio and exports a vertical video. It does not choose verses, verify audio licences, or write titles, and those are the parts that decide whether the video works."
+    },
+    {
+      "t": "p",
+      "x": "Only if the audio is yours, licensed, or used with written permission. A generator accepts any file, which means the rights check is entirely on you."
+    },
+    {
+      "t": "p",
+      "x": "Because they use one template, one background and one duration. Two or three deliberate variants, rotated, are enough to stop the feed looking mechanical."
+    },
+    {
+      "t": "p",
+      "x": "Shift the whole text track 150 to 300 milliseconds earlier so the eye arrives before the ear. Then check that the final word is not clipped."
+    },
+    {
+      "t": "p",
+      "x": "Yes for the rendering and export time, no for the editorial work. Use it to skip the setup, and keep the verse selection and licence checks manual."
     }
   ],
   "faq": [
     [
       "What does a Quran reels generator actually do?",
-      "It renders a frame with text and audio and exports a vertical video. It does not choose verses, verify audio licences, or write titles, and those are the parts that decide whether the video works."
+      ""
     ],
     [
       "Can I publish generated videos without rights issues?",
-      "Only if the audio is yours, licensed, or used with written permission. A generator accepts any file, which means the rights check is entirely on you."
+      ""
     ],
     [
       "Why do generated Quran accounts all look the same?",
-      "Because they use one template, one background and one duration. Two or three deliberate variants, rotated, are enough to stop the feed looking mechanical."
+      ""
     ],
     [
       "How do I fix text that appears too late?",
-      "Shift the whole text track 150 to 300 milliseconds earlier so the eye arrives before the ear. Then check that the final word is not clipped."
+      ""
     ],
     [
       "Is a generator worth it for a small channel?",
-      "Yes for the rendering and export time, no for the editorial work. Use it to skip the setup, and keep the verse selection and licence checks manual."
+      ""
     ]
   ],
   "cta": {
