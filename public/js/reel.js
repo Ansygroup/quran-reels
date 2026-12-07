@@ -922,12 +922,14 @@ const ReelRecorder = {
   _rec: null, _chunks: [], _abort: false,
 
   pickMime() {
+    /* MP4 بس لما AAC متاح فعلًا: MP4 بـOpus بيفتح على أندرويد وبيفشل على آيفون وواتساب،
+       فبنفضّل WebM (VP9/Opus) بدل ما نسلّم ملف .mp4 مش متوافق. */
     const cands = [
       "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
-      "video/mp4",
+      "video/mp4;codecs=avc1.4D401E,mp4a.40.2",
+      "video/mp4;codecs=avc1.640028,mp4a.40.2",
       "video/webm;codecs=vp9,opus",
       "video/webm;codecs=vp8,opus",
-      "video/webm;codecs=h264,opus",
       "video/webm",
     ];
     for (const m of cands) {
@@ -979,6 +981,7 @@ const ReelRecorder = {
     if (audioRequired && audioCtx?.state !== "running") await this.waitForAudio(audioCtx, signal);
     if (!audioAvailable()) throw audioError();
     const mime = this.pickMime();
+    let actualMime = mime || "video/webm";
     const total = player.totalDuration();
     const stream = canvas.captureStream(30);
     let rec;
@@ -989,6 +992,7 @@ const ReelRecorder = {
         mimeType: mime || undefined,
         videoBitsPerSecond: canvas.height >= 1900 ? 9_000_000 : 5_000_000,
       });
+      actualMime = rec.mimeType || mime || "video/webm";
       onStage && onStage("recording");
       renderer.state.elapsed = 0;
       renderer.state.total = total;
@@ -1034,12 +1038,12 @@ const ReelRecorder = {
         if (settled) return;
         if (!finishing) { fail(new Error("توقف تسجيل الفيديو قبل اكتماله")); return; }
         if (!audioAvailable()) { fail(audioError()); return; }
-        const blob = new Blob(chunks, { type: mime || "video/webm" });
+        const blob = new Blob(chunks, { type: actualMime });
         if (!blob.size) { fail(new Error("ملف الفيديو الناتج فارغ")); return; }
         settled = true;
         cleanup();
         onProgress && onProgress(1, total, total);
-        resolve({ blob, mime: mime || "video/webm" });
+        resolve({ blob, mime: actualMime });
       };
       audioTracks.forEach(t => t.addEventListener("ended", onAudioEnded));
       audioCtx?.addEventListener("statechange", onAudioState);

@@ -8,6 +8,7 @@
 @font-face{font-family:'Amiri';src:url('../fonts/Amiri-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 @font-face{font-family:'AmiriQuran';src:url('../fonts/AmiriQuran.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Scheherazade';src:url('../fonts/ScheherazadeNew.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'QR Emoji';src:url('../fonts/qr-emoji.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+2000-2BFF,U+1F000-1FAFF,U+FE0F}
 
 :root{
   --bg:#050f0c;
@@ -32,7 +33,7 @@
   --shadow:0 24px 60px rgba(0,0,0,.45);
   --grad-gold:linear-gradient(135deg,#f7e6b0,#d4af37 55%,#b8912b);
   --grad-em:linear-gradient(135deg,#2dd4a0,#0e9f6e);
-  --font-ui:'Tajawal',system-ui,'Segoe UI',sans-serif;
+  --font-ui:'Tajawal',system-ui,'Segoe UI',sans-serif,'QR Emoji';
   --font-quran:'Scheherazade','AmiriQuran','Amiri',serif;
 }
 
@@ -1070,3 +1071,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 #view-account #acctPlatforms .chk{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border:1px solid rgba(202,224,208,.12);border-radius:10px;background:rgba(255,255,255,.025)}
 #view-account #acctPlatforms .chk:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 #view-account #acctPlatforms input{accent-color:#26b98d}
+
+/* أيقونات SVG داخلية - بديل الإيموجي اللي بيطلع مربع فاضي على أجهزة معينة */
+.svi{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:.35em;flex:0 0 auto}
+.step-card .s-ic .svi{width:1.7rem;height:1.7rem;margin:0}
+.panel-title .ic .svi{margin:0}

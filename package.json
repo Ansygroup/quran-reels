@@ -40,6 +40,7 @@
     "test:claim": "node tests/publish_claim_test.js",
     "test:relink": "node tests/relink_resume_test.js",
     "test:tokens": "node tests/token_handling_test.js",
-    "test:channels": "node tests/channel_coverage_test.js"
+    "test:channels": "node tests/channel_coverage_test.js",
+    "deploy:cf": "node scripts/bump_sw_cache.js && npx wrangler@4 deploy --keep-vars"
   }
 }

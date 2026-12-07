@@ -14,5 +14,5 @@ const folders = rows.filter(r => !r.chapter);
 assert.equal(new Set(folders.map(r => r.folder)).size, folders.length, 'recording folders must be distinct');
 assert.deepEqual([...folders.map(r => r.folder)].sort(), [...auto.map(r => r.id)].sort(), 'manual and automation folders differ; update inventory and investigate');
 for (const r of rows.filter(r => r.chapter)) assert(!auto.some(a => a.id === r.folder), 'chapter reciter must not enter automation yet: ' + r.id);
-assert.equal(rows.find(r => r.id === 'SaadAlGhamadi').folder, 'Ghamadi_40kbps');
+assert.equal(rows.find(r => r.id === 'SaadAlGhamadi'), undefined, 'قارئ EveryAyah غير المرخّص لازم يفضل مش موجود');
 console.log('ALL OK: read-only source inventory matches configured manual and automation folders; no rights validated');

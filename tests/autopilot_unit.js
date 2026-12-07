@@ -4,7 +4,7 @@ const autopilotApi = require("../api/autopilot");
 const quran = require("../public/data/quran-uthmani.json");
 
 assert.equal(CONTENT_MODES.size, 5);
-assert.equal(RECITERS.length, 47);
+assert.equal(RECITERS.length, 0, "the automation catalog holds no unlicensed reciter");
 assert.ok(RECIPES.length >= 70, "curated rotation should include the prepared recipe library");
 for (const recipe of RECIPES) {
   assert.equal(recipe.title, recipe.title.normalize("NFC"));

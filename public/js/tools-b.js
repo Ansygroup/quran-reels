@@ -303,7 +303,7 @@ registerTool("khatma", {
         </div>
       </div>
       <div class="panel">
-        <div class="panel-title"><span class="ic">🗓️</span> جدول الخطة</div>
+        <div class="panel-title"><span class="ic"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></span> جدول الخطة</div>
         <div style="overflow:auto"><table class="tbl" data-plan></table></div>
       </div>` });
     root.appendChild(shell);
@@ -355,6 +355,7 @@ registerTool("khatma", {
     };
     $s("[data-days]").addEventListener("change", e => {
       const days = +e.target.value;
+      if (doneDays.length && !confirm("تغيير عدد الأيام هيبدأ خطة جديدة ويمسح تقدّمك الحالي (" + doneDays.length + " يوم). تكمل؟")) { e.target.value = String(plan?.days || 30); return; }
       plan = { days, rows: computePlan(days) };
       doneDays = [];
       store.set("khatmaPlan", plan); store.set("khatmaDone", doneDays);
@@ -362,6 +363,7 @@ registerTool("khatma", {
     });
     $s("[data-gen]").addEventListener("click", () => {
       const days = +$s("[data-days]").value;
+      if (doneDays.length && !confirm("إنشاء خطة جديدة هيمسح تقدّمك الحالي (" + doneDays.length + " يوم). تكمل؟")) return;
       plan = { days, rows: computePlan(days) };
       doneDays = [];
       store.set("khatmaPlan", plan); store.set("khatmaDone", doneDays);

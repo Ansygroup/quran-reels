@@ -1,26 +1,33 @@
-/* Notices must not imply that the tool grants third-party audio rights. */
+/* Notices must not imply that the tool grants third-party audio rights.
+   بعد 2026-12-07 الموقع بيعرض تلاوات مرخّصة فقط (ذكر الهدى CC BY 4.0 + عاقب عزيز CC0/BY-SA)،
+   وصفحة الحساب/النشر التلقائي اتشالت، فمافيش تحذير «لم نتحقق من التراخيص» ولا سكربتات نشر. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const home = fs.readFileSync('public/index.html', 'utf8');
-const publish = fs.readFileSync('public/js/publish.js', 'utf8');
+const creator = fs.readFileSync('public/js/creator.js', 'utf8');
 const terms = fs.readFileSync('public/terms/index.html', 'utf8');
 const sw = fs.readFileSync('public/sw.js', 'utf8');
+
 assert.match(home, /id="selReciter" aria-describedby="reciterRightsNotice"/);
-assert.match(home, /id="reciterRightsNotice"[^>]*>[^<]*لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح/);
-assert.match(home, /id="createRightsNotice"[^>]*>[^<]*لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح/);
+assert.match(home, /id="reciterRightsNotice"[^>]*>[^<]*مرخّصون للنشر وتحقيق الربح/);
+assert.match(home, /id="createRightsNotice"[^>]*>[^<]*مرخّصة للنشر/);
 assert.match(home, /id="btnCreate"[^>]*aria-describedby="createRightsNotice"/);
-assert.match(home, /id="exportRightsNotice"[^>]*>[^<]*لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح/);
+assert.match(home, /id="exportRightsNotice"[^>]*>[^<]*CC BY 4\.0/);
 assert.match(home, /id="btnDownload"[^>]*aria-describedby="exportRightsNotice"/);
 assert.match(home, /id="btnShare"[^>]*aria-describedby="exportRightsNotice"/);
-assert.match(home, /id="acctRightsNotice"[^>]*>[^<]*لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح/);
-assert.match(home, /id="acctEnabled"[^>]*aria-describedby="acctRightsNotice"/);
-assert.match(publish, /id="acctReciter" aria-describedby="acctReciterRights"/);
-assert.match(publish, /id="acctReciterRights"[^>]*>[^<]*لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح/);
+assert.match(creator, /هذه التلاوة مرخّصة للنشر وتحقيق الربح/);
+
+assert.doesNotMatch(home, /لم نتحقق من تراخيص/);
+assert.doesNotMatch(home, /js\/publish\.js/);
+assert.doesNotMatch(home, /js\/auth\.js/);
+assert.doesNotMatch(home, /id="btnSchedule"/);
+
+const version = (home.match(/js\/creator\.js\?v=(\d+)/) || [])[1];
+assert(version && sw.includes(`/js/creator.js?v=${version}`), 'creator version must match the service worker precache list');
+
 const scripts = [...terms.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const answer = scripts.find(x => x['@type'] === 'FAQPage').mainEntity.find(x => x.name === 'هل يمكنني استخدام الفيديوهات تجاريًا؟').acceptedAnswer.text;
 assert(terms.includes(`<h3>هل يمكنني استخدام الفيديوهات تجاريًا؟</h3><p>${answer}</p>`));
 assert.match(answer, /تحقّق من إذن أصحاب الحقوق/);
 assert.doesNotMatch(terms, /الفيديوهات والملفات التي تُنتجها من الموقع <b>ملكك أنت<\/b>|نعم، مخرجاتك ملكك/);
-const version = (home.match(/js\/publish\.js\?v=(\d+)/) || [])[1];
-assert(version && sw.includes(`/js/publish.js?v=${version}`));
-console.log('ALL OK: rights notices, terms FAQ, and cached publish version');
+console.log('ALL OK: licensed-only rights notices, terms FAQ, and cached creator version');

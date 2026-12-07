@@ -4,291 +4,969 @@
   "folder_template": "https://everyayah.com/data/{folder}/{surah:03d}{ayah:03d}.mp3",
   "reciters": [
     {
-      "id": "Alafasy_128kbps",
-      "name": "مشاري راشد العفاسي",
-      "folder": "Alafasy_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdul_Basit_Murattal_192kbps",
-      "name": "الشيخ عبدالباسط عبدالصمد (مرتل)",
-      "folder": "Abdul_Basit_Murattal_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdul_Basit_Mujawwad_128kbps",
-      "name": "الشيخ عبدالباسط عبدالصمد (مجوّد)",
-      "folder": "Abdul_Basit_Mujawwad_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdurrahmaan_As-Sudais_192kbps",
-      "name": "الشيخ عبدالرحمن السديس",
-      "folder": "Abdurrahmaan_As-Sudais_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Saood_ash-Shuraym_128kbps",
-      "name": "الشيخ سعود الشريم",
-      "folder": "Saood_ash-Shuraym_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "MaherAlMuaiqly128kbps",
-      "name": "الشيخ ماهر المعيقلي",
-      "folder": "MaherAlMuaiqly128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Minshawy_Murattal_128kbps",
-      "name": "الشيخ محمد صديق المنشاوي (مرتل)",
-      "folder": "Minshawy_Murattal_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Minshawy_Mujawwad_192kbps",
-      "name": "الشيخ محمد صديق المنشاوي (مجوّد)",
-      "folder": "Minshawy_Mujawwad_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Minshawy_Teacher_128kbps",
-      "name": "الشيخ محمد صديق المنشاوي (معلّم)",
-      "folder": "Minshawy_Teacher_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Husary_128kbps",
-      "name": "الشيخ محمود خليل الحصري (مرتل)",
-      "folder": "Husary_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Husary_128kbps_Mujawwad",
-      "name": "الشيخ محمود خليل الحصري (مجوّد)",
-      "folder": "Husary_128kbps_Mujawwad",
-      "chapter": false
-    },
-    {
-      "id": "Husary_Muallim_128kbps",
-      "name": "الشيخ محمود خليل الحصري (معلّم)",
-      "folder": "Husary_Muallim_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Mohammad_al_Tablaway_128kbps",
-      "name": "الشيخ محمد الطبلاوي",
-      "folder": "Mohammad_al_Tablaway_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Muhammad_Jibreel_128kbps",
-      "name": "الشيخ محمد جبريل",
-      "folder": "Muhammad_Jibreel_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abu_Bakr_Ash-Shaatree_128kbps",
-      "name": "الشيخ أبو بكر الشاطري",
-      "folder": "Abu_Bakr_Ash-Shaatree_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Hani_Rifai_192kbps",
-      "name": "الشيخ هاني الرفاعي",
-      "folder": "Hani_Rifai_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "SaadAlGhamadi",
-      "name": "الشيخ سعد الغامدي",
-      "folder": "Ghamadi_40kbps",
-      "chapter": false
-    },
-    {
-      "id": "Hudhaify_128kbps",
-      "name": "الشيخ عبد الله الحذيفي",
-      "folder": "Hudhaify_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Nasser_Alqatami_128kbps",
-      "name": "الشيخ ناصر القطامي",
-      "folder": "Nasser_Alqatami_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Yasser_Ad-Dussary_128kbps",
-      "name": "الشيخ ياسر الدوسري",
-      "folder": "Yasser_Ad-Dussary_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Salah_Al_Budair_128kbps",
-      "name": "الشيخ صلاح البدير",
-      "folder": "Salah_Al_Budair_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Salaah_AbdulRahman_Bukhatir_128kbps",
-      "name": "الشيخ صالح عبد الرحمن بوخاطر",
-      "folder": "Salaah_AbdulRahman_Bukhatir_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdullah_Basfar_192kbps",
-      "name": "الشيخ عبدالله بصفر",
-      "folder": "Abdullah_Basfar_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdullah_Matroud_128kbps",
-      "name": "الشيخ عبدالله المطرود",
-      "folder": "Abdullah_Matroud_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
-      "name": "الشيخ عبدالله عوض الجهني",
-      "folder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Muhsin_Al_Qasim_192kbps",
-      "name": "الشيخ محسن القاسم",
-      "folder": "Muhsin_Al_Qasim_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Muhammad_Ayyoub_128kbps",
-      "name": "الشيخ محمد أيوب",
-      "folder": "Muhammad_Ayyoub_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
-      "name": "الشيخ خالد القحطاني",
-      "folder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
-      "chapter": false
-    },
-    {
-      "id": "Ahmed_Neana_128kbps",
-      "name": "الشيخ أحمد نعينع",
-      "folder": "Ahmed_Neana_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "ahmed_ibn_ali_al_ajamy_128kbps",
-      "name": "الشيخ أحمد العجمي",
-      "folder": "ahmed_ibn_ali_al_ajamy_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Ibrahim_Akhdar_32kbps",
-      "name": "الشيخ إبراهيم الأخضر",
-      "folder": "Ibrahim_Akhdar_32kbps",
-      "chapter": false
-    },
-    {
-      "id": "Ali_Jaber_64kbps",
-      "name": "الشيخ علي جابر",
-      "folder": "Ali_Jaber_64kbps",
-      "chapter": false
-    },
-    {
-      "id": "Fares_Abbad_64kbps",
-      "name": "الشيخ فارس عباد",
-      "folder": "Fares_Abbad_64kbps",
-      "chapter": false
-    },
-    {
-      "id": "Ayman_Sowaid_64kbps",
-      "name": "الشيخ أيمن سويد",
-      "folder": "Ayman_Sowaid_64kbps",
-      "chapter": false
-    },
-    {
-      "id": "khalefa_al_tunaiji_64kbps",
-      "name": "الشيخ خليفة الطنيجي",
-      "folder": "khalefa_al_tunaiji_64kbps",
-      "chapter": false
-    },
-    {
-      "id": "mahmoud_ali_al_banna_32kbps",
-      "name": "الشيخ محمود علي البنا",
-      "folder": "mahmoud_ali_al_banna_32kbps",
-      "chapter": false
-    },
-    {
-      "id": "Yaser_Salamah_128kbps",
-      "name": "الشيخ ياسر سلامة",
-      "folder": "Yaser_Salamah_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Muhammad_AbdulKareem_128kbps",
-      "name": "الشيخ محمد عبد الكريم",
-      "folder": "Muhammad_AbdulKareem_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Ali_Hajjaj_AlSuesy_128kbps",
-      "name": "الشيخ علي حجاج السويسي",
-      "folder": "Ali_Hajjaj_AlSuesy_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Akram_AlAlaqimy_128kbps",
-      "name": "الشيخ أكرم العلاقمي",
-      "folder": "Akram_AlAlaqimy_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Sahl_Yassin_128kbps",
-      "name": "الشيخ سهل ياسين",
-      "folder": "Sahl_Yassin_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Mustafa_Ismail_48kbps",
-      "name": "الشيخ مصطفى إسماعيل",
-      "folder": "Mustafa_Ismail_48kbps",
-      "chapter": false
-    },
-    {
-      "id": "Nabil_Rifa3i_48kbps",
-      "name": "الشيخ نبيل الرفاعي",
-      "folder": "Nabil_Rifa3i_48kbps",
-      "chapter": false
-    },
-    {
-      "id": "aziz_alili_128kbps",
-      "name": "الشيخ عزيز علي",
-      "folder": "aziz_alili_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "Saood%20bin%20Ibraaheem%20Ash-Shuraym_128kbps",
-      "name": "الشيخ سعود بن إبراهيم الشريم",
-      "folder": "Saood%20bin%20Ibraaheem%20Ash-Shuraym_128kbps",
-      "chapter": false
-    },
-    {
-      "id": "AbdulSamad_64kbps_QuranExplorer.Com",
-      "name": "الشيخ عبدالصمد",
-      "folder": "AbdulSamad_64kbps_QuranExplorer.Com",
-      "chapter": false
-    },
-    {
-      "id": "Karim_Mansoori_40kbps",
-      "name": "الشيخ كريم المنصوري",
-      "folder": "Karim_Mansoori_40kbps",
-      "chapter": false
-    },
-    {
       "id": "aaqib-azeez-murattal",
       "name": "عاقب عزيز — تلاوة مرخّصة (سورة كاملة)",
       "folder": "aaqib-azeez-murattal",
+      "chapter": true
+    },
+    {
+      "id": "abdulaziz-alahmad-hafs",
+      "name": "عبدالعزيز الأحمد",
+      "folder": "abdulaziz-alahmad-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulaziz-alturki-hafs",
+      "name": "عبدالعزيز التركي",
+      "folder": "abdulaziz-alturki-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulaziz-alzahrani-hafs",
+      "name": "عبدالعزيز الزهراني",
+      "folder": "abdulaziz-alzahrani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulbadi-ghailan-hafs",
+      "name": "عبدالبديع غيلان",
+      "folder": "abdulbadi-ghailan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulbari-althubaiti-hafs",
+      "name": "عبدالبارئ الثبيتي",
+      "folder": "abdulbari-althubaiti-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulbari-muhammad-hafs",
+      "name": "عبدالبارئ محمد",
+      "folder": "abdulbari-muhammad-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulbasit-abdussamad-hafs",
+      "name": "عبدالباسط عبدالصمد",
+      "folder": "abdulbasit-abdussamad-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulelah-bin-aoun-hafs",
+      "name": "عبدالإله بن عون",
+      "folder": "abdulelah-bin-aoun-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulhadi-kanakeri-hafs",
+      "name": "عبدالهادي كناكري",
+      "folder": "abdulhadi-kanakeri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulkareem-alhazmi-hafs",
+      "name": "عبدالكريم الحازمي",
+      "folder": "abdulkareem-alhazmi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-abdl-hafs",
+      "name": "عبدالله عبدل",
+      "folder": "abdullah-abdl-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-albaijan-hafs",
+      "name": "عبدالله البعيجان",
+      "folder": "abdullah-albaijan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-aljuhany-hafs",
+      "name": "عبدالله الجهني",
+      "folder": "abdullah-aljuhany-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-alkandari-hafs",
+      "name": "عبدالله الكندري",
+      "folder": "abdullah-alkandari-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-alkhalf-hafs",
+      "name": "عبدالله الخلف",
+      "folder": "abdullah-alkhalf-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-almatrood-hafs",
+      "name": "عبدالله المطرود",
+      "folder": "abdullah-almatrood-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-almousa-hafs",
+      "name": "عبدالله الموسى",
+      "folder": "abdullah-almousa-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-alqarafi-hafs",
+      "name": "عبدالله القرافي",
+      "folder": "abdullah-alqarafi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-basfar-hafs",
+      "name": "عبد الله بصفر",
+      "folder": "abdullah-basfar-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-ghailan-hafs",
+      "name": "عبدالله غيلان",
+      "folder": "abdullah-ghailan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-kamel-hafs",
+      "name": "عبدالله كامل",
+      "folder": "abdullah-kamel-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdullah-khayyat-hafs",
+      "name": "عبدالله خياط",
+      "folder": "abdullah-khayyat-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulmohsen-alharthi-hafs",
+      "name": "عبدالمحسن الحارثي",
+      "folder": "abdulmohsen-alharthi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulmohsen-alobaikan-hafs",
+      "name": "عبدالمحسن العبيكان",
+      "folder": "abdulmohsen-alobaikan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulmohsen-alqasim-hafs",
+      "name": "عبدالمحسن القاسم",
+      "folder": "abdulmohsen-alqasim-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrahman-albadr-hafs",
+      "name": "عبدالرحمن البدر",
+      "folder": "abdulrahman-albadr-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrahman-almajed-hafs",
+      "name": "عبدالرحمن الماجد",
+      "folder": "abdulrahman-almajed-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrahman-aloosi-hafs",
+      "name": "عبدالرحمن العوسي",
+      "folder": "abdulrahman-aloosi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrahman-alshahhat-hafs",
+      "name": "عبدالرحمن الشحات",
+      "folder": "abdulrahman-alshahhat-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrahman-alsudais-hafs",
+      "name": "عبدالرحمن السديس",
+      "folder": "abdulrahman-alsudais-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulrasheed-soufi-hafs",
+      "name": "عبدالرشيد صوفي",
+      "folder": "abdulrasheed-soufi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulwadood-haneef-hafs",
+      "name": "عبدالودود حنيف",
+      "folder": "abdulwadood-haneef-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abdulwali-alarkani-hafs",
+      "name": "عبدالولي الأركاني",
+      "folder": "abdulwali-alarkani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "abu-bakr-alshatri-hafs",
+      "name": "أبو بكر الشاطري",
+      "folder": "abu-bakr-alshatri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "adel-alkalbani-hafs",
+      "name": "عادل الكلباني",
+      "folder": "adel-alkalbani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "adel-rayan-hafs",
+      "name": "عادل ريان",
+      "folder": "adel-rayan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-aamer-hafs",
+      "name": "أحمد عامر",
+      "folder": "ahmed-aamer-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-alajmi-hafs",
+      "name": "أحمد العجمي",
+      "folder": "ahmed-alajmi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-alhawashi-hafs",
+      "name": "أحمد الحواشي",
+      "folder": "ahmed-alhawashi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-almasarawi-hafs",
+      "name": "أحمد المعصراوي",
+      "folder": "ahmed-almasarawi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-alnufais-hafs",
+      "name": "أحمد النفيس",
+      "folder": "ahmed-alnufais-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-alsuwailim-hafs",
+      "name": "أحمد السويلم",
+      "folder": "ahmed-alsuwailim-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-altrabulsi-hafs",
+      "name": "أحمد الطرابلسي",
+      "folder": "ahmed-altrabulsi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-diban-qaloon",
+      "name": "أحمد ديبان",
+      "folder": "ahmed-diban-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-khalil-shaheen-hafs",
+      "name": "أحمد خليل شاهين",
+      "folder": "ahmed-khalil-shaheen-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-naina-hafs",
+      "name": "أحمد نعينع",
+      "folder": "ahmed-naina-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ahmed-saber-hafs",
+      "name": "أحمد صابر",
+      "folder": "ahmed-saber-hafs",
+      "chapter": true
+    },
+    {
+      "id": "akram-alalaqmi-hafs",
+      "name": "أكرم العلاقمي",
+      "folder": "akram-alalaqmi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "aldokali-muhammad-alalem-qaloon",
+      "name": "الدوكالي محمد العالم",
+      "folder": "aldokali-muhammad-alalem-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "ali-alhudhaifi-hafs",
+      "name": "علي الحذيفي",
+      "folder": "ali-alhudhaifi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ali-hajjaj-alsuwaisi-hafs",
+      "name": "علي حجاج السويسي",
+      "folder": "ali-hajjaj-alsuwaisi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ali-jaber-hafs",
+      "name": "علي جابر",
+      "folder": "ali-jaber-hafs",
+      "chapter": true
+    },
+    {
+      "id": "alijon-qori-hamdan-hafs",
+      "name": "عليجان قوري حمدان",
+      "folder": "alijon-qori-hamdan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "alzain-muhammad-ahmed-hafs",
+      "name": "الزين محمد أحمد",
+      "folder": "alzain-muhammad-ahmed-hafs",
+      "chapter": true
+    },
+    {
+      "id": "anas-alemadi-hafs",
+      "name": "أنس العمادي",
+      "folder": "anas-alemadi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "asim-alluhaydan-hafs",
+      "name": "عاصم اللحيدان",
+      "folder": "asim-alluhaydan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "bader-alturki-hafs",
+      "name": "بدر التركي",
+      "folder": "bader-alturki-hafs",
+      "chapter": true
+    },
+    {
+      "id": "bandar-balila-hafs",
+      "name": "بندر بليله",
+      "folder": "bandar-balila-hafs",
+      "chapter": true
+    },
+    {
+      "id": "dawood-hamza-hafs",
+      "name": "داود حمزة",
+      "folder": "dawood-hamza-hafs",
+      "chapter": true
+    },
+    {
+      "id": "emad-zuhair-hafez-hafs",
+      "name": "عماد زهير حافظ",
+      "folder": "emad-zuhair-hafez-hafs",
+      "chapter": true
+    },
+    {
+      "id": "faisal-alhajri-hafs",
+      "name": "فيصل الهاجري",
+      "folder": "faisal-alhajri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "fares-abbad-hafs",
+      "name": "فارس عباد",
+      "folder": "fares-abbad-hafs",
+      "chapter": true
+    },
+    {
+      "id": "fouad-alkhameri-hafs",
+      "name": "فؤاد الخامري",
+      "folder": "fouad-alkhameri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "haitham-aldukhain-hafs",
+      "name": "هيثم الدخين",
+      "folder": "haitham-aldukhain-hafs",
+      "chapter": true
+    },
+    {
+      "id": "hani-alrifai-hafs",
+      "name": "هاني الرفاعي",
+      "folder": "hani-alrifai-hafs",
+      "chapter": true
+    },
+    {
+      "id": "hashem-abu-dalal-hafs",
+      "name": "هاشم أبو دلال",
+      "folder": "hashem-abu-dalal-hafs",
+      "chapter": true
+    },
+    {
+      "id": "hassan-aldaghriri-hafs",
+      "name": "حسن الدغريري",
+      "folder": "hassan-aldaghriri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "hassan-saleh-hafs",
+      "name": "حسن صالح",
+      "folder": "hassan-saleh-hafs",
+      "chapter": true
+    },
+    {
+      "id": "hatem-fareed-alwaer-hafs",
+      "name": "حاتم فريد الواعر",
+      "folder": "hatem-fareed-alwaer-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ibrahim-alakhdar-hafs",
+      "name": "إبراهيم الأخضر",
+      "folder": "ibrahim-alakhdar-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ibrahim-alasiri-hafs",
+      "name": "إبراهيم العسيري",
+      "folder": "ibrahim-alasiri-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ibrahim-aldossari-hafs",
+      "name": "إبراهيم الدوسري",
+      "folder": "ibrahim-aldossari-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ibrahim-aljormy-hafs",
+      "name": "إبراهيم الجرمي",
+      "folder": "ibrahim-aljormy-hafs",
+      "chapter": true
+    },
+    {
+      "id": "ibrahim-kshidan-qaloon",
+      "name": "إبراهيم كشيدان",
+      "folder": "ibrahim-kshidan-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "idrees-abkar-hafs",
+      "name": "إدريس أبكر",
+      "folder": "idrees-abkar-hafs",
+      "chapter": true
+    },
+    {
+      "id": "issa-omar-sanankoua-hafs",
+      "name": "عيسى عمر سناكو",
+      "folder": "issa-omar-sanankoua-hafs",
+      "chapter": true
+    },
+    {
+      "id": "jamaan-alosaimi-hafs",
+      "name": "جمعان العصيمي",
+      "folder": "jamaan-alosaimi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "jamal-shaker-abdullah-hafs",
+      "name": "جمال شاكر عبدالله",
+      "folder": "jamal-shaker-abdullah-hafs",
+      "chapter": true
+    },
+    {
+      "id": "junaid-adam-abdullah-hafs",
+      "name": "جنيد آدم عبدالله",
+      "folder": "junaid-adam-abdullah-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-abdulkafy-hafs",
+      "name": "خالد عبدالكافي",
+      "folder": "khaled-abdulkafy-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-aljaleel-hafs",
+      "name": "خالد الجليل",
+      "folder": "khaled-aljaleel-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-almohanna-hafs",
+      "name": "خالد المهنا",
+      "folder": "khaled-almohanna-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-alqahtani-hafs",
+      "name": "خالد القحطاني",
+      "folder": "khaled-alqahtani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-alziyadi-hafs",
+      "name": "خالد الزيادي",
+      "folder": "khaled-alziyadi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khaled-karim-muhammadi-hafs",
+      "name": "خالد كريم محمدي",
+      "folder": "khaled-karim-muhammadi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "khalifa-altunaiji-hafs",
+      "name": "خليفة الطنيجي",
+      "folder": "khalifa-altunaiji-hafs",
+      "chapter": true
+    },
+    {
+      "id": "maher-almuaiqly-hafs",
+      "name": "ماهر المعيقلي",
+      "folder": "maher-almuaiqly-hafs",
+      "chapter": true
+    },
+    {
+      "id": "maher-shakhashiro-hafs",
+      "name": "ماهر شخاشيرو",
+      "folder": "maher-shakhashiro-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mahmoud-abdulhakam-hafs",
+      "name": "محمود عبدالحكم",
+      "folder": "mahmoud-abdulhakam-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mahmoud-ali-albanna-hafs",
+      "name": "محمود علي البنا",
+      "folder": "mahmoud-ali-albanna-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mahmoud-alrifai-hafs",
+      "name": "محمود الرفاعي",
+      "folder": "mahmoud-alrifai-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mahmoud-harfoush-hafs",
+      "name": "محمود حرفوش",
+      "folder": "mahmoud-harfoush-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mahmoud-khalil-alhussary-qaloon",
+      "name": "محمود خليل الحصري",
+      "folder": "mahmoud-khalil-alhussary-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "majed-alzamil-hafs",
+      "name": "ماجد الزامل",
+      "folder": "majed-alzamil-hafs",
+      "chapter": true
+    },
+    {
+      "id": "malallah-aljaber-hafs",
+      "name": "مال الله الجابر",
+      "folder": "malallah-aljaber-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mansour-alsalmi-hafs",
+      "name": "منصور السالمي",
+      "folder": "mansour-alsalmi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "marwan-alakri-qaloon",
+      "name": "مروان العكري",
+      "folder": "marwan-alakri-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "mishari-alafasy-hafs",
+      "name": "مشاري العفاسي",
+      "folder": "mishari-alafasy-hafs",
+      "chapter": true
+    },
+    {
+      "id": "moeed-alharthi-hafs",
+      "name": "معيض الحارثي",
+      "folder": "moeed-alharthi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mohammad-saleh-shah-hafs",
+      "name": "محمد صالح عالم شاه",
+      "folder": "mohammad-saleh-shah-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muftah-alsultani-hafs",
+      "name": "مفتاح السلطني",
+      "folder": "muftah-alsultani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-abdulkareem-hafs",
+      "name": "محمد عبدالكريم",
+      "folder": "muhammad-abdulkareem-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-abu-sneinah-qaloon",
+      "name": "محمد أبو سنينة",
+      "folder": "muhammad-abu-sneinah-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-alamin-qeniwa-qaloon",
+      "name": "محمد الأمين قنيوة",
+      "folder": "muhammad-alamin-qeniwa-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-albukheet-hafs",
+      "name": "محمد البخيت",
+      "folder": "muhammad-albukheet-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-alfaqeeh-hafs",
+      "name": "محمد الفقيه",
+      "folder": "muhammad-alfaqeeh-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-alluhaydan-hafs",
+      "name": "محمد اللحيدان",
+      "folder": "muhammad-alluhaydan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-almuhaysini-hafs",
+      "name": "محمد المحيسني",
+      "folder": "muhammad-almuhaysini-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-altablawi-hafs",
+      "name": "محمد الطبلاوي",
+      "folder": "muhammad-altablawi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-alzubaidi-hafs",
+      "name": "محمد الزبيدي",
+      "folder": "muhammad-alzubaidi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-ayyoub-hafs",
+      "name": "محمد أيوب",
+      "folder": "muhammad-ayyoub-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-burhaji-hafs",
+      "name": "محمد برهجي",
+      "folder": "muhammad-burhaji-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-jibreel-hafs",
+      "name": "محمد جبريل",
+      "folder": "muhammad-jibreel-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-khalil-alqari-hafs",
+      "name": "محمد خليل القارئ",
+      "folder": "muhammad-khalil-alqari-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-othman-khan-hafs",
+      "name": "محمد عثمان خان",
+      "folder": "muhammad-othman-khan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-rashad-alshareef-hafs",
+      "name": "محمد رشاد الشريف",
+      "folder": "muhammad-rashad-alshareef-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-saleh-shah-hafs",
+      "name": "محمد صالح عالم شاه",
+      "folder": "muhammad-saleh-shah-hafs",
+      "chapter": true
+    },
+    {
+      "id": "muhammad-siddiq-alminshawi-hafs",
+      "name": "محمد صديق المنشاوي",
+      "folder": "muhammad-siddiq-alminshawi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mukhtar-alhaj-hafs",
+      "name": "مختار الحاج",
+      "folder": "mukhtar-alhaj-hafs",
+      "chapter": true
+    },
+    {
+      "id": "musa-bilal-hafs",
+      "name": "موسى بلال",
+      "folder": "musa-bilal-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mustafa-allahuni-hafs",
+      "name": "مصطفى اللاهوني",
+      "folder": "mustafa-allahuni-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mustafa-ismail-hafs",
+      "name": "مصطفى إسماعيل",
+      "folder": "mustafa-ismail-hafs",
+      "chapter": true
+    },
+    {
+      "id": "mustafa-raad-alazzawi-hafs",
+      "name": "مصطفى رعد العزاوي",
+      "folder": "mustafa-raad-alazzawi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nabil-alrifai-hafs",
+      "name": "نبيل الرفاعي",
+      "folder": "nabil-alrifai-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nasser-alqatami-hafs",
+      "name": "ناصر القطامي",
+      "folder": "nasser-alqatami-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nasser-alasfour-hafs",
+      "name": "ناصر العصفور",
+      "folder": "nasser-alasfour-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nasser-almajed-hafs",
+      "name": "ناصر الماجد",
+      "folder": "nasser-almajed-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nathier-almalki-hafs",
+      "name": "نذير المالكي",
+      "folder": "nathier-almalki-hafs",
+      "chapter": true
+    },
+    {
+      "id": "nima-alhassan-hafs",
+      "name": "نعمة الحسان",
+      "folder": "nima-alhassan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "omar-alduraiweez-hafs",
+      "name": "عمر الدريويز",
+      "folder": "omar-alduraiweez-hafs",
+      "chapter": true
+    },
+    {
+      "id": "peshwa-alkurdi-hafs",
+      "name": "بيشوا الكردي",
+      "folder": "peshwa-alkurdi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "raad-alkurdi-hafs",
+      "name": "رعد محمد الكردي",
+      "folder": "raad-alkurdi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "rami-aldeis-hafs",
+      "name": "رامي الدعيس",
+      "folder": "rami-aldeis-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saad-alghamdi-hafs",
+      "name": "سعد الغامدي",
+      "folder": "saad-alghamdi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saad-almuqrin-hafs",
+      "name": "سعد المقرن",
+      "folder": "saad-almuqrin-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saber-abdulhakam-hafs",
+      "name": "صابر عبدالحكم",
+      "folder": "saber-abdulhakam-hafs",
+      "chapter": true
+    },
+    {
+      "id": "sahl-yassin-hafs",
+      "name": "سهل ياسين",
+      "folder": "sahl-yassin-hafs",
+      "chapter": true
+    },
+    {
+      "id": "salah-albudair-hafs",
+      "name": "صلاح البدير",
+      "folder": "salah-albudair-hafs",
+      "chapter": true
+    },
+    {
+      "id": "salah-alhashem-hafs",
+      "name": "صلاح الهاشم",
+      "folder": "salah-alhashem-hafs",
+      "chapter": true
+    },
+    {
+      "id": "salah-bu-khatir-hafs",
+      "name": "صلاح بو خاطر",
+      "folder": "salah-bu-khatir-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saleh-alhabdan-hafs",
+      "name": "صالح الهبدان",
+      "folder": "saleh-alhabdan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saleh-alquraishi-hafs",
+      "name": "صالح القريشي",
+      "folder": "saleh-alquraishi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saleh-alsahood-hafs",
+      "name": "صالح الصاهود",
+      "folder": "saleh-alsahood-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saleh-alshamrani-hafs",
+      "name": "صالح الشمراني",
+      "folder": "saleh-alshamrani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "salman-alsiddiq-hafs",
+      "name": "سلمان الصديق",
+      "folder": "salman-alsiddiq-hafs",
+      "chapter": true
+    },
+    {
+      "id": "saud-alshuraim-hafs",
+      "name": "سعود الشريم",
+      "folder": "saud-alshuraim-hafs",
+      "chapter": true
+    },
+    {
+      "id": "sayed-ahmed-hashemi-hafs",
+      "name": "سيد أحمد هاشمي",
+      "folder": "sayed-ahmed-hashemi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "sayed-ramadan-hafs",
+      "name": "سيد رمضان",
+      "folder": "sayed-ramadan-hafs",
+      "chapter": true
+    },
+    {
+      "id": "shirzad-taher-hafs",
+      "name": "شيرزاد طاهر",
+      "folder": "shirzad-taher-hafs",
+      "chapter": true
+    },
+    {
+      "id": "tareq-abdulghani-daoub-qaloon",
+      "name": "طارق عبدالغني دعوب",
+      "folder": "tareq-abdulghani-daoub-qaloon",
+      "chapter": true
+    },
+    {
+      "id": "tawfeeq-alsayigh-hafs",
+      "name": "توفيق الصايغ",
+      "folder": "tawfeeq-alsayigh-hafs",
+      "chapter": true
+    },
+    {
+      "id": "wadee-alyamani-hafs",
+      "name": "وديع اليمني",
+      "folder": "wadee-alyamani-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yahya-hawwa-hafs",
+      "name": "يحيى حوا",
+      "folder": "yahya-hawwa-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yasser-aldossari-hafs",
+      "name": "ياسر الدوسري",
+      "folder": "yasser-aldossari-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yasser-alqurashi-hafs",
+      "name": "ياسر القرشي",
+      "folder": "yasser-alqurashi-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yasser-salamah-hafs",
+      "name": "ياسر سلامة",
+      "folder": "yasser-salamah-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yousef-alaidroos-hafs",
+      "name": "يوسف العيدروس",
+      "folder": "yousef-alaidroos-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yousef-alshuwaie-hafs",
+      "name": "يوسف الشويعي",
+      "folder": "yousef-alshuwaie-hafs",
+      "chapter": true
+    },
+    {
+      "id": "yousef-bin-nooh-ahmed-hafs",
+      "name": "يوسف بن نوح أحمد",
+      "folder": "yousef-bin-nooh-ahmed-hafs",
+      "chapter": true
+    },
+    {
+      "id": "zaki-daghistani-hafs",
+      "name": "زكي داغستاني",
+      "folder": "zaki-daghistani-hafs",
       "chapter": true
     }
   ]

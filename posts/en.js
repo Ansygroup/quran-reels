@@ -24,7 +24,7 @@ const A = [
       {
         h: "Reciter, background, style — then preview twice",
         p: [
-          "Match the reciter to the mood: murattal for reflection and study, mujawwad for impact, mu'allim for teaching segments. The library contains47 reciters with known classifications, so the choice is a decision, not a gamble.",
+          "Match the reciter to the mood: murattal for reflection and study, mujawwad for impact, mu'allim for teaching segments. The library contains161 reciters with known classifications, so the choice is a decision, not a gamble.",
           "Keep the background quieter than the text: dark tones with gold accents read well on small screens. Then preview twice — once with sound only (checking the recitation flow) and once reading the ayah letter by letter — before you export."
         ]
       }

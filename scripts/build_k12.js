@@ -214,12 +214,12 @@ const EN = [
   path: "/en/",
   pair: { ar: "/", en: "/en/" },
   title: "Quran Video Maker — Free Reels, Shorts & Status Videos | Quran Reels",
-  desc: "Turn any Quran verse into a vertical 9:16 video in your browser: 47 reciters, Uthmani script, 8 translation languages, 14 backgrounds. Live preview, MP4 1080×1920, no watermark, no daily limits, no account.",
+  desc: "Turn any Quran verse into a vertical 9:16 video in your browser: 161 reciters, Uthmani script, 8 translation languages, 14 backgrounds. Live preview, MP4 1080×1920, no watermark, no daily limits, no account.",
   keywords: "quran video maker, quran reels, make quran video, quran shorts, quran status video",
   h1: "Make Quran Videos Online — Reels, Shorts & Status in Seconds",
   lead: "Quran Reels is a free, browser-based Quran video maker. Pick a surah, a reciter and a background, then export a vertical MP4 ready for TikTok, Instagram Reels, YouTube Shorts, WhatsApp status or your website. Everything runs on your device — no uploads, no queue, no watermark.",
   cta: [{ t: "🎬 Create your Quran video", h: "/#/" }, { t: "🕌 Prayer times & Qibla", h: "/en/prayer-times/" }],
-  badges: ["Free · no limits", "47 reciters", "1080×1920 MP4", "No account needed"],
+  badges: ["Free · no limits", "161 reciters", "1080×1920 MP4", "No account needed"],
   body: `
   <section class="lp-sec">
     <h2>What you can create</h2>
@@ -261,7 +261,7 @@ const EN = [
   faq: [
     ["Is Quran Reels really free?", "Yes — unlimited exports, no watermark, no credits and no account required. The project is voluntary charity with no ads or trackers."],
     ["Does it work on my phone?", "Yes. It runs in any modern mobile or desktop browser — Android, iPhone, Windows, macOS — with no app to install. You can also install it as an offline app."],
-    ["How many reciters and translations are included?", "47 reciters, the full 114 surahs in Uthmani script (Hafs), 8 translation languages and 14 backgrounds."],
+    ["How many reciters and translations are included?", "161 reciters, the full 114 surahs in Uthmani script (Hafs), 8 translation languages and 14 backgrounds."],
     ["Do I own the videos I create?", "Yes — your exports are yours to publish anywhere. See our terms of use for the full policy."]
   ],
   links: [
@@ -277,7 +277,7 @@ const EN = [
   path: "/en/quran-video-maker/",
   pair: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" },
   title: "Quran Reels Maker & Video Maker — Free 9:16 Ayah Videos Online | Quran Reels",
-  desc: "Free online Quran reels maker & video maker: turn any ayah into a 1080×1920 vertical video with Uthmani text, 47 reciters, backgrounds and translation. Live preview, instant MP4 export, no watermark.",
+  desc: "Free online Quran reels maker & video maker: turn any ayah into a 1080×1920 vertical video with Uthmani text, 161 reciters, backgrounds and translation. Live preview, instant MP4 export, no watermark.",
   keywords: "quran video maker, quran reels maker, quran reels app, quran ayah video, vertical quran video, quran video editor online free",
   h1: "Quran Reels Maker — Turn Any Ayah into a Vertical Video",
   lead: "A dedicated Quran video maker, not a general editor: the Uthmani text is typeset for 9:16, the recitation is synced per ayah, and the export is a clean 1080×1920 MP4 — all in your browser, all free.",
@@ -328,7 +328,7 @@ const EN = [
     ["/", "Open the app"],
     ["/en/quran-video-tiktok/", "Quran TikTok videos"],
     ["/en/quran-video-with-translation/", "Translation videos"],
-    ["/ar/reciters/", "All 47 reciters"]
+    ["/ar/reciters/", "All 161 reciters"]
   ]
 },
 {
@@ -383,7 +383,7 @@ const EN = [
   path: "/en/quran-video-tiktok/",
   pair: { ar: "/ar/quran-video-tiktok/", en: "/en/quran-video-tiktok/" },
   title: "Quran Videos for TikTok, Reels & YouTube Shorts — Free Maker | Quran Reels",
-  desc: "Make Quran videos for TikTok, Instagram Reels and YouTube Shorts: vertical 9:16, 15–60 seconds, Uthmani text, 47 reciters, short-verse ideas — export free with no watermark.",
+  desc: "Make Quran videos for TikTok, Instagram Reels and YouTube Shorts: vertical 9:16, 15–60 seconds, Uthmani text, 161 reciters, short-verse ideas — export free with no watermark.",
   keywords: "quran video tiktok, quran reels instagram, quran youtube shorts, islamic shorts maker",
   h1: "Quran Videos for TikTok, Reels & Shorts",
   lead: "Short-form platforms reward clips that hold attention from the first second. Quran Reels turns a complete, meaningful ayah into a 9:16 video with clear Uthmani text and balanced recitation — ready to post without any editor.",
@@ -541,7 +541,7 @@ const TRUST = [
   <section class="lp-sec">
     <h2>ما الذي نقدّمه؟</h2>
     <div class="feat">
-      <div><b>مولّد فيديو قرآن</b>114 سورة بالنص العثماني (حفص)، 47 قارئًا، 8 لغات ترجمة، 14 خلفية، تصدير MP4 1080×1920 بلا علامة مائية.</div>
+      <div><b>مولّد فيديو قرآن</b>114 سورة بالنص العثماني (حفص)، 161 قارئًا، 8 لغات ترجمة، 14 خلفية، تصدير MP4 1080×1920 بلا علامة مائية.</div>
       <div><b>32 أداة إسلامية</b>مواقيت الصلاة بـ13 طريقة، قبلة، هجري، أذكار (132 نصًا)، مسبحة، زكاة، مواريث، كفارة، آية اليوم…</div>
       <div><b>أتمتة النشر</b>جدولة الفيديوهات إلى يوتيوب بحساب اختياري، وأتمتة يومي تلقائي.</div>
       <div><b>يعمل أوفلاين</b>تطبيق قابل للتثبيت (PWA) بعد أول فتح — يخدمك في الطيران.</div>
@@ -758,13 +758,13 @@ ${recSlugs.map(({ r, slug }) => `      <a class="rc-card" href="/ar/reciter/${sl
 
 write("ar/reciters/index.html", page({
   lang: "ar", path: "/ar/reciters/",
-  title: "فهرس قرّاء القرآن — 47 قارئًا لصناعة المقاطع والريلز | قرآن ريلز",
-  desc: "فهرس كامل بـ47 قارئًا متاحين في مولّد فيديو القرآن: العفاسي، عبدالباسط، السديس، الشريم، المعيقلي، الحصري، المنشاوي، الحذيفي وغيرهم — اختر صوتك واصنع مقطعًا فورًا.",
+  title: "فهرس قرّاء القرآن — 161 قارئًا لصناعة المقاطع والريلز | قرآن ريلز",
+  desc: "فهرس كامل بـ161 قارئًا متاحين في مولّد فيديو القرآن: العفاسي، عبدالباسط، السديس، الشريم، المعيقلي، الحصري، المنشاوي، الحذيفي وغيرهم — اختر صوتك واصنع مقطعًا فورًا.",
   keywords: "قراء القرآن, قارئ قرآن للفيديو, مشاري العفاسي فيديو, تلاوة لصنع مقطع",
-  h1: "47 قارئًا — اختر صوتك لفيديوك القادم",
+  h1: "161 قارئًا — اختر صوتك لفيديوك القادم",
   lead: "من الأصوات الذهبية الكلاسيكية إلى أئمة الحرمين اليوم: اختر القارئ لتفتح صفحة تفاصيله أو ابدأ بالمولّد مباشرة بصوته.",
   cta: [{ t: "🎬 ابدأ بالمولّد", h: "/#/" }, { t: "💡 أفكار فيديو قرآن", h: "/ar/quran-video-tiktok/" }],
-  badges: ["47 قارئًا", "رواية حفص", "معاينة صوتية", "مجاني"],
+  badges: ["161 قارئًا", "رواية حفص", "معاينة صوتية", "مجاني"],
   body: hubBody,
   faq: [
     ["هل كل التلاوات برواية حفص عن عاصم؟", "نعم — النص القرآني في المولّد حفص عن عاصم بالرسم العثماني، والتلاوات من مكتبات مفتوحة موثوقة."],
@@ -828,7 +828,7 @@ for (const { r, slug } of recSlugs) {
     h1: `تلاوة ${short} — اصنع فيديو قرآنيًا بصوته`,
     lead: `مقطعك القرآني القادم بصوت ${short}؟ اختر الآيات ودع التلاوة والنص العثماني يعملان — التصدير فوري ومباشر إلى جهازك.`,
     cta: [{ t: `🎙️ اصنع مقطعًا بصوت ${short}`, h: `/?r=${encodeURIComponent(folder)}` }, { t: "فهرس القرّاء", h: "/ar/reciters/" }],
-    badges: [r.tag || "47 قارئًا", "رواية حفص", "MP4 9:16", "مجاني"],
+    badges: [r.tag || "161 قارئًا", "رواية حفص", "MP4 9:16", "مجاني"],
     body, faq, extraLd,
     links: [
       ["/", "المولّد"], ["/ar/reciters/", "كل القرّاء"],

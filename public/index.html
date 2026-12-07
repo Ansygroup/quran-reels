@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>قرآن ريلز — صانع ريلز قرآنية وفيديو قرآن مجاني فوري بلا حدود</title>
-<meta name="description" content="أنشئ ريلز وفيديوهات قرآنية عمودية MP4 بجودة عالية: 47 قارئًا، 114 سورة، خلفيات وترجمات. معاينة حية وإنشاء فوري — مجاني 100%، مع حساب اختياري للنشر التلقائي المجدول على يوتيوب والمنصات.">
+<meta name="description" content="أنشئ ريلز وفيديوهات قرآنية عمودية MP4 بجودة عالية: 161 قارئًا، 114 سورة، خلفيات وترجمات. معاينة حية وإنشاء فوري — مجاني 100%، مع حساب اختياري للنشر التلقائي المجدول على يوتيوب والمنصات.">
 <meta name="keywords" content="صانع فيديو قرآن, ريلز قرآن, فيديو قرآن, قرآن ريلز, tiktok قرآن, تلاوة, Quran reels, فيديو آيات">
 <meta property="og:title" content="قرآن ريلز | صانع فيديو قرآن مجاني">
 <meta property="og:description" content="حوّل الآيات إلى ريلز احترافي MP4 خلال ثوانٍ — معاينة حية، بدون انتظار، بدون حدود.">
@@ -31,8 +31,8 @@
   <link rel="apple-touch-icon" href="/img/icon-192.png?v=2">
 <link rel="manifest" href="/manifest.json?v=2">
 <link rel="preconnect" href="/">
-<link rel="preload" as="style" href="css/style.css?v=18">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="preload" as="style" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=19">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://quran-reels-tau.vercel.app/"}]}
@@ -57,12 +57,11 @@
       <a href="#/" id="navCreate">إنشاء ريلز</a>
       <a href="#/tools">الأدوات الإسلامية</a>
       <a href="/articles/">المقالات</a>
-      <a href="#/account">النشر التلقائي</a>
       <a href="#/" id="navSteps">كيف يعمل</a>
       <a href="#/" id="navFaq">أسئلة شائعة</a>
     </nav>
     <div class="header-cta">
-      <button class="btn btn-ghost btn-sm" id="authBtn">🔑 دخول</button>
+      
       <a class="btn btn-gold" href="#/" id="navCta">ابدأ الإنشاء ←</a>
       <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
     </div>
@@ -347,23 +346,24 @@
         <p id="expStage">جارٍ تحضير التلاوة…</p>
         <p class="hint" id="expSub">اترك الصفحة مفتوحة حتى يكتمل الفيديو</p>
         <div class="result-actions">
-          <button class="btn btn-ghost" id="btnCancelExport">⏹ إيقاف الإنشاء</button>
+          <button class="btn btn-ghost" id="btnCancelExport"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg> إيقاف الإنشاء</button>
         </div>
       </div>
       <div id="expResult" hidden>
-        <h3>تم إنشاء الفيديو ✨</h3>
+        <h3>تم إنشاء الفيديو <svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></h3>
         <div class="export-visual"><video id="resultVideo" playsinline controls preload="metadata" style="width:100%;height:100%;display:block;background:#000"></video></div>
         <p id="resultMeta"></p>
+        <p class="hint" id="exportFormatNote" hidden></p>
         <p class="hint" id="exportRightsNotice">التلاوة من كتالوج تطبيق ذكر الهدى (CC BY 4.0) أو من قارئ مرخّص آخر مذكور في القائمة — اذكر القارئ والمصدر والرخصة عند النشر. راجع أيضًا حقوق الترجمة والصور قبل المشاركة. <a href="/content-sources/">المصادر والتراخيص</a> · <a href="/terms/">تفاصيل الاستخدام</a></p>
+        <p class="hint" id="exportHowTo"><b>نزّل الفيديو وارفعه بنفسك:</b> اضغط «تحميل الفيديو»، بعدين افتح يوتيوب أو تيك توك أو إنستجرام من الموبايل واختار «رفع فيديو» واختار الملف اللي حمّلته. الموقع مش بيربط قنوات ومش بينشر تلقائيًا.</p>
         <div class="switch-row" style="margin-top:6px">
           <div class="t">إشعار عند اكتمال التحميل<small>إن كان مسموحًا في المتصفح</small></div>
           <label class="switch"><input type="checkbox" id="chkNotify"><i></i></label>
         </div>
         <div class="result-actions">
-          <a class="btn btn-gold" id="btnDownload" aria-describedby="exportRightsNotice" download>⬇ تحميل الفيديو</a>
-          <button class="btn btn-ghost" id="btnShare" aria-describedby="exportRightsNotice">📲 مشاركة</button>
-          <button class="btn btn-em" id="btnSchedule">🗓 الجدولة اليدوية غير متاحة حاليًا</button>
-          <button class="btn btn-ghost" id="btnNew">✨ فيديو جديد</button>
+          <a class="btn btn-gold" id="btnDownload" aria-describedby="exportRightsNotice" download><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> تحميل الفيديو</a>
+          <button class="btn btn-ghost" id="btnShare" aria-describedby="exportRightsNotice"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg> مشاركة</button>
+          <button class="btn btn-ghost" id="btnNew"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg> فيديو جديد</button>
         </div>
       </div>
     </div>
@@ -437,9 +437,9 @@
       </div>
       <div class="steps-flow">
         <div class="step-card"><div class="num">١</div><span class="s-ic">📖</span><h3>اختر السورة والآيات</h3><p>حدّد المقطع المطلوب من 114 سورة كاملة</p></div>
-        <div class="step-card"><div class="num">٢</div><span class="s-ic">🎙️</span><h3>اختر القارئ</h3><p>47 قارئًا مشهورًا بأعلى جودة</p></div>
+        <div class="step-card"><div class="num">٢</div><span class="s-ic">🎙️</span><h3>اختر القارئ</h3><p>161 قارئًا مشهورًا بأعلى جودة</p></div>
         <div class="step-card"><div class="num">٣</div><span class="s-ic">🎨</span><h3>الخلفية والترجمة</h3><p>خلفيات جاهزة أو صورتك + ترجمة بلغات متعددة</p></div>
-        <div class="step-card"><div class="num">٤</div><span class="s-ic">⬇️</span><h3>أنشئ وحمّل</h3><p>معاينة حية ثم تحميل الفيديو فورًا</p></div>
+        <div class="step-card"><div class="num">٤</div><span class="s-ic"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><h3>أنشئ وحمّل</h3><p>معاينة حية ثم تحميل الفيديو فورًا</p></div>
       </div>
     </div>
   </section>
@@ -516,201 +516,22 @@
   </section>
 </div>
 <!-- ================= حسابي والنشر التلقائي ================= -->
-<div class="view" id="view-account" hidden>
-  <section class="section container acct-wrap">
-
-    <!-- رأس الصفحة + حالة الأتمتة (زر تشغيل/إيقاف فوري) -->
-    <div class="card acct-hero" id="acctHero">
-      <div class="acct-hero-l">
-        <div class="acct-eyebrow"><span class="acct-eyebrow-mark" aria-hidden="true">✦</span> مساحة النشر</div>
-        <h1>حسابي</h1>
-        <p class="lead">أهلًا بك، كل ما تحتاجه لمتابعة قنواتك ومقاطعك في مكان واحد.</p>
-        <button class="btn btn-ghost btn-sm" id="acctSignOut" type="button" hidden>تسجيل الخروج</button>
-        <p class="hint" id="acctSignOutStatus" role="status" aria-live="polite" hidden></p>
-      </div>
-      <div class="acct-hero-r">
-        <div class="acct-status">
-          <span class="acct-dot" id="acctDot"></span>
-          <div class="acct-status-txt">
-            <b id="acctStateLabel">جارٍ التحقق…</b>
-            <small class="hint" id="acctNextRun">—</small>
-          </div>
-          <label class="switch" title="تشغيل/إيقاف الأتمتة">
-            <input type="checkbox" id="acctEnabled" data-act="toggle-enabled" disabled aria-label="تشغيل الأتمتة اليومية" aria-describedby="acctRightsNotice">
-            <i></i>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <div class="acct-notice" id="acctRightsNotice">التلاوات من EveryAyah؛ لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح. قبل ربط قناة أو تشغيل الأتمتة، تحقّق من حقوق التسجيلات والترجمات والصور؛ قد تظهر مطالبة على يوتيوب. <a href="/terms/">تفاصيل الاستخدام</a></div>
-
-    <div class="acct-notice" id="acctRecovery" role="status" hidden>
-      <p>تعذّر تأكيد النتيجة أو تغيّرت الإعدادات في مكان آخر؛ قد يكون الخادم نفّذ الطلب. مسودتك باقية هنا، والأتمتة لا تتوقف بسبب هذا التنبيه.</p>
-      <p>تحقق من الإعدادات المحفوظة وقارنها بالمسودة قبل إعادة الحفظ؛ الحفظ سيستبدل الإعدادات المحفوظة بالمسودة. قد يستمر الطلب المتأخر بعد التحقق؛ راجع الحالة مجددًا إذا لزم الأمر.</p>
-      <div class="row gap-lg"><button class="btn btn-ghost btn-sm" id="acctPauseSafe" data-act="pause-safely">إيقاف الأتمتة الآن</button><button class="btn btn-ghost btn-sm" id="acctRecheck" data-act="recheck-settings">تحقق من الخادم</button><button class="btn btn-gold btn-sm" id="acctResume" data-act="resume-settings" hidden>راجعت الحالة، اسمح بالتعديل</button></div>
-      <div id="acctSavedReview" hidden><p class="hint">آخر حالة قرأها الخادم (الخلفية المخصصة تُعرَض بمعرّفها، لا بالصورة):</p><pre id="acctSavedReviewText" dir="auto"></pre></div>
-    </div>
-
-    <!-- التنبيهات قبل المحتوى حتى لا تختفي نتيجة إعادة الربط. -->
-    <div id="acctAuth" class="card acct-sec" hidden></div>
-    <div id="acctNotice" class="acct-notice" role="status" hidden></div>
-
-    <!-- التنبيهات المهمة لا تختبئ داخل الأقسام المطوية. -->
-    <div id="acctAlerts" aria-live="polite"></div>
-
-    <div class="acct-section-intro"><div><span>نظرة عامة</span><h2>مساحة عملك</h2></div><p>تابع الحالة، ثم عدّل التفاصيل وقت ما تحتاج.</p></div>
-    <div class="acct-overview-grid">
-      <section class="card acct-sec acct-channels-card" id="acctAccounts" hidden>
-        <div class="acct-sec-head">
-          <div><span class="acct-overline">وجهات النشر</span><h2>قنواتك</h2></div>
-          <span class="acct-card-icon" aria-hidden="true">↗</span>
-        </div>
-        <p class="hint acct-channel-intro">الربط قد يفعّل الأتمتة أو يضيف منصة؛ راجع الإعدادات بعد العودة. يمكنك إلغاء تصريح التطبيق من المنصة.</p>
-        <div id="acctAccountsList" class="acct-channels"></div>
-      </section>
-      <section class="card acct-sec acct-progress" id="acctProgress" aria-label="آخر تشغيل" aria-live="polite" tabindex="-1">
-        <div class="acct-sec-head"><h2>آخر تشغيل</h2></div>
-        <p class="hint">جارٍ قراءة حالة التشغيل…</p>
-      </section>
-    </div>
-
-    <details class="card acct-sec acct-disclosure acct-guide" id="acctGuide">
-      <summary><span class="acct-summary-icon" aria-hidden="true">✧</span><span class="acct-summary-copy"><b>دليل البدء</b><small>ثلاث خطوات لتجهيز النشر</small></span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <div class="acct-steps" id="acctSteps"></div>
-    </details>
-
-    <!-- يبقى محتوى المحرر في DOM عند الطي لحماية المسودة. -->
-    <details class="card acct-sec acct-disclosure acct-customize" id="acctCustomize">
-      <summary><span class="acct-summary-icon" aria-hidden="true">✎</span><span class="acct-summary-copy"><b>إعدادات الفيديو والنشر</b><small id="acctCustomizeSummary" aria-live="polite">المحتوى، الشكل والمنصات</small></span><span class="acct-draft-badge" id="acctDraftBadge" hidden>تعديلات غير محفوظة</span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <div id="acctAuto"><div class="plat-checks" id="acctPlatforms"></div></div>
-    </details>
-
-    <div class="acct-section-intro acct-activity-intro"><div><span>المتابعة</span><h2>السجل والمهام</h2></div><p>التفاصيل متاحة عند الحاجة.</p></div>
-    <details class="card acct-sec acct-disclosure acct-activity" id="acctHistoryDisclosure">
-      <summary><span class="acct-summary-icon" aria-hidden="true">◷</span><span class="acct-summary-copy"><b>سجل الفيديوهات</b><small id="acctHistorySummary">نتائج المحاولات وإحصاءات النشر</small></span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <section id="acctQueue">
-        <p class="hint">راجع نتائج المحاولات وروابط النشر. الإرسال للمنصة لا يؤكد اكتمال المعالجة أو إمكانية مشاهدة الفيديو؛ تحقّق منه على المنصة.</p>
-        <div class="acct-kpis" id="acctKpis"></div><div id="queueList" class="auto-runs"></div>
-      </section>
-    </details>
-    <details class="card acct-sec acct-disclosure acct-activity" id="acctPendingDisclosure">
-      <summary><span class="acct-summary-icon" aria-hidden="true">◴</span><span class="acct-summary-copy"><b>مهام النشر المنتظرة</b><small id="acctPendingSummary">جارٍ التحقق من المهام…</small></span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <section id="acctPendingReview" aria-labelledby="acctPendingReviewTitle">
-        <h2 id="acctPendingReviewTitle" class="acct-visually-hidden">مهام النشر المنتظرة</h2>
-        <p class="hint">لقطة محدودة عند تحميل الحساب وقد لا تشمل كل المهام أو تعكس التغييرات اللاحقة. قد تُنشر المهمة المجدولة تلقائيًا، وقد يكون النشر الجاري اختار وجهته بالفعل أو يستمر حتى بعد فصل القناة. هذه القائمة لا توقف الأتمتة ولا تلغي المهام.</p>
-        <div id="acctPendingReviewList" class="auto-runs" aria-live="polite"><p class="hint">جارٍ تحميل المهام…</p></div>
-      </section>
-    </details>
-    <details class="card acct-sec acct-disclosure acct-activity" id="acctFailedDisclosure">
-      <summary><span class="acct-summary-icon" aria-hidden="true">!</span><span class="acct-summary-copy"><b>محاولات تحتاج مراجعة</b><small id="acctFailedSummary">جارٍ التحقق من المحاولات…</small></span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <section id="acctFailedReview" aria-labelledby="acctFailedReviewTitle">
-        <h2 id="acctFailedReviewTitle" class="acct-visually-hidden">مراجعة محاولات النشر الفاشلة</h2>
-        <p class="hint">هذه لقطة محدودة قد لا تشمل كل المحاولات. الفشل لا يثبت أن الفيديو لم يُنشر، والقناة الحالية لا تثبت الوجهة السابقة. راجع المنصة قبل إعادة النشر؛ هذه القائمة لا ترسل فيديوهات.</p>
-        <div id="acctFailedReviewList" class="auto-runs" aria-live="polite"><p class="hint">جارٍ تحميل المحاولات…</p></div>
-      </section>
-    </details>
-
-    <!-- الأدوات الأقل استخدامًا تظل متاحة بدون ازدحام الصفحة. -->
-    <details class="card acct-sec acct-disclosure" id="acctTools">
-      <summary><span class="acct-summary-icon" aria-hidden="true">⌁</span><span class="acct-summary-copy"><b>أدوات التشخيص</b><small>فحص المحرّك والتوليد</small></span><span class="acct-chevron" aria-hidden="true">⌄</span></summary>
-      <p class="hint">اختبر التوليد على الخادم من غير رفع أو نشر.</p>
-      <div id="acctQuickActions"></div>
-    </details>
-  </section>
-</div>
-
-<!-- ================= الفوتر ================= -->
-<footer class="footer">
-  <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#/" style="margin-bottom:12px">
-          <span class="brand-logo"><svg viewBox="0 0 64 64" fill="none"><path d="M46 10a22 22 0 1 0 7 30A17.5 17.5 0 1 1 46 10z" fill="#1d1403"/><circle cx="49" cy="19" r="3.4" fill="#1d1403"/></svg></span>
-          <span>قرآن ريلز<small>صانع فيديو قرآن مجاني</small></span>
-        </a>
-        <p class="muted" style="font-size:.88rem;max-width:360px">منصة مجانية لصناعة المقاطع القرآنية القصيرة ونشر القرآن الكريم رقميًا — صدقة جارية على نبيّنا محمد ﷺ.</p>
-        <div class="row" style="margin-top:14px;gap:8px">
-          <span class="count-badge">47 قارئًا</span>
-          <span class="count-badge">32 أداة</span>
-          <span class="count-badge">8 لغات</span>
-        </div>
-      </div>
-      <div>
-        <h3>روابط سريعة</h3>
-        <div class="f-links">
-          <a href="#/" id="footCreate">إنشاء ريلز قرآن</a>
-          <a href="#/tools">جميع الأدوات الإسلامية</a>
-          <a href="#/tool/prayer">مواقيت الصلاة</a>
-          <a href="#/tool/qibla">اتجاه القبلة</a>
-          <a href="#/tool/adhkar">أذكار الصباح والمساء</a>
-          <a href="#/tool/zakat">حاسبة الزكاة</a>
-          <a href="#/tool/hadith">الأحاديث النبوية</a>
-          <a href="#/">الأسئلة الشائعة</a>
-          <a href="/ar/quran-video-maker/">صفحة صانع الفيديو</a>
-          <a href="/ar/islamic-tools/">دليل الأدوات (32)</a>
-          <a href="/ar/prayer-times/">مواقيت الصلاة — دليل</a>
-          <a href="/ar/qibla-direction/">اتجاه القبلة — دليل</a>
-        </div>
-      </div>
-      <div>
-        <h3>أدوات مميزة</h3>
-        <div class="f-links">
-          <a href="#/tool/asma">أسماء الله الحسنى</a>
-          <a href="#/tool/topics">آيات بالموضوع</a>
-          <a href="#/tool/khatma">خطة ختم القرآن</a>
-          <a href="#/tool/baby-names">أسماء المواليد</a>
-          <a href="#/tool/tasbeeh">المسبحة الإلكترونية</a>
-          <a href="#/tool/radio">إذاعة القرآن</a>
-          <a href="/privacy/">سياسة الخصوصية</a>
-          <a href="#/account">حسابي والنشر التلقائي</a>
-        </div>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year">2026</span> قرآن ريلز. قد تخضع التسجيلات والمواد الأخرى لحقوق أصحابها. · <a href="/ar/reciters/" style="color:var(--gold-3)">القرّاء</a> · <a href="/blog/" style="color:var(--gold-3)">مقالات</a> · <a href="/articles/" style="color:var(--gold-3)">المكتبة</a> · <a href="/about/" style="color:var(--gold-3)">عنّا</a> · <a href="/contact/" style="color:var(--gold-3)">تواصل</a> · <a href="/terms/" style="color:var(--gold-3)">شروط</a> · <a href="/privacy/" style="color:var(--gold-3)">خصوصية</a></span>
-      <span>﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾</span>
-    </div>
-  </div>
-<p class="muted" style="font-size:.8rem;margin:14px 0 0" dir="auto">التلاوات: <a href="https://archive.org/details/@ahmedhegazy2997" rel="noopener" target="_blank" style="color:var(--gold-3)">تطبيق ذكر الهدى (Dhikr Al-Huda App)</a> — <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" style="color:var(--gold-3)">رخصة CC BY 4.0</a></p>
-<p class="muted" style="font-size:.8rem;margin:4px 0 0" dir="ltr">Recitations: <a href="https://archive.org/details/@ahmedhegazy2997" rel="noopener" target="_blank" style="color:var(--gold-3)">Dhikr Al-Huda App</a> — <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" style="color:var(--gold-3)">CC BY 4.0</a></p>
-</footer>
-
-<!-- شريط الكوكيز -->
 <div class="cookie" id="cookieBar" hidden>
   <span>🍪 نستخدم التخزين المحلي لتفضيلات الأدوات. <a href="/privacy/">الخصوصية</a></span>
   <button class="btn btn-em btn-sm" id="cookieOk">فهمت</button>
 </div>
 
-<!-- ================= نافذة الدخول (تعمل من أي صفحة) ================= -->
-<div class="overlay" id="loginOverlay" hidden>
-  <div class="modal acct-login" style="position:relative;max-width:420px">
-    <button class="btn btn-ghost btn-sm close-x" id="loginClose" aria-label="إغلاق">✕</button>
-    <h3>🔑 دخول آمن</h3>
-    <p>بريدك + رابط سحري، أو حساب جوجل. لا كلمات مرور ولا بيانات تُباع.</p>
-    <div class="login-row" style="margin-top:14px">
-      <input type="email" id="loginEmail" placeholder="you@example.com" dir="ltr" autocomplete="email">
-      <button class="btn btn-gold" id="loginSubmit">أرسل الرابط</button>
-    </div>
-    <div class="or-line"><span>أو</span></div>
-    <button class="btn btn-em w100" id="loginGoogle">G المتابعة بجوجل</button>
-    <p class="hint center" style="margin-top:10px">تفقد مجلد «المزعج» إن لم يصلك البريد خلال دقيقة.</p>
-  </div>
-</div>
-
 <!-- السكربتات -->
 <script src="js/data.js?v=6" defer></script>
-<script src="js/core.js?v=5" defer></script>
+<script src="js/core.js?v=6" defer></script>
 <script src="js/quran.js?v=5" defer></script>
-<script src="js/reel.js?v=10" defer></script>
-<script src="js/creator.js?v=15" defer></script>
+<script src="js/reel.js?v=11" defer></script>
+<script src="js/creator.js?v=16" defer></script>
 <script src="js/tools.js?v=3" defer></script>
-  <script src="js/auth.js?v=fb1" defer></script>
-  <script src="js/publish.js?v=64" defer></script>
   <script src="js/app.js?v=9" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قرآن ريلز", "alternateName": "Quran Reels", "url": "https://quran-reels-tau.vercel.app/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "صانع فيديو قرآن مجاني فوري: اختر الآيات والقارئ والخلفية والترجمة، شاهد معاينة حية، وصدّر MP4 عمودي 1080×1920 مباشرة داخل المتصفح — بدون طابور انتظار وبدون حدود. مع 32 أداة إسلامية.", "inLanguage": "ar", "featureList": "47 قارئًا، 114 سورة، ترجمة بـ8 لغات، 14 خلفية، معاينة حية، تصدير MP4/WebM فوري، 32 أداة إسلامية، حساب اختياري مع نشر تلقائي وجدولة للمنصات", "screenshot": "https://quran-reels-tau.vercel.app/img/og-cover.jpg?v=2"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قرآن ريلز", "alternateName": "Quran Reels", "url": "https://quran-reels-tau.vercel.app/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "صانع فيديو قرآن مجاني فوري: اختر الآيات والقارئ والخلفية والترجمة، شاهد معاينة حية، وصدّر MP4 عمودي 1080×1920 مباشرة داخل المتصفح — بدون طابور انتظار وبدون حدود. مع 32 أداة إسلامية.", "inLanguage": "ar", "featureList": "161 قارئًا، 114 سورة، ترجمة بـ8 لغات، 14 خلفية، معاينة حية، تصدير MP4/WebM فوري، 32 أداة إسلامية، حساب اختياري مع نشر تلقائي وجدولة للمنصات", "screenshot": "https://quran-reels-tau.vercel.app/img/og-cover.jpg?v=2"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل الموقع مجاني تمامًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، الإنشاء والتحميل مجاني 100% — لا اشتراك ولا بطاقة ائتمان ولا حدود يومية. كل شيء يعمل من متصفحك مباشرة."}}, {"@type": "Question", "name": "هل أحتاج تسجيل حساب أو تثبيت برنامج؟", "acceptedAnswer": {"@type": "Answer", "text": "لا تحتاج تسجيلًا لإنشاء الفيديو يدويًا. الحساب اختياري لاستخدام الأتمتة وربط القنوات المتاحة؛ جدولة فيديو مُصدَّر يدويًا غير متاحة حاليًا."}}, {"@type": "Question", "name": "ما صيغة وأبعاد الفيديو الناتج؟", "acceptedAnswer": {"@type": "Answer", "text": "فيديو عمودي 1080×1920 (أو 720×1280 اقتصادي) بصيغة WebM/MP4 حسب متصفحك — مناسب لتيك توك وإنستغرام ريلز ويوتيوب شورتس وحالات واتساب."}}, {"@type": "Question", "name": "هل توجد فترة انتظار أو حد يومي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. على عكس المواقع الأخرى لا توجد قوائم انتظار ولا حد لعدد الفيديوهات — أنشئ ما شئت في اللحظة نفسها."}}, {"@type": "Question", "name": "كيف يعمل إنشاء الفيديو بدون خادم؟", "acceptedAnswer": {"@type": "Answer", "text": "في الصانع اليدوي يُسجَّل الفيديو داخل المتصفح عبر Canvas وMediaRecorder. أمّا الأتمتة فتُنشئ الفيديو على الخادم وتستخدم الصورة التي تختار حفظها لحسابك."}}, {"@type": "Question", "name": "هل يمكنني استخدام صورة خلفية من جهازي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، في الصانع اليدوي تبقى الصورة في جهازك. أمّا الأتمتة فتحتاج رفع نسخة خاصة عند اختيار الصورة وحفظ الإعدادات، وقد تظهر في الفيديو المنشور."}}, {"@type": "Question", "name": "هل الترجمة متاحة بعدة لغات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم — الإنجليزية والفرنسية والتركية والإندونيسية والأردية والإسبانية والإيطالية بالإضافة للعربية."}}, {"@type": "Question", "name": "على أي منصات أنشر الفيديو؟", "acceptedAnswer": {"@type": "Answer", "text": "يمكنك تنزيل الفيديو ونشره بنفسك حيث يناسبك. النشر من داخل الموقع يعتمد على المنصات المهيأة والصلاحيات؛ النشر المباشر إلى تيليجرام وواتساب غير متاح حاليًا."}}, {"@type": "Question", "name": "هل النص القرآني مضبوط بالرسم الإملائي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يُعرض النص بالرسم العثماني المضبوط مع علامات الوقف والأرقام بالشكل الصحيح."}}, {"@type": "Question", "name": "ما المدة المثالية للريلز؟", "acceptedAnswer": {"@type": "Answer", "text": "من 15 إلى 60 ثانية هو الأنسب للتفاعل، ويُسمح بالفيديو حتى 5 دقائق لمن أراد."}}, {"@type": "Question", "name": "هل تعمل الخدمة من خارج مصر والخليج؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، الموقع يعمل من أي مكان في العالم والمواقيت والأدوات تدعم الدول حسب موقعك."}}, {"@type": "Question", "name": "هل بياناتي محفوظة عندكم؟", "acceptedAnswer": {"@type": "Answer", "text": "يُنشأ الفيديو اليدوي في المتصفح. عند استخدام الحساب والأتمتة تُحفظ بيانات الحساب والإعدادات وبيانات الربط وسجل النشر، وقد تُخزّن الفيديوهات والخلفية المخصصة على الخادم. راجع سياسة الخصوصية لمزيد من التفاصيل."}}, {"@type": "Question", "name": "هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟", "acceptedAnswer": {"@type": "Answer", "text": "يمكن ضبط محاولة أتمتة يومية للمنصات المهيأة من صفحة «حسابي». وقت الكرون المجدول 04:15 UTC، ويتغير توقيته المحلي في القاهرة؛ النشر غير مضمون ويحتاج متابعة السجل والمنصة. جدولة فيديو مُصدَّر يدويًا غير متاحة حاليًا."}}, {"@type": "Question", "name": "كيف أربط قناتي بيوتيوب أو المنصات؟", "acceptedAnswer": {"@type": "Answer", "text": "من «حسابي» اختر منصة مهيأة واتبع خطوات التفويض؛ قد يؤدي الربط إلى تفعيل الأتمتة أو إضافة منصة إليها. عند طلب فك الربط راجع النتيجة والمهام، وألغِ تصريح التطبيق من إعدادات المنصة إن أردت ذلك."}}, {"@type": "Question", "name": "هل ربط حساباتي آمن؟", "acceptedAnswer": {"@type": "Answer", "text": "المنصات المدعومة تستخدم تفويض OAuth بدل إدخال كلمة مرور المنصة في الموقع. تُحفظ بيانات التفويض للحساب، ولا ينبغي افتراض نجاح حذفها أو إلغاء تصريح المنصة حتى تتحقق من النتيجة؛ راجع إعدادات المنصة وسياسة الخصوصية."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "كيف تصنع ريلز قرآن في 4 خطوات", "step": [{"@type": "HowToStep", "name": "١ — اختر الآيات", "text": "اختر السورة ونطاق الآيات أو استخدم رسائل سريعة وآية اليوم."}, {"@type": "HowToStep", "name": "٢ — اختر القارئ والخلفية", "text": "47 قارئًا و14 خلفية وترجمة بثمانية لغات مع تخصيص الألوان والخط."}, {"@type": "HowToStep", "name": "٣ — شاهد المعاينة", "text": "معاينة حية فورية أثناء التصميم بدون انتظار."}, {"@type": "HowToStep", "name": "٤ — أنشئ الفيديو", "text": "تصدير MP4 1080×1920 خلال ثوانٍ داخل المتصفح ثم حمّله أو شاركه."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "كيف تصنع ريلز قرآن في 4 خطوات", "step": [{"@type": "HowToStep", "name": "١ — اختر الآيات", "text": "اختر السورة ونطاق الآيات أو استخدم رسائل سريعة وآية اليوم."}, {"@type": "HowToStep", "name": "٢ — اختر القارئ والخلفية", "text": "161 قارئًا و14 خلفية وترجمة بثمانية لغات مع تخصيص الألوان والخط."}, {"@type": "HowToStep", "name": "٣ — شاهد المعاينة", "text": "معاينة حية فورية أثناء التصميم بدون انتظار."}, {"@type": "HowToStep", "name": "٤ — أنشئ الفيديو", "text": "تصدير MP4 1080×1920 خلال ثوانٍ داخل المتصفح ثم حمّله أو شاركه."}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "قرآن ريلز", "alternateName": "Quran Reels", "url": "https://quran-reels-tau.vercel.app/", "inLanguage": "ar", "description": "منصة عربية مجانية لصناعة فيديوهات القرآن القصيرة عموديًا MP4 مع 32 أداة إسلامية ونشر تلقائي مجدول.", "publisher": {"@id": "https://quran-reels-tau.vercel.app/#organization"}}, {"@type": "Organization", "@id": "https://quran-reels-tau.vercel.app/#organization", "name": "قرآن ريلز", "alternateName": "Quran Reels", "url": "https://quran-reels-tau.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://quran-reels-tau.vercel.app/img/icon-192.png"}, "description": "منتج قرآني مجاني: مولّد ريلز وأدوات صلاة وحفظ ونشر."}]}</script>
 
 </body>

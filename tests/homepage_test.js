@@ -22,7 +22,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
 const css = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
-const publish = fs.readFileSync(path.join(ROOT, "public", "js", "publish.js"), "utf8");
+
 
 let pass = 0;
 const errs = [];
@@ -31,7 +31,7 @@ const fail = (m) => { errs.push(m); console.log("FAIL " + m); };
 const chk = (name, cond, extra = "") => (cond ? ok(name) : fail(name + (extra ? " :: " + extra : "")));
 
 /* 1) العروض الخمسة موجودة كعناصر .view */
-const views = ["view-home", "view-tools", "view-tool", "view-privacy", "view-account"];
+const views = ["view-home", "view-tools", "view-tool", "view-privacy"];
 const missingViews = views.filter((id) => !new RegExp(`class="view[^"]*"[^>]*id="${id}"|id="${id}"[^>]*class="view`).test(html));
 chk(`العروض الخمسة موجودة (${views.length})`, missingViews.length === 0, "ناقص: " + missingViews.join(", "));
 
@@ -40,24 +40,15 @@ const makerIds = ["selSurah", "selReciter", "btnCreate"];
 const missingMaker = makerIds.filter((id) => !new RegExp(`id="${id}"`).test(html));
 chk("واجهة الصانع موجودة في الصفحة الرئيسية", missingMaker.length === 0, "ناقص: " + missingMaker.join(", "));
 
-const scripts = ["data.js", "core.js", "quran.js", "reel.js", "creator.js", "tools.js", "auth.js", "publish.js", "app.js"];
+const scripts = ["data.js", "core.js", "quran.js", "reel.js", "creator.js", "tools.js", "app.js"];
 const missingScripts = scripts.filter((s) => !new RegExp(`src="js/${s.replace(".", "\\.")}\\?v=`).test(html));
-chk(`سكربتات الواجهة التسعة محمّلة (${scripts.length})`, missingScripts.length === 0, "ناقص: " + missingScripts.join(", "));
+chk(`سكربتات الواجهة محمّلة (${scripts.length})`, missingScripts.length === 0, "ناقص: " + missingScripts.join(", "));
 
-/* 3) صفحة الحساب مدمجة: الحاويات التي يكتب فيها publish.js */
-const acctIds = ["acctQuickActions", "acctPlatforms", "acctQueue", "queueList", "acctAuto", "acctAlerts", "acctAuth", "acctNotice"];
-const missingAcct = acctIds.filter((id) => !new RegExp(`id="${id}"`).test(html));
-chk("حاويات لوحة الحساب التي يربطها publish.js موجودة", missingAcct.length === 0, "ناقص: " + missingAcct.join(", "));
-
-/* 4) كل معرّف يقرأه publish.js من الصفحة موجود فعلًا
- * نستثني ما ينشئه publish.js بنفسه داخل قوالب innerHTML (autoSave/autoRun/…)
- * وما يُقرأ باختيارية `?.` (selBackground/selContentMode — لها قيم افتراضية). */
-const createdByJs = new Set([...publish.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
-const required = [...new Set([...publish.matchAll(/getElementById\("([^"]+)"\)(\??\.)/g)]
-  .filter((m) => !createdByJs.has(m[1]) && m[2] !== "?.")
-  .map((m) => m[1]))];
-const absent = required.filter((id) => !new RegExp(`id="${id}"`).test(html));
-chk(`كل المعرّفات التي يقرأها publish.js من الصفحة (${required.length}) موجودة`, absent.length === 0, "غائب: " + absent.join(", "));
+/* 3) الحساب والنشر التلقائي اتشالوا: مفيش سكربتات نشر ولا حاويات حساب */
+chk("مفيش سكربت publish.js أو auth.js في الصفحة", !/js\/(publish|auth)\.js/.test(html));
+chk("مفيش عرض حساب (#view-account)", !/id="view-account"/.test(html));
+chk("مفيش زرار جدولة يدوية", !/id="btnSchedule"/.test(html));
+chk("مفيش نافذة دخول", !/id="loginOverlay"/.test(html));
 
 /* 5) لا معرّفات مكرّرة (عطل #schedPlatforms المتكرّر) */
 const allIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);

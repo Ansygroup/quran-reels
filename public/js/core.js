@@ -360,9 +360,9 @@ const Router = {
     } else if (key === "privacy") {
       $("#view-privacy").hidden = false;
     } else if (key === "account") {
-      $("#view-account").hidden = false;
-      document.title = "حسابي والنشر التلقائي — قرآن ريلز";
-      if (this.routes["account"]) this.routes["account"]((parts[0] || "").split("?")[1] || "");
+      /* الحساب والنشر التلقائي اتشالوا: الموقع أداة كاملة في المتصفح */
+      location.replace(location.pathname + location.search + "#/");
+      return;
     } else {
       $("#view-home").hidden = false;
       if (this.routes["home"]) this.routes["home"]();

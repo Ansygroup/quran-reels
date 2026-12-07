@@ -51,9 +51,10 @@ const Creator = {
   },
   /* جملة الرخصة حسب نوعها: CC0 مش بيلزم قانونًا بذكر المصدر، فمنقولش غير كده. */
   _licenseSentence(lic) {
-    if (/^CC0/.test(lic)) return "لا يُلزم القانون بذكر المصدر في CC0، ونذكره أمانة.";
-    if (/BY-SA/.test(lic)) return "يلزم ذكر «Aaqib Azeez, CC BY-SA 4.0» عند النشر.";
-    return "يلزم ذكر المصدر والرخصة عند النشر.";
+    const head = "هذه التلاوة مرخّصة للنشر وتحقيق الربح — ";
+    if (/^CC0/.test(lic)) return head + "لا يُلزم القانون بذكر المصدر في CC0، ونذكره أمانة.";
+    if (/BY-SA/.test(lic)) return head + "يلزم ذكر «Aaqib Azeez, CC BY-SA 4.0» عند النشر.";
+    return head + "يلزم ذكر المصدر والرخصة عند النشر.";
   },
   _renderRightsNotice(ch) {
     const notice = $("#reciterRightsNotice");
@@ -638,7 +639,7 @@ const Creator = {
       this.renderer.state.elapsed = elapsed;
       this.renderer.state.total = total;
       this.renderer.state.ayahElapsed = ayahElapsed;
-      $("#tCur").textContent = this._fmt(elapsed);
+      $("#tCur").textContent = this._fmt(Math.min(elapsed, total || elapsed));
       $("#tTotal").textContent = this._fmt(total);
       $("#timeFill").style.width = (total ? (elapsed / total) * 100 : 0) + "%";
       this._dirty();
@@ -646,7 +647,7 @@ const Creator = {
     AyahPlayer.onState = playing => this._setPlayIcon(playing);
     AyahPlayer.onEnd = () => {
       this._setPlayIcon(false);
-      $("#previewNote").textContent = this._audioIssue || "انتهت المعاينة — يمكنك الإنشاء الآن ✨";
+      $("#previewNote").textContent = this._audioIssue || "انتهت المعاينة — يمكنك الإنشاء الآن";
       this.renderer.state.elapsed = this.renderer.state.total;
       this._dirty();
     };
@@ -767,10 +768,11 @@ const Creator = {
         signal,
         onStage: s => { if (s === "recording") $("#expStage").textContent = "جارٍ تسجيل الفيديو…"; },
         onProgress: (p, el_, tot) => {
-          const pct = Math.round(p * 100);
+          const pct = Math.min(100, Math.round(p * 100));
+          const shown = Math.min(Number(el_) || 0, Number(tot) || 0);
           $("#expPct").textContent = pct + "%";
           $("#expBar").style.width = pct + "%";
-          $("#expStage").textContent = `جارٍ إنشاء الفيديو… ${this._fmt(el_)} / ${this._fmt(tot)}`;
+          $("#expStage").textContent = `جارٍ إنشاء الفيديو… ${this._fmt(shown)} / ${this._fmt(tot)}`;
         },
       });
       this._onExportDone(res);
@@ -841,6 +843,12 @@ const Creator = {
     $("#expPct").textContent = "100%";
     $("#resultVideo").src = url;
     $("#resultMeta").textContent = `${name} · ${(res.blob.size / 1048576).toFixed(1)} م.ب${this._audioIssue ? " · " + this._audioIssue : ""}`;
+    const fmtNote = $("#exportFormatNote");
+    if (fmtNote) {
+      fmtNote.hidden = ext === "mp4";
+      fmtNote.textContent = ext === "mp4" ? "" :
+        "الملف اتحفظ بصيغة بتشتغل على جهازك. لو محتاج MP4، افتح الموقع من سفاري أو كروم على ويندوز أو ماك.";
+    }
     const dl = $("#btnDownload");
     dl.href = url; dl.download = name;
     $("#btnShare").onclick = async () => {
@@ -865,7 +873,7 @@ const Creator = {
       this._wirePlayerEvents();
       this._dirty();
     };
-    toast("تم إنشاء الفيديو بنجاح ✨");
+    toast("تم إنشاء الفيديو بنجاح");
     // تنظيف
     this._wirePlayerEvents();
     this.renderer.state.elapsed = 0;
