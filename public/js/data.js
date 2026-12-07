@@ -4,53 +4,8 @@
 
 /* ---------- القراء (everyayah.com) ---------- */
 const RECITERS = [
-  { id: "Alafasy_128kbps", n: "مشاري راشد العفاسي", tag: "الأكثر استماعًا" },
-  { id: "Abdul_Basit_Murattal_192kbps", n: "الشيخ عبدالباسط عبدالصمد (مرتل)", tag: "جودة عالية" },
-  { id: "Abdul_Basit_Mujawwad_128kbps", n: "الشيخ عبدالباسط عبدالصمد (مجوّد)", tag: "مجوّد" },
-  { id: "Abdurrahmaan_As-Sudais_192kbps", n: "الشيخ عبدالرحمن السديس", tag: "الحرم المكي" },
-  { id: "Saood_ash-Shuraym_128kbps", n: "الشيخ سعود الشريم", tag: "الحرم المكي" },
-  { id: "MaherAlMuaiqly128kbps", n: "الشيخ ماهر المعيقلي", tag: "الحرم المكي" },
-  { id: "Minshawy_Murattal_128kbps", n: "الشيخ محمد صديق المنشاوي (مرتل)", tag: "مرتل" },
-  { id: "Minshawy_Mujawwad_192kbps", n: "الشيخ محمد صديق المنشاوي (مجوّد)", tag: "مجوّد" },
-  { id: "Minshawy_Teacher_128kbps", n: "الشيخ محمد صديق المنشاوي (معلّم)", tag: "تعليمي" },
-  { id: "Husary_128kbps", n: "الشيخ محمود خليل الحصري (مرتل)", tag: "مرتل" },
-  { id: "Husary_128kbps_Mujawwad", n: "الشيخ محمود خليل الحصري (مجوّد)", tag: "مجوّد" },
-  { id: "Husary_Muallim_128kbps", n: "الشيخ محمود خليل الحصري (معلّم)", tag: "تعليمي" },
-  { id: "Mohammad_al_Tablaway_128kbps", n: "الشيخ محمد الطبلاوي", tag: "" },
-  { id: "Muhammad_Jibreel_128kbps", n: "الشيخ محمد جبريل", tag: "" },
-  { id: "Abu_Bakr_Ash-Shaatree_128kbps", n: "الشيخ أبو بكر الشاطري", tag: "قراءة عالية" },
-  { id: "Hani_Rifai_192kbps", n: "الشيخ هاني الرفاعي", tag: "جودة عالية" },
-  { id: "SaadAlGhamadi", n: "الشيخ سعد الغامدي", n2: "Ghamadi_40kbps", tag: "" },
-  { id: "Hudhaify_128kbps", n: "الشيخ عبد الله الحذيفي", tag: "الحرم المديني" },
-  { id: "Nasser_Alqatami_128kbps", n: "الشيخ ناصر القطامي", tag: "" },
-  { id: "Yasser_Ad-Dussary_128kbps", n: "الشيخ ياسر الدوسري", tag: "" },
-  { id: "Salah_Al_Budair_128kbps", n: "الشيخ صلاح البدير", tag: "الحرم المديني" },
-  { id: "Salaah_AbdulRahman_Bukhatir_128kbps", n: "الشيخ صالح عبد الرحمن بوخاطر", tag: "" },
-  { id: "Abdullah_Basfar_192kbps", n: "الشيخ عبدالله بصفر", tag: "جودة عالية" },
-  { id: "Abdullah_Matroud_128kbps", n: "الشيخ عبدالله المطرود", tag: "" },
-  { id: "Abdullaah_3awwaad_Al-Juhaynee_128kbps", n: "الشيخ عبدالله عوض الجهني", tag: "" },
-  { id: "Muhsin_Al_Qasim_192kbps", n: "الشيخ محسن القاسم", tag: "جودة عالية" },
-  { id: "Muhammad_Ayyoub_128kbps", n: "الشيخ محمد أيوب", tag: "" },
-  { id: "Khaalid_Abdullaah_al-Qahtaanee_192kbps", n: "الشيخ خالد القحطاني", tag: "جودة عالية" },
-  { id: "Ahmed_Neana_128kbps", n: "الشيخ أحمد نعينع", tag: "" },
-  { id: "ahmed_ibn_ali_al_ajamy_128kbps", n: "الشيخ أحمد العجمي", tag: "" },
-  { id: "Ibrahim_Akhdar_32kbps", n: "الشيخ إبراهيم الأخضر", tag: "" },
-  { id: "Ali_Jaber_64kbps", n: "الشيخ علي جابر", tag: "" },
-  { id: "Fares_Abbad_64kbps", n: "الشيخ فارس عباد", tag: "" },
-  { id: "Ayman_Sowaid_64kbps", n: "الشيخ أيمن سويد", tag: "" },
-  { id: "khalefa_al_tunaiji_64kbps", n: "الشيخ خليفة الطنيجي", tag: "" },
-  { id: "mahmoud_ali_al_banna_32kbps", n: "الشيخ محمود علي البنا", tag: "" },
-  { id: "Yaser_Salamah_128kbps", n: "الشيخ ياسر سلامة", tag: "" },
-  { id: "Muhammad_AbdulKareem_128kbps", n: "الشيخ محمد عبد الكريم", tag: "" },
-  { id: "Ali_Hajjaj_AlSuesy_128kbps", n: "الشيخ علي حجاج السويسي", tag: "" },
-  { id: "Akram_AlAlaqimy_128kbps", n: "الشيخ أكرم العلاقمي", tag: "" },
-  { id: "Sahl_Yassin_128kbps", n: "الشيخ سهل ياسين", tag: "" },
-  { id: "Mustafa_Ismail_48kbps", n: "الشيخ مصطفى إسماعيل", tag: "مجرى خاص" },
-  { id: "Nabil_Rifa3i_48kbps", n: "الشيخ نبيل الرفاعي", tag: "" },
-  { id: "aziz_alili_128kbps", n: "الشيخ عزيز علي", tag: "" },
-  { id: "Saood%20bin%20Ibraaheem%20Ash-Shuraym_128kbps", n: "الشيخ سعود بن إبراهيم الشريم", tag: "" },
-  { id: "AbdulSamad_64kbps_QuranExplorer.Com", n: "الشيخ عبدالصمد", tag: "" },
-  { id: "Karim_Mansoori_40kbps", n: "الشيخ كريم المنصوري", tag: "" },
+  /* اتشالت ٤٧ قارئًا من EveryAyah في 2026-12-07: كنا بنكتب جنبهم بأن حقوقهم
+     غير موثّقة، وده مش ينفع على موقع عام. القايمة دلوقتي مرخّصة بالكامل. */
 ];
 // توحيد مجلد everyayah (بعض المسارات الاحتياطية)
 RECITERS.forEach(r => { if (!r.folder) r.folder = r.n2 || r.id; });
@@ -376,9 +331,11 @@ DHIKR_RECITERS.forEach(r => {
   CHAPTER_RECITERS[r.id] = {
     credit: credit,
     timeout: 240000,
-    urlFor: function (num) {
-      const u = r.tpl.replace("%03d", String(num).padStart(3, "0"));
-      return "/proxy?u=" + encodeURIComponent(u);
+    /* البلاير بيشغّل رابط الأرشيف مباشرة (وسم الصوت مش محتاج CORS)،
+       والـproxy لمسار الرندر بس اللي بيجيب البايتات بـfetch. */
+    urlFor: function (num) { return r.tpl.replace("%03d", String(num).padStart(3, "0")); },
+    proxyUrlFor: function (num) {
+      return "/proxy?u=" + encodeURIComponent(r.tpl.replace("%03d", String(num).padStart(3, "0")));
     },
     surahLicense: function () { return DHIKR_CREDIT.lic; },
   };

@@ -85,7 +85,10 @@ const AyahPlayer = {
   },
 
   /** جلب وفك ترميز كل الآيات — يعيد {ok, total} */
-  async prepare(reciter, ayat, onProgress, signal) {
+  /** stream=true: البلاير العادي — عنصر audio على رابط الأرشيف المباشر،
+   *  بيبث بالمدى ومش بينزّل الملف كله ولا بيحتاج CORS.
+   *  stream=false: مسار الرندر — بنجيب البايتات بـfetch عبر /proxy ونفكّها. */
+  async prepare(reciter, ayat, onProgress, signal, opts) {
     if (signal?.aborted) throw new Error("aborted");
     this.reciter = reciter; this.ayat = ayat;
     this.silent = false;
@@ -100,10 +103,13 @@ const AyahPlayer = {
     if (this._chapter) {
       const ch = this._chapter;
       const key = reciter + "/ch" + ch.surah;
+      const num = String(ch.surah).padStart(3, "0");
+      const directUrl = ch.info.urlFor ? ch.info.urlFor(num) : ch.info.base + num + ".mp3";
+      if (opts && opts.stream) return this._prepareChapterStream(directUrl, ayat, onProgress);
+      this._dropStream();
       if (!this.cache.has(key)) {
-        const num = String(ch.surah).padStart(3, "0");
         try {
-          const buf = await this._fetchAudio(ch.info.urlFor ? ch.info.urlFor(num) : ch.info.base + num + ".mp3", ch.info.timeout || 60000, signal);
+          const buf = await this._fetchAudio(ch.info.proxyUrlFor ? ch.info.proxyUrlFor(num) : directUrl, ch.info.timeout || 60000, signal);
           if (signal?.aborted) throw new Error("aborted");
           const audio = await this._awaitAudio(this.ctx.decodeAudioData(buf), signal);
           if (signal?.aborted) throw new Error("aborted");
@@ -167,6 +173,39 @@ const AyahPlayer = {
     return { ok: have, total: ayat.length, failed: ayat.length - have };
   },
 
+  /** تشغيل السورة الكاملة بثًّا من مصدرها بدل تنزيل الملف كله وفكّه. */
+  _prepareChapterStream(url, ayat, onProgress) {
+    this._dropStream();
+    const a = new Audio();
+    a.preload = "metadata";
+    a.src = url;
+    this._stream = a;
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        const dur = isFinite(a.duration) && a.duration > 0 ? a.duration : 0;
+        if (dur) {
+          const sum = this.estimates.reduce((x, y) => x + y, 0) || 1;
+          const k = dur / sum;
+          this.estimates = this.estimates.map(e => e * k);
+        }
+        onProgress && onProgress(ayat.length, ayat.length);
+        resolve({ ok: dur ? ayat.length : 0, total: ayat.length, failed: dur ? 0 : ayat.length });
+      };
+      a.addEventListener("loadedmetadata", finish, { once: true });
+      a.addEventListener("error", finish, { once: true });
+      setTimeout(finish, 12000);
+    });
+  },
+  _dropStream() {
+    if (!this._stream) return;
+    try { this._stream.pause(); } catch {}
+    try { this._stream.removeAttribute("src"); this._stream.load(); } catch {}
+    this._stream = null;
+  },
+
   prepareSilent(ayat) {
     this.ayat = ayat; this.silent = true;
     this.estimates = ayat.map(v => this.estimate(v.s, v.a));
@@ -208,6 +247,24 @@ const AyahPlayer = {
 
   /** تشغيل ملف السورة الكامل من إزاحة داخله (وضع القارئ المرخّص) */
   _playChapter(chapterOffset) {
+    if (this._stream) {
+      const a = this._stream;
+      const off = Math.min(Math.max(0, chapterOffset || 0), Math.max(0, (a.duration || 0) - 0.05));
+      try { a.currentTime = off; } catch {}
+      let i = 0;
+      while (i < this.ayat.length - 1 && off >= this.elapsedBefore(i + 1)) i++;
+      this.index = i;
+      a.onended = () => {
+        if (!this.playing || this.paused) return;
+        this.playing = false;
+        this.onEnd && this.onEnd();
+        this.onState && this.onState(false);
+      };
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => {});
+      this.onAyah && this.onAyah(this.index);
+      return;
+    }
     const buf = this.cache.get(this.reciter + "/ch" + this._chapter.surah);
     if (!buf) { this.playing = false; this.onEnd && this.onEnd(); this.onState && this.onState(false); return; }
     this.stopSource();
@@ -279,7 +336,7 @@ const AyahPlayer = {
       if (!this.playing || this.paused) return;
       let ayahElapsed;
       if (this._chapter && !this.silent) {
-        const chElapsed = this.ctx.currentTime - this._chapterStart;
+        const chElapsed = this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart;
         let i = this.index;
         while (i < this.ayat.length - 1 && chElapsed >= this.elapsedBefore(i + 1)) i++;
         if (i !== this.index) { this.index = i; this.onAyah && this.onAyah(i); }
@@ -320,8 +377,13 @@ const AyahPlayer = {
     if (!this.playing || this.paused) return;
     this.paused = true;
     if (this._chapter && !this.silent) {
-      this._chapterPausedAt = Math.max(0, this.ctx.currentTime - this._chapterStart);
-      this.stopSource();
+      if (this._stream) {
+        this._chapterPausedAt = Math.max(0, this._stream.currentTime);
+        try { this._stream.pause(); } catch {}
+      } else {
+        this._chapterPausedAt = Math.max(0, this.ctx.currentTime - this._chapterStart);
+        this.stopSource();
+      }
     } else if (!this.silent) {
       this.offset = Math.max(0, this.ctx.currentTime - this.startedAt);
       this.stopSource();
@@ -355,6 +417,7 @@ const AyahPlayer = {
 
   stop() {
     this.playing = false; this.paused = false;
+    if (this._stream) { try { this._stream.pause(); this._stream.currentTime = 0; } catch {} }
     this.stopSource();
     cancelAnimationFrame(this._raf);
     this.onState && this.onState(false);
@@ -371,7 +434,8 @@ const AyahPlayer = {
   elapsed() {
     if (this._chapter && !this.silent) {
       if (!this.playing) return this.elapsedBefore(this.index);
-      const e = this.paused && this._chapterPausedAt != null ? this._chapterPausedAt : this.ctx.currentTime - this._chapterStart;
+      const e = this.paused && this._chapterPausedAt != null ? this._chapterPausedAt
+        : (this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart);
       return Math.min(Math.max(e, 0), this.totalDuration());
     }
     if (this.silent || !this.playing) return this.elapsedBefore(this.index) + (this.paused ? this.offset : 0);

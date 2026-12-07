@@ -49,6 +49,12 @@ const Creator = {
     if (ch.licenses) return ch.licenses[String(surah)] || "";
     return "";
   },
+  /* جملة الرخصة حسب نوعها: CC0 مش بيلزم قانونًا بذكر المصدر، فمنقولش غير كده. */
+  _licenseSentence(lic) {
+    if (/^CC0/.test(lic)) return "لا يُلزم القانون بذكر المصدر في CC0، ونذكره أمانة.";
+    if (/BY-SA/.test(lic)) return "يلزم ذكر «Aaqib Azeez, CC BY-SA 4.0» عند النشر.";
+    return "يلزم ذكر المصدر والرخصة عند النشر.";
+  },
   _renderRightsNotice(ch) {
     const notice = $("#reciterRightsNotice");
     if (!notice) return;
@@ -72,7 +78,7 @@ const Creator = {
     add("span", " · الرخصة: ");
     add("a", lic || c.lic || "", { href: c.licUrl || "/terms/", target: "_blank", rel: "license noopener" });
     if (c.item) { add("span", " · "); add("a", "صفحة التسجيل", { href: c.item, target: "_blank", rel: "noopener" }); }
-    add("span", ". يلزم ذكر المصدر والرخصة عند النشر. ");
+    add("span", ". " + this._licenseSentence(lic) + " ");
     add("a", "تفاصيل الاستخدام", { href: "/terms/" });
     notice.classList.add("ok");
   },
@@ -111,8 +117,7 @@ const Creator = {
     sel.innerHTML = "";
     const groups = [
       { label: "قرّاء مرخّصون — كتالوج ذكر الهدى (CC BY 4.0)", pick: r => r.src === "dhikr" },
-      { label: "قارئ مرخّص — عاقب عزيز (CC0 / CC BY-SA 4.0)", pick: r => r.id === "aaqib-azeez-murattal" },
-      { label: "EveryAyah — حقوق غير موثّقة، للاستخدام الشخصي", pick: r => !r.src && r.id !== "aaqib-azeez-murattal" },
+      { label: "قارئ مرخّص — عاقب عزيز (رخصة كل سورة مذكورة تحته)", pick: r => r.id === "aaqib-azeez-murattal" },
     ];
     groups.forEach(g => {
       const list = RECITERS.filter(g.pick);
@@ -121,7 +126,7 @@ const Creator = {
       list.forEach(r => {
         let label;
         if (r.src === "dhikr") label = r.n + (r.dis ? ` (${r.dis})` : "") + " — ذكر الهدى · CC BY 4.0";
-        else if (r.id === "aaqib-azeez-murattal") label = r.n + " — CC0 / CC BY-SA 4.0";
+        else if (r.id === "aaqib-azeez-murattal") label = r.n;
         else label = r.n + (r.tag ? ` — ${r.tag}` : "") + " — حقوق غير موثّقة";
         og.appendChild(el("option", { value: r.folder }, label));
       });
@@ -550,7 +555,7 @@ const Creator = {
         note.innerHTML = `<span class="spin" style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite"></span> جارٍ تحميل التلاوة…`;
         const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t) => {
           note.textContent = `تحميل التلاوة… ${toAr(d)}/${toAr(t)}`;
-        });
+        }, undefined, { stream: true });
         this.prepared = res.failed === 0;
         this._audioIssue = "";
         if (res.ok === 0) {
@@ -698,7 +703,8 @@ const Creator = {
 
     const signal = this._abort.signal;
     try {
-      if (!this.prepared && !AyahPlayer.playing) {
+      /* لو المعاينة كانت بثًّا من المصدر، الرندر لازم يجيب البايتات نفسها. */
+      if ((!this.prepared || AyahPlayer._stream) && !AyahPlayer.playing) {
         this._setPlayIcon(false);
         await this._prepareForExport(signal);
       }

@@ -238,6 +238,11 @@ button{cursor:pointer;background:none;border:none}
 .field{margin-bottom:16px}
 .label{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);margin-bottom:7px;gap:8px}
 .label b{color:var(--txt);font-weight:500}
+/* عنوان الحقل وسطره التوضيحي عنصرين فوق بعض: كانا في صف واحد بـspace-between
+   فالكلمات بتتبادل على سطرين وبتتقطع عند الحافة (شوف 2026-12-07). */
+.label-stack{display:block;overflow-wrap:anywhere}
+.label-stack b{display:block;margin-bottom:4px}
+.label-stack .muted{display:block;line-height:1.6;font-size:.8rem}
 .input,.select,.textarea{
   width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line-2);border-radius:13px;
   padding:11px 14px;color:var(--txt);outline:none;transition:.2s;
