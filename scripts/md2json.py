@@ -102,7 +102,7 @@ for path in sys.argv[1:]:
         t = meta.get('title','').split('|')[0].strip()
         old = {'slug': slug, 'lang': meta.get('lang','ar'), 'kicker': t.split(':')[0][:60],
                'title': t, 'h1': meta.get('h1', t), 'desc': meta.get('desc',''), 'kw': meta.get('kw',''),
-               'published': meta.get('published','2026-12-07T18:00:00+02:00'), 'publishedHuman': '٧ ديسمبر ٢٠٢٦',
+               'published': meta.get('published','2026-12-07T18:00:00+02:00'), 'publishedHuman': ('December 7, 2026' if meta.get('lang','ar')=='en' else '٧ ديسمبر ٢٠٢٦'),
                'cardTitle': t.split(':')[0][:40], 'cardNote': meta.get('desc','')[:70],
                'hero': {'src':'','og':'','alt':'','caption':''}, 'dek':'', 'blocks':[], 'faq':[], 'refs':[],
                'cta': {'text':'','href':'/en/quran-video-maker/','label':'Open the maker'}, 'related': []}
