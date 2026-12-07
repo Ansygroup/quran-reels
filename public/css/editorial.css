@@ -100,8 +100,8 @@
 @media (max-width:720px){.hdr-nav{display:none}}
 
 /* شريط العنقود أعلى المقال: يوصل للمحور من جوه الصفحة نفسها */
-.ed-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 6px;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);text-decoration:none;font-size:.9rem;line-height:1.75}
+.ed-cluster{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:start;gap:8px;margin:16px 0 6px;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);text-decoration:none;font-size:.9rem;line-height:1.75}
 .ed-cluster span{color:var(--muted)}
 .ed-cluster b{color:var(--gold-3)}
 .ed-cluster i{margin-inline-start:auto;font-style:normal;color:var(--muted);font-size:.82rem;white-space:nowrap}
-@media(max-width:520px){.ed-cluster i{margin-inline-start:0;width:100%}}
+@media(max-width:520px){.ed-cluster i{display:none}}

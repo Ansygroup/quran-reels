@@ -1,5 +1,5 @@
 /* Quran Reels service worker — offline shell + data, network-only for proxy/API. */
-const CACHE = "qr-v141";
+const CACHE = "qr-v142";
 const SHELL = [
   "/",
   "/css/style.css?v=19",
