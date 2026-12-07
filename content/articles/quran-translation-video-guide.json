@@ -1,0 +1,274 @@
+{
+  "slug": "quran-translation-video-guide",
+  "lang": "en",
+  "kicker": "Translation",
+  "title": "Quran Translation Videos: Pairing Arabic and English Without Losing the Meaning",
+  "h1": "Quran Translation Videos: Pairing Arabic and English Without Losing the Meaning",
+  "desc": "How to show Arabic and an English translation together on screen: layout, timing, which translation to use, and the mistakes that make a translation video misleading.",
+  "kw": "quran translation video, quran with english translation, arabic english quran video, translation rights, quran subtitles",
+  "published": "2026-12-07T17:05:00+02:00",
+  "publishedHuman": "December 7, 2026",
+  "cardTitle": "Translation videos",
+  "cardNote": "Arabic and English on one screen",
+  "hero": {
+    "src": "/img/articles/quran-translation-video-guide.jpg",
+    "og": "/img/articles/quran-translation-video-guide-og.jpg",
+    "alt": "An open Quran beside an open English book on a wooden desk, both under warm lamp light, reading glasses and a pencil between them, dark green wall",
+    "caption": "Two languages on one screen is a layout problem and a meaning problem at once."
+  },
+  "dek": "A translation video looks like a formatting decision. It is really an editorial one: which translation, how much of it, and whether the viewer can tell what is scripture and what is interpretation. Get the layout right and you still have to get that part right.",
+  "blocks": [
+    {
+      "t": "p",
+      "x": "Putting Arabic and English on the same screen doubles the information in the same 30 seconds, which means one of them will be read and the other skimmed. The layout decides which. If the viewer reads the English and never looks at the Arabic, the video is an English quote with decoration, not a Quran video."
+    },
+    {
+      "t": "p",
+      "x": "That is worth deciding consciously rather than by default, because both are legitimate formats. They just need different pacing."
+    },
+    {
+      "t": "h2",
+      "x": "Two formats, two different jobs"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Format",
+        "What leads",
+        "Pacing",
+        "Best for"
+      ],
+      "rows": [
+        [
+          "Arabic-first",
+          "Arabic large, translation small beneath",
+          "Slower; one ayah per screen",
+          "Viewers who read Arabic"
+        ],
+        [
+          "Translation-first",
+          "English large, Arabic small or absent",
+          "Faster; two short lines per screen",
+          "Viewers who do not read Arabic"
+        ],
+        [
+          "Split",
+          "Arabic top half, English bottom half",
+          "Medium; needs generous margins",
+          "Educational context"
+        ],
+        [
+          "Sequential",
+          "Arabic, then its translation",
+          "Slowest",
+          "Short passages with commentary"
+        ]
+      ],
+      "caption": "Pick one per series. Mixing formats inside a series makes every video feel like a different channel."
+    },
+    {
+      "t": "p",
+      "x": "The split format is the most popular and the most often broken. On a vertical frame, two blocks of text with margins leaves very little room, and the fix is fewer words per screen, not a smaller font."
+    },
+    {
+      "t": "h2",
+      "x": "Choosing a translation"
+    },
+    {
+      "t": "p",
+      "x": "Translations differ in register and in interpretive choices. Some are closer to literal, some paraphrase for readability. Whichever you use, name it on screen or in the description, because a translation presented as if it were the text itself is where meaning gets lost."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Name the translation and the translator in the description, every video.",
+        "Do not edit the wording to fit the frame. Shorten the passage instead.",
+        "Do not merge two translations to get a smoother line; that produces a text nobody published.",
+        "Mark additions in brackets, and keep them rare.",
+        "If a verse is interpretive, add a note rather than choosing silently."
+      ]
+    },
+    {
+      "t": "callout",
+      "kind": "tip",
+      "title": "The back-translation check",
+      "x": "Read your English line aloud and ask what an Arabic reader would think it says. If the two differ in emphasis, the line is doing too much work and the passage is too long."
+    },
+    {
+      "t": "h2",
+      "x": "Rights: the translation is a separate work"
+    },
+    {
+      "t": "p",
+      "x": "The Arabic text is not owned by anyone. A translation is a separate creative work with a translator and usually a publisher, and it carries its own terms. Many well-known translations are freely available to read online, which is not the same as being free to reproduce in a video."
+    },
+    {
+      "t": "p",
+      "x": "Check the publisher's terms before you build a series on one translation. If the terms are unclear, write and ask, or choose a translation that states its permissions explicitly. This is the same discipline as audio: read the licence, keep the page."
+    },
+    {
+      "t": "h2",
+      "x": "Layout that works on a phone"
+    },
+    {
+      "t": "p",
+      "x": "Arabic needs more vertical room than Latin text at the same point size, because diacritics sit above and below the line. If you set both languages to the same size, the Arabic will look cramped and the English will look sparse."
+    },
+    {
+      "t": "p",
+      "x": "Set the Arabic slightly larger and give it more line spacing than the English. Then check the smallest diacritic at 100 percent zoom on the export, because that is the first detail compression destroys."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Element",
+        "Vertical frame",
+        "Note"
+      ],
+      "rows": [
+        [
+          "Arabic line",
+          "64–80 px",
+          "Extra line spacing for diacritics"
+        ],
+        [
+          "English line",
+          "44–56 px",
+          "Two lines maximum"
+        ],
+        [
+          "Gap between blocks",
+          "At least 40 px",
+          "Otherwise the two languages blur together"
+        ],
+        [
+          "Bottom margin",
+          "180 px",
+          "Platform captions and buttons"
+        ],
+        [
+          "Translation credit",
+          "28–32 px",
+          "Small but present"
+        ]
+      ],
+      "caption": "Sizes assume 1080 px wide. Scale proportionally for other frames."
+    },
+    {
+      "t": "h2",
+      "x": "Timing when there are two languages"
+    },
+    {
+      "t": "p",
+      "x": "Two blocks of text need longer on screen than one. If a line of Arabic and its translation appear and disappear together in three seconds, nobody reads either. The practical fix is to hold the screen for the length of the recitation of that ayah, plus about half a second."
+    },
+    {
+      "t": "p",
+      "x": "For sequential formats, show the Arabic while it is recited, then hold the translation alone for a beat after the recitation moves on. That second beat is where comprehension happens, and cutting it to save time is why so many translation videos feel rushed."
+    },
+    {
+      "t": "h2",
+      "x": "Why two good translations disagree"
+    },
+    {
+      "t": "p",
+      "x": "A viewer who compares two translations and finds different words often assumes one is wrong. Usually both are defensible: a single Arabic word can carry several senses, and the translator must choose one for an English sentence that has to be readable. The choice is interpretation, not corruption."
+    },
+    {
+      "t": "p",
+      "x": "Knowing this changes how you handle disagreement on screen. Instead of picking a side silently, you can present the passage without editorialising, or, if the difference matters to the video's point, say plainly that translations differ here. A viewer who is told the truth about interpretation trusts the channel more, not less."
+    },
+    {
+      "t": "h2",
+      "x": "When to add commentary"
+    },
+    {
+      "t": "p",
+      "x": "Commentary is where translation videos most often go wrong, because it is easy to slide from explaining a verse to asserting a ruling. Keep them separate: the verse, the translation, and then, clearly marked, the explanation."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Keep commentary in a visually distinct block, with a label, so it can never be mistaken for the translation.",
+        "Attribute an explanation to a named source rather than presenting it as self-evident.",
+        "If scholars differ on a point, say so, and name who holds each view.",
+        "Avoid explaining a legal ruling in a 30-second video; link to a fuller source instead."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The rule of thumb is that a short video can introduce a passage honestly, and cannot settle a contested question. Videos that try to do the second thing are the ones that generate complaints, and the complaints are usually fair."
+    },
+    {
+      "t": "h2",
+      "x": "A review step worth the time"
+    },
+    {
+      "t": "p",
+      "x": "Before publishing, have someone who reads Arabic check two things: that the Arabic line matches the recitation at that moment, and that the English underneath corresponds to that same line and not the one before it. Timing slips between two languages are common and almost invisible to the person who built the edit."
+    },
+    {
+      "t": "p",
+      "x": "If you have no reviewer available, do it yourself with the sound off and the text on, following only the Arabic with your eye. When the Arabic line changes, does the English change at the same instant? If not, you have found the slip before your audience did."
+    },
+    {
+      "t": "p",
+      "x": "This check takes about two minutes per video and it is the difference between a translation video that respects its audience and one that quietly misleads them."
+    },
+    {
+      "t": "h2",
+      "x": "Mistakes that make a translation video misleading"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Showing a paraphrase in the position where the translation usually sits, with no label.",
+        "Cutting a verse mid-sentence so the English reads as a complete claim it does not make.",
+        "Pairing an Arabic line with the translation of the previous line because the timing slipped.",
+        "Removing the translator's brackets, which often mark words added for clarity.",
+        "Presenting commentary as translation."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Each of these is a small editing slip with a large consequence: a viewer who does not read Arabic has no way to check, and takes your frame as the text. That is the responsibility the format carries."
+    }
+  ],
+  "faq": [
+    [
+      "Which translation should I use in videos?",
+      "One you can name and whose publisher's terms allow your use. Consistency matters more than which one you pick, because viewers learn to trust a named source."
+    ],
+    [
+      "Can I shorten a translation to fit the screen?",
+      "Shorten the passage, not the wording. Editing a translation produces a text nobody published, and it can shift the meaning."
+    ],
+    [
+      "Do I need permission to use a translation?",
+      "A translation is a separate creative work with its own rights. Check the publisher's terms, and keep the page you checked."
+    ],
+    [
+      "Should Arabic and English be the same size?",
+      "No. Arabic needs slightly more size and more line spacing because of diacritics. Equal sizes make Arabic cramped and English sparse."
+    ],
+    [
+      "How long should each screen stay up?",
+      "The length of the recitation of that ayah plus about half a second. In sequential formats, hold the translation alone for a beat after the recitation moves on."
+    ]
+  ],
+  "cta": {
+    "text": "Lay out Arabic and English without the guesswork.",
+    "href": "/en/quran-video-maker/",
+    "label": "Open the maker"
+  },
+  "related": [
+    "quran-copyright-explained",
+    "quran-video-export-specs",
+    "quran-video-maker-free-guide"
+  ],
+  "refs": [
+    "Tanzil. (n.d.). <i>Text license</i>. <a href='https://tanzil.net/docs/text_license'>https://tanzil.net/docs/text_license</a>",
+    "Quran.com. (2026). <i>Terms and conditions</i>. <a href='https://quran.com/terms-and-conditions'>https://quran.com/terms-and-conditions</a>",
+    "World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.1: Contrast minimum</i>. <a href='https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html'>https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html</a>"
+  ]
+}
