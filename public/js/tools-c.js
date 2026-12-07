@@ -147,11 +147,20 @@ registerTool("mawarith", {
       </div>
       <div class="panel" style="margin-top:16px;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.05)">
         <div class="row" style="gap:10px"><span style="font-size:1.4rem">⚠️</span>
-          <div class="muted" style="font-size:.88rem">هذه الحاسبة تغطي <b>الحالات الشائعة</b> فقط (الزوج/الزوجة، الوالدان، الأبناء والبنات). المسائل الخاصة (العمام، الخوالم، الجمع بين فرضين، الرد) تحتاج مراجعة عالم أو مختص — يُرجى التحقق قبل التنفيذ.</div>
+          <div class="muted" style="font-size:.88rem">الحاسبة تحسب بدقة الحالات المدعومة: الزوج/الزوجة، الأب، الأم، الأبناء (ذكور/إناث) — بما فيها التعصيب والعول. أي مسألة فيها حفيد أو إخوة، أو يفضل فيها باقٍ بلا عاصب (تحتاج ردًّا أو عصبة)، الحاسبة ترفض تحسبها وتطلب مراجعة عالم بدل ما تطلع رقمًا ناقص.</div>
         </div>
       </div>` });
     root.appendChild(shell);
     const $s = sel => shell.querySelector(sel);
+
+    /* فروض وميراث: كسور دقيقة + عول + تعصيب في الحالات المدعومة بس.
+       المدعوم: الزوج/الزوجة، الأب، الأم، الأبناء (ذكور/إناث).
+       غير المدعوم (يرفض الحساب): الحفيد، الإخوة، وأي مسألة يفضل فيها باقٍ بلا عاصب (تحتاج ردًّا أو عصبة). */
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    const fr = (n, d) => { const g = gcd(Math.abs(n), Math.abs(d)) || 1; return [n / g, d / g]; };
+    const fAdd = (x, y) => fr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+    const fSub = (x, y) => fr(x[0] * y[1] - y[0] * x[1], x[1] * y[1]);
+    const fScale = (x, k) => fr(x[0] * k, x[1]);
 
     const calc = () => {
       const spouse = $s("[data-spouse]").value;
@@ -162,52 +171,57 @@ registerTool("mawarith", {
       const gson = $s("[data-gson]").checked;
       const sib = $s("[data-sib]").checked;
       const estate = Math.max(0, +$s("[data-estate]").value || 0);
-      const hasDesc = sons + daus > 0 || gson;
-      const rows = []; // {n, frac:[a,b], note}
-      let FroodSum = [0, 1];
-      const add = (n, a, b, note = "") => { rows.push({ n, a, b, note }); };
+      const out = $s("[data-out]");
+      const stop = msg => { out.innerHTML = `<div class="panel" style="border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.06)">
+        <div class="row" style="gap:10px"><span style="font-size:1.3rem">⚠️</span><div class="muted" style="font-size:.9rem">${msg}</div></div></div>`; };
 
-      if (spouse === "husband") add("الزوج", hasDesc ? 1 : 1, hasDesc ? 4 : 2, hasDesc ? "لوجود فرع وارث" : "النصف");
-      if (spouse === "wife") add("الزوجة", hasDesc ? 1 : 1, hasDesc ? 8 : 4, hasDesc ? "لوجود فرع وارث" : "الربع");
-      if (mother) add("الأم", hasDesc || sib ? 1 : 1, 6, hasDesc ? "السدس لوجود فرع وارث" : "السدس");
-      if (father && (sons > 0)) add("الأب", 1, 6, "السدس (كحق الابن مع الابن)");
-      if (father && sons === 0 && (daus > 0 || spouse !== "none")) add("الأب", 1, 6, "السدس ثم يأخذ الباقي تعصيبًا");
+      if (gson || sib) return stop("الحفيد والإخوة خارج نطاق الحاسبة، ومش بنحسب مسألة فيها وارث مش مدعوم — عشان ما نطلعش أرقام ناقصة. راجع عالمًا أو مختصًا في هذه المسألة.");
+      if (spouse === "none" && !father && !mother && sons + daus === 0) return stop("اختر الورثة للبدء.");
 
-      // مجموع الفروض
-      const fracs = rows.map(r => [r.a, r.b]);
+      const hasDesc = sons + daus > 0;
+      const rows = [];
       let sum = [0, 1];
-      fracs.forEach(f => { sum = [sum[0] * f[1] + f[0] * sum[1], sum[1] * f[1]]; });
-      const rem = [Math.max(0, sum[1] * 1 - sum[0]), sum[1]]; // الباقي من 1
+      const fadd = (n, f, note) => { rows.push({ n, f, note }); sum = fAdd(sum, f); };
 
-      // الباقي
+      if (spouse === "husband") fadd("الزوج", fr(1, hasDesc ? 4 : 2), hasDesc ? "الربع لوجود فرع وارث" : "النصف لعدم الفرع الوارث");
+      if (spouse === "wife") fadd("الزوجة", fr(1, hasDesc ? 8 : 4), hasDesc ? "الثمن لوجود فرع وارث (زوجة واحدة)" : "الربع لعدم الفرع الوارث (زوجة واحدة)");
+      if (mother) fadd("الأم", fr(1, hasDesc || sib ? 6 : 3), hasDesc ? "السدس لوجود فرع وارث" : (sib ? "السدس لوجود جمع من الإخوة" : "الثلث لعدم الفرع والإخوة"));
+      if (father && hasDesc) fadd("الأب", fr(1, 6), "السدس مع وجود الفرع الوارث");
+      /* البنات بلا ذكور: فرض النصف/الثلثين */
+      if (sons === 0 && daus > 0) fadd(daus === 1 ? "البنت" : "البنات", daus === 1 ? fr(1, 2) : fr(2, 3), daus === 1 ? "النصف فرضًا" : "الثلثان فرضًا");
+
+      /* العول: لو مجموع الفروض زاد على الواحد، تُنسب كل الفروض لمجموعها */
+      const awl = sum[0] > sum[1];
+      if (awl) rows.forEach(r => { r.f = fr(r.f[0] * sum[1], r.f[1] * sum[0]); });
+
+      /* الباقي بعد الفروض */
+      const rem = awl ? [0, 1] : fSub([1, 1], sum);
       if (rem[0] > 0) {
         if (sons > 0) {
-          add("الأبناء (الباقي تعصيبًا)", null, null, `للذكر ضعف الأنثى — ينقسم الباقي ${toAr(2 * sons + Math.min(daus, 10) * (daus ? 1 : 0))} نصيبًا`);
-        } else if (daus > 0 && !gson) {
-          if (spouse === "none" && !father && !mother) {
-            add("البنات (الفرض والباقي)", null, null, "البنات وحدهن: الفرض ثم الباقي (تعصيبًا)");
-          } else if (father) add("الأب (يعصّب الباقي)", null, null, "الباقي للأب تعصيبًا بعد فرض البنات");
-          else add("الباقي", null, null, "للعصبة المقدّرين (أخ/عم/خال) — يحتاج تحديدًا");
-        } else if (father) add("الأب (يأخذ الباقي تعصيبًا)", null, null, "تعصيبًا");
-        else if (spouse !== "none") add("الباقي للزوج/الزوجة", null, null, "بالتعصيب مع من شاركه");
-        else add("الباقي لأهل العصبة", null, null, "يحتاج تحديد العصبة (إخوة/أعمام/أخوال)");
+          const shares = 2 * sons + daus;
+          rows.push({ n: "الأبناء", f: fScale(rem, 2 / shares), note: `تعصيبًا — ${sons} ذكر${daus ? ` و${daus} أنثى، للذكر ضعف الأنثى` : ""}` });
+          if (daus > 0) rows.push({ n: "البنات", f: fScale(rem, 1 / shares), note: "مع الإخوة الذكور: للذكر ضعف الأنثى" });
+        } else if (father) {
+          rows.push({ n: "الأب (الباقي تعصيبًا)", f: rem, note: "الباقي بعد أصحاب الفروض" });
+        } else {
+          return stop(`بعد الفروض فضل ${toAr((rem[0] / rem[1] * 100).toFixed(2))}٪ من التركة، والحاسبة متحسبهوش: الباقي ده بيروح لعصبة (إخوة/أعمام) أو بيرجع ردًّا على أصحاب الفروض، وده بيتوقف على مذهب وحالة مش مدخلة هنا. راجع عالمًا في المسألة دي.`);
+        }
       }
 
-      const out = $s("[data-out]");
       out.innerHTML = rows.map(r => {
-        const pct = r.a == null ? null : (r.a / r.b) * 100;
-        const val = pct != null ? (estate * r.a / r.b) : null;
+        const pct = r.f[0] / r.f[1] * 100;
+        const val = estate * r.f[0] / r.f[1];
         return `<div class="list-card" style="margin-bottom:10px">
           <div class="row between">
             <b>${esc(r.n)}</b>
-            <span class="count-badge">${r.a == null ? "الباقي" : `${toAr(r.a)}/${toAr(r.b)} — ${toAr(pct.toFixed(pct < 10 ? 2 : 0))}٪`}</span>
+            <span class="count-badge">${toAr(r.f[0])}/${toAr(r.f[1])} — ${toAr(pct.toFixed(pct < 10 ? 2 : 0))}٪</span>
           </div>
           ${r.note ? `<div class="hint">${esc(r.note)}</div>` : ""}
-          ${val != null ? `<div class="gold" style="font-weight:700;margin-top:4px">≈ ${val.toLocaleString("en", { maximumFractionDigits: 0 })}</div>` : ""}
+          <div class="gold" style="font-weight:700;margin-top:4px">≈ ${val.toLocaleString("en", { maximumFractionDigits: 0 })}</div>
         </div>`;
-      }).join("") || `<div class="hint">اختر الورثة للبدء</div>`;
-      out.innerHTML += `<div class="row between" style="border-top:1px dashed rgba(255,255,255,.12);padding-top:10px">
-        <span class="muted">قيمة التركة </span><b class="gold">${estate.toLocaleString("en")}</b></div>`;
+      }).join("") + `<div class="row between" style="border-top:1px dashed rgba(255,255,255,.12);padding-top:10px">
+        <span class="muted">قيمة التركة</span><b class="gold">${estate.toLocaleString("en")}</b></div>`
+        + (awl ? `<div class="hint" style="margin-top:8px">المسألة عالت: مجموع الفروض ${toAr(sum[0])}/${toAr(sum[1])} — فاتقسمت كل الفروض على المجموع.</div>` : "");
     };
     shell.querySelectorAll("input,select").forEach(i => i.addEventListener("input", calc));
     shell.querySelectorAll("select").forEach(i => i.addEventListener("change", calc));

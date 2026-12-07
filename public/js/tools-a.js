@@ -806,8 +806,9 @@ registerTool("kaffara", {
           <div class="field">
             <div class="label"><b>نوع الكفارة</b></div>
             <select class="select" data-kind>
-              <option value="fidyah">فدية مريض/مسافر (يوم عن يوم)</option>
-              <option value="kaffara">كفارة يمين أو القتل خطأً (60 يومًا)</option>
+              <option value="fidyah">فدية المريض الذي لا يُرجى شفاؤه أو الكبير (مدّ عن كل يوم)</option>
+              <option value="kaffara">صيام شهرين متتاليين — الظهار أو القتل خطأً (60 يومًا)</option>
+              <option value="yameen">صيام كفارة اليمين عند العجز عن الإطعام (3 أيام)</option>
               <option value="qada">قضاء صيام واجب</option>
             </select>
           </div>
@@ -826,11 +827,11 @@ registerTool("kaffara", {
         <div class="panel-title"><span class="ic">📖</span> معلومات سريعة</div>
         <div class="grid-cards">
           <div class="mini-card"><div class="m-title">كفارة الظهار</div><div class="m-sub">تحرير رقبة، فإن لم يستطع → صيام شهرين متتاليين.</div></div>
-          <div class="mini-card"><div class="m-title">الإفطار عمدًا في رمضان</div><div class="m-sub">قضاء يوم مكان يوم + التوبة الإخلاص لله (إن لم يكن جماعًا).</div></div>
-          <div class="mini-card"><div class="m-title">ترك الصلاة</div><div class="m-sub">لا كفارة مالية بلوبة، بل التوبة النصوح وإدراك الفوائت فورًا.</div></div>
-          <div class="mini-card"><div class="m-title">القتل الخطأ</div><div class="m-sub">تحرير رقبة مؤمنة + كفارة تعزير + دية على عاقلة القاتل.</div></div>
-          <div class="mini-card"><div class="m-title">الزنا</div><div class="m-sub">الجرد والجلد (مئة جلدة) في حد الزنا مع رجم المحصن.</div></div>
-          <div class="mini-card"><div class="m-title">كفارة المجلس</div><div class="m-sub">من أخطأ في مجلسه → استغفر الله قبل قيامه منه.</div></div>
+          <div class="mini-card"><div class="m-title">الإفطار عمدًا في رمضان</div><div class="m-sub">قضاء يوم مكان يوم والتوبة؛ والكفارة (صيام شهرين متتاليين) عند الجمهور في الجماع خاصة.</div></div>
+          <div class="mini-card"><div class="m-title">ترك الصلاة</div><div class="m-sub">لا كفارة مالية فيه، بل التوبة النصوح وقضاء الفوائت فورًا.</div></div>
+          <div class="mini-card"><div class="m-title">القتل الخطأ</div><div class="m-sub">تحرير رقبة مؤمنة ودية مسلّمة لأهل القتيل، فإن لم يجد رقبة → صيام شهرين متتاليين. (النساء: ٩٢)</div></div>
+          <div class="mini-card"><div class="m-title">حد الزنا</div><div class="m-sub">مئة جلدة للبكر، والرجم للمحصن — وليس كفارة مالية، ويُقام بحكم القضاء لا فرديًا.</div></div>
+          <div class="mini-card"><div class="m-title">كفارة المجلس</div><div class="m-sub">سنة عند القيام من المجلس: «سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك».</div></div>
         </div>
       </div>` });
     root.appendChild(shell);
@@ -849,7 +850,7 @@ registerTool("kaffara", {
     $s("[data-cost]").addEventListener("input", paintOath);
     paintOath();
 
-    const KINDS = { fidyah: 30, kaffara: 60, qada: 1 };
+    const KINDS = { fidyah: 30, kaffara: 60, yameen: 3, qada: 1 };
     let kc = 0;
     const paintK = () => {
       const kind = $s("[data-kind]").value;
