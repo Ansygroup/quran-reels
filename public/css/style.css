@@ -570,6 +570,14 @@ table.tbl tr:hover td{background:rgba(255,255,255,.03)}
 
 /* مساحة آمنة: الباند والكارت الثابتين تحت الشاشة ميتغطّوش أي خانة في الأداة،
    والكارت يقعد فوق الباند مش فوق المحتوى */
+
+/* على الشاشات الواسعة الأداة عمودين: النموذج على اليمين. الباند والكارت يتزحزحوا
+   للشمال فوق لوحة الإجمالي (قراءة فقط) عشان مفيش خانة input تتغطّى */
+@media (min-width:1024px){
+  .cookie{left:16px;right:auto;margin-inline:0;max-width:min(560px,46vw)}
+  .toast-wrap{left:16px;right:auto;align-items:flex-start}
+  .toast{max-width:min(420px,46vw)}
+}
 body.dock-on #toolMount{padding-bottom:calc(var(--band-h,0px) + var(--card-h,0px) + 28px)}
 
 /* toast */
