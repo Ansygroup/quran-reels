@@ -44,7 +44,9 @@ async function proxy(request, url) {
     try { u = new URL(cur); } catch { return text(502, "upstream error: bad redirect"); }
     if (!okHost(u)) return text(502, "upstream error: redirect to host not allowed");
     const h = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) QuranReels/1.0", Accept: "*/*" };
-    if (range && hop === 0) h.Range = range;
+    /* Range must survive every redirect hop: archive.org/download answers 302 to a
+       node host, and dropping Range there turns a 1 KB probe into the whole file. */
+    if (range) h.Range = range;
     try {
       r = await fetch(cur, { method: "GET", headers: h, redirect: "manual", cf: { cacheEverything: true, cacheTtl: 21600 } });
     } catch (e) { return text(502, "upstream error: " + (e && e.message ? e.message : "fetch failed")); }
