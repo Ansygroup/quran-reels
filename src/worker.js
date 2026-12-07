@@ -1,9 +1,11 @@
 import KEEP_ARTICLES_JSON from "../public/keep-articles.json";
+import { handleAutopilot, runAutopilot } from "./autopilot/routes.mjs";
 
 // Quran Reels on Cloudflare Workers: static site (assets) + the small public API that ran on Vercel.
 // Ported: /proxy (allow-listed CORS proxy with Range support), /api/ip, /api/app-config.
-// Not ported (need secrets, headless Chrome or cron): /api/gw, /api/autopilot, /api/oauth, /api/social,
-// /api/publish, /api/contact, /api/mcp. They answer 503 so the site degrades cleanly.
+// Autopilot (/api/autopilot, /api/oauth/*, /api/publish) is ported in src/autopilot/routes.mjs.
+// Not ported (need secrets, headless Chrome or cron): /api/gw, /api/social, /api/contact, /api/mcp.
+// They answer 503 so the site degrades cleanly.
 /* archive.org hosts the recitation catalogue (Dhikr Al-Huda App, CC BY 4.0) and
    redirects downloads to ia-node/dn-node hosts, so the whole .archive.org tree is allowed. */
 const ALLOWED_HOSTS = new Set([
@@ -258,6 +260,11 @@ async function serveAsset(request, env, p) {
 export default {
   /* كرون أسبوعي: Content Sync على الأقل كل 7 أيام كما تشترط الرخصة. */
   async scheduled(event, env, ctx) {
+    /* كل 15 دقيقة: الأوتوبايلوت (سلوتات الرفع). الأسبوعي: Content Sync كما هو. */
+    if (event.cron === "*/15 * * * *") {
+      ctx.waitUntil(runAutopilot(env));
+      return;
+    }
     ctx.waitUntil(qfSync(env));
   },
   async fetch(request, env) {
@@ -271,6 +278,8 @@ export default {
     }
     if (p === "/api/ip") return ip(request);
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
+    const auto = await handleAutopilot(request, env, url);
+    if (auto) return auto;
     if (p.startsWith("/api/")) return json(503, { error: "This feature is temporarily unavailable.", code: "unavailable" });
     return serveAsset(request, env, p);
   },
