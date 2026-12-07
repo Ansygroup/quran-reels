@@ -11,6 +11,21 @@ const PUBLIC = path.join(ROOT, "public");
 const CONTENT = path.join(ROOT, "content", "articles");
 const ORIGIN = "https://quranreels.chatora.us.ci";
 const VERIF = "IHmoe5QFrC77PbZdh2O0MeZFLIKwg-saA50td32AcQo";
+/* عناقيد الموضوع: بتحدد الأداة المناسبة لكل مقال، وبها نكمل «مقالات ذات صلة» من نفس العنقود */
+const CLUSTERS = [
+  { key: "salah", ar: "الصلاة والأذكار", tool: { ar: "/ar/prayer-times/", en: "/en/prayer-times/" }, toolName: { ar: "مواقيت الصلاة", en: "Prayer times" },
+    slugs: ["wudu-step-by-step-ar", "adhkar-after-salah-ar", "tahajjud-how-to-ar", "istikhara-guide-ar", "morning-evening-adhkar-ar", "surah-kahf-friday-ar"] },
+  { key: "hifz", ar: "الحفظ والتلاوة", tool: { ar: "/ar/quran-khatma/", en: "/en/quran-khatma/" }, toolName: { ar: "خطة الختمة", en: "Khatma planner" },
+    slugs: ["memorize-quran-in-a-year", "easiest-way-to-memorize-quran", "quran-for-kids-memorization", "khatma-plan-30-days-ar", "best-quran-reciters-guide", "calm-quran-for-sleep", "tajweed-for-beginners-ar"] },
+  { key: "video-ar", ar: "فيديو القرآن", tool: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" }, toolName: { ar: "صانع فيديو القرآن", en: "Quran video maker" },
+    slugs: ["quran-black-screen-video", "quran-whatsapp-status", "short-quran-clips-guide", "quran-audio-download-rights"] },
+  { key: "video-en", ar: "Quran video", tool: { ar: "/ar/quran-video-maker/", en: "/en/quran-video-maker/" }, toolName: { ar: "صانع فيديو القرآن", en: "Quran video maker" },
+    slugs: ["quran-video-export-specs", "quran-reels-generator-guide", "quran-translation-video-guide", "quran-copyright-explained", "quran-video-editing-capcut", "quran-video-how-to-first-video", "quran-video-maker-free-guide"] },
+  { key: "zakat", ar: "الزكاة", tool: { ar: "/ar/zakat-calculator/", en: "/ar/zakat-calculator/" }, toolName: { ar: "حاسبة الزكاة", en: "Zakat calculator" },
+    slugs: ["zakat-egp-calculator"] },
+];
+const clusterOf = slug => CLUSTERS.find(c => c.slugs.includes(slug)) || null;
+
 const ICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026A16%2016%200%201%201%2044%2014z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -146,7 +161,19 @@ function page(a, all) {
   const ctaHtml = a.cta
     ? '<div class="ed-cta"><p>' + a.cta.text + '</p><a class="btn btn-em" href="' + a.cta.href + '">' + a.cta.label + "</a></div>"
     : "";
-  const rel = (a.related || []).map((s) => all.find((x) => x.slug === s && x.lang === lang)).filter(Boolean).slice(0, 3);
+  const cluster = clusterOf(a.slug);
+  /* ذات صلة: وصلات الكاتب الأول، وبعدها نكمل من نفس العنقود لحد ٣ */
+  const relList = [];
+  const pushRel = (x) => { if (x && x.slug !== a.slug && !relList.some(r => r.slug === x.slug)) relList.push(x); };
+  (a.related || []).map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
+  if (cluster) cluster.slugs.map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
+  all.filter((x) => x.lang === lang && x.slug !== a.slug).forEach(pushRel);
+  const rel = relList.slice(0, 3);
+  const toolHref = cluster ? (cluster.tool[lang] || cluster.tool.ar) : "";
+  const toolName = cluster ? (cluster.toolName[lang] || cluster.toolName.ar) : "";
+  const toolHtml = toolHref
+    ? '<section class="ed-related"><h2>' + (lang === "en" ? "Tool for this topic" : "أداة هذا الموضوع") + '</h2><div class="ed-related-grid"><a href="' + toolHref + '">' + esc(toolName) + "<span>" + (lang === "en" ? "Free, in your browser, no account" : "مجانية، في متصفحك، بلا حساب") + "</span></a></div></section>"
+    : "";
   const relHtml = rel.length
     ? '<section class="ed-related"><h2>' + t.related + "</h2><div class=\"ed-related-grid\">" + rel.map((r) => '<a href="' + base + r.slug + '/">' + r.cardTitle + "<span>" + (r.cardNote || "") + "</span></a>").join("") + "</div></section>"
     : "";
@@ -196,7 +223,7 @@ function page(a, all) {
     (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
     tocHtml +
     '<article class="ed-body">' + html + "</article>" +
-    faqHtml + ctaHtml + refsHtml + relHtml +
+    faqHtml + ctaHtml + refsHtml + relHtml + toolHtml +
     "</div></main>" + footer(lang) + "\n</body>\n</html>\n";
 }
 
