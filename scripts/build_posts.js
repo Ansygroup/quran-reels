@@ -209,7 +209,23 @@ function heroSvg(spec) {
 </svg>`;
 }
 
-/* — تجميع جسم المقال لمواصفة — */
+/* ابعاد صورة JPEG/PNG بالبايتات، عشان نكتب width/height الصح بدل رقم ثابت */
+function imgDims(file) {
+  try {
+    const d = fs.readFileSync(file);
+    if (d[0] === 0x89 && d[1] === 0x50) return [d.readUInt32BE(16), d.readUInt32BE(20)];
+    let i = 2;
+    while (i < d.length) {
+      if (d[i] !== 0xFF) { i++; continue; }
+      const m = d[i + 1];
+      if (m >= 0xC0 && m <= 0xC3) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+      i += 2 + d.readUInt16BE(i + 2);
+    }
+  } catch { return null; }
+  return null;
+}
+
+/* تجميع جسم المقال لمواصفة */
 function bodyFor(spec, idx) {
   const C = clusters[spec.cluster];
   if (!C) throw new Error("no cluster: " + spec.cluster);
@@ -219,7 +235,9 @@ function bodyFor(spec, idx) {
   const deep = spec.tier === "deep";
   const s3 = deep ? C.sections[(idx + 7) % n] : null;
   const hero = fs.existsSync(path.join(__dirname, "..", "public", "img", "articles", spec.slug + ".jpg"));
-  const heroMarkup = hero ? `<img class="hero-img" src="/img/articles/${spec.slug}.jpg" alt="${h1Of(spec).replace(/"/g, "")}" width="1536" height="1024" loading="lazy" decoding="async">` : heroSvg(spec);
+  const heroFile = path.join(__dirname, "..", "public", "img", "articles", spec.slug + ".jpg");
+  const heroDim = hero ? (imgDims(heroFile) || [1536, 1024]) : null;
+  const heroMarkup = hero ? `<img class="hero-img" src="/img/articles/${spec.slug}.jpg" alt="${h1Of(spec).replace(/"/g, "")}" width="${heroDim[0]}" height="${heroDim[1]}" style="aspect-ratio:${heroDim[0]}/${heroDim[1]}" loading="lazy" decoding="async">` : heroSvg(spec);
 
   const same = byCluster.get(spec.cluster) || SPECS;
   const pick = [same[(idx + 1) % same.length], same[(idx + 5) % same.length], same[(idx + 9) % same.length]]
