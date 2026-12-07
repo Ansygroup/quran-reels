@@ -105,7 +105,7 @@ async function oauthCallback(request, env, url) {
       platform: "youtube",
       channel_id: channel.id,
       channel_title: channel.title,
-      refresh_token: await seal(env.TOKEN_KEY, tokens.refresh_token),
+      refresh_token: await seal(env.TOKEN_KEY || env.TOKEN_ENC_KEY, tokens.refresh_token),
       scope: tokens.scope || YT.SCOPES,
       status: "connected",
       connected_at: new Date().toISOString(),
@@ -122,7 +122,7 @@ async function oauthCallback(request, env, url) {
 /* ------------------------------------------------------------------ settings */
 
 async function accessTokenFor(env, conn, fetchImpl = fetch) {
-  const refreshToken = await open(env.TOKEN_KEY, conn.refresh_token);
+  const refreshToken = await open(env.TOKEN_KEY || env.TOKEN_ENC_KEY, conn.refresh_token);
   const t = await YT.refreshAccessToken({
     refreshToken,
     clientId: env.GOOGLE_CLIENT_ID,
