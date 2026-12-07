@@ -1,0 +1,221 @@
+{
+  "slug": "quran-video-how-to-first-video",
+  "lang": "en",
+  "kicker": "First video",
+  "title": "Your First Quran Video: A 90-Minute Plan From Blank Page to Upload",
+  "h1": "Your First Quran Video: A 90-Minute Plan From Blank Page to Upload",
+  "desc": "A realistic first-video workflow: pick one ayah, record or license the audio, set type that is actually readable on a phone, export at the right size, and publish without getting the account flagged.",
+  "kw": "first quran video, how to make quran video, quran video tutorial, quran video for youtube, quran video editing",
+  "published": "2026-12-07T16:00:00+02:00",
+  "publishedHuman": "December 7, 2026",
+  "cardTitle": "Your first Quran video",
+  "cardNote": "Blank page to upload in 90 minutes",
+  "hero": {
+    "src": "/img/articles/quran-video-how-to-first-video.jpg",
+    "og": "/img/articles/quran-video-how-to-first-video-og.jpg",
+    "alt": "A laptop on a wooden desk showing a video timeline with a waveform, a notebook with handwritten notes beside it, warm lamp light from the left, deep teal wall",
+    "caption": "The first video is a test of your workflow, not of your taste."
+  },
+  "dek": "Most people who want to make a Quran video spend three weekends watching tutorials and never publish. The reason is not a missing skill. It is that the first video is being treated as a portfolio piece instead of a rehearsal. This plan is built to get one finished video published in ninety minutes, so you learn the workflow once and then improve it with each upload.",
+  "blocks": [
+    {
+      "t": "p",
+      "x": "A first video has one job: prove to yourself that you can finish. Every decision in this plan is chosen to keep the finish line close. You will pick one short passage, one audio source, one background, one text layout, and one export size. No themes, no transitions, no intro animation."
+    },
+    {
+      "t": "p",
+      "x": "The people who publish twenty videos are not the ones with better software. They are the ones who made the boring decisions once and stopped re-deciding them every time."
+    },
+    {
+      "t": "h2",
+      "x": "Minutes 0 to 15: choose the passage"
+    },
+    {
+      "t": "p",
+      "x": "Pick a passage you can finish in 20 to 40 seconds when recited calmly. That is roughly 15 to 25 words. Shorter than that and the video feels cut off; longer and you will be tempted to rush the recitation, which is the fastest way to make a bad video."
+    },
+    {
+      "t": "p",
+      "x": "The passage also has to make sense on its own. A verse that opens with a pronoun pointing backwards, or with a conjunction, will confuse a viewer who meets it in a feed with no context. Read the first three words out loud. If they work as a sentence, the passage works as a video."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Complete meaning: understandable with no surrounding verses.",
+        "One idea: a promise, a command, a description. Not a promise and a warning together.",
+        "A clean ending: a complete sentence, ideally closing on a name of God or a firm statement.",
+        "A natural stop: the reciter actually pauses where you plan to cut."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Minutes 15 to 35: settle the audio"
+    },
+    {
+      "t": "p",
+      "x": "Audio is the part of a Quran video that viewers judge instantly and forgive least. A slightly plain background is invisible. A recitation that clips, echoes, or starts mid-word ends the video."
+    },
+    {
+      "t": "p",
+      "x": "You have three legitimate sources. You can record your own recitation. You can use a recording released under a licence that permits your use, such as material published under a Creative Commons licence with the attribution it requires. Or you can use audio you have written permission to use. What you cannot do is lift a reciter's track from a platform because it was publicly listenable. Public listening is not a licence to republish."
+    },
+    {
+      "t": "p",
+      "x": "Whichever route you take, keep the receipt. Save the licence page URL, or the written permission, in the same folder as the project file. When a claim arrives months later, the folder is the only thing that answers it."
+    },
+    {
+      "t": "callout",
+      "kind": "tip",
+      "title": "Trim on the pause, never mid-word",
+      "x": "Set your in and out points where the reciter breathes. A cut in the middle of a word is audible even to a listener who does not speak Arabic, because the pitch falls off a cliff."
+    },
+    {
+      "t": "h2",
+      "x": "Minutes 35 to 60: build the frame"
+    },
+    {
+      "t": "p",
+      "x": "Decide the shape before you touch the text. Vertical for short-form feeds, horizontal for long-form. Pick one now, because the text size that works vertically is unreadable horizontally, and resizing later means redoing the layout."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Target",
+        "Frame",
+        "Text size",
+        "Safe margin"
+      ],
+      "rows": [
+        [
+          "Short-form vertical",
+          "1080 × 1920",
+          "60–80 px",
+          "180 px top and bottom"
+        ],
+        [
+          "Square post",
+          "1080 × 1080",
+          "54–70 px",
+          "90 px all round"
+        ],
+        [
+          "Long-form horizontal",
+          "1920 × 1080",
+          "48–64 px",
+          "120 px sides"
+        ]
+      ],
+      "caption": "Text sizes assume one line of Arabic per screen. Two lines need a larger frame or a shorter passage."
+    },
+    {
+      "t": "p",
+      "x": "The safe margins matter more than the exact numbers. Every platform covers the bottom of a vertical video with a caption, a username, and buttons. Text placed there is not small, it is invisible."
+    },
+    {
+      "t": "p",
+      "x": "For the text itself: one weight, high contrast, no outline, no drop shadow, no gradient. A dark background with off-white text at strong contrast is the most readable combination and the easiest to keep consistent across a series. If you want to check a pairing, the WCAG contrast guidance is a reasonable reference even though it was written for web pages."
+    },
+    {
+      "t": "p",
+      "x": "Keep the background still, or move it so slowly that a viewer would not notice. A moving background behind moving text competes for the same attention, and the viewer resolves the conflict by leaving."
+    },
+    {
+      "t": "h2",
+      "x": "Minutes 60 to 75: export"
+    },
+    {
+      "t": "p",
+      "x": "Export H.264 MP4, 1080 pixels on the short side, 30 frames per second, audio at 192 kbps or higher. Those settings are accepted everywhere and are more than enough for a first upload. Do not export 4K to look professional; the file is four times larger and the platform re-encodes it anyway."
+    },
+    {
+      "t": "p",
+      "x": "Watch the exported file, not the preview. Previews lie about audio levels and about text position at the edges. If the export looks right on a phone screen at arm's length, it is right."
+    },
+    {
+      "t": "h2",
+      "x": "Minutes 75 to 90: publish"
+    },
+    {
+      "t": "p",
+      "x": "Write a title that names what the video is, not what you hope it becomes. The passage, the reciter or the theme, and the format. A title that describes the content gets recommended to people looking for that content; a poetic title gets nothing."
+    },
+    {
+      "t": "p",
+      "x": "In the description, credit the recitation and state the licence or permission. This single line does two things: it respects the source, and it gives a reviewer something to read when a claim is filed."
+    },
+    {
+      "t": "p",
+      "x": "Then publish, and do not touch it for a week. The first video's job is to exist. You will learn more from one published video than from ten more tutorials, because the problems you actually hit are the ones worth solving."
+    },
+    {
+      "t": "h2",
+      "x": "What to fix on video two"
+    },
+    {
+      "t": "p",
+      "x": "Keep a note file next to the project. After each upload, write one line about what annoyed you: the text was too small, the audio peaked, the cut landed badly. Fix exactly one of those on the next video. Ten videos later you have a workflow nobody had to teach you."
+    },
+    {
+      "t": "p",
+      "x": "The most common second-video fix is text timing. Set each line to appear slightly before the reciter reaches it, not with it. A viewer who reads a line a beat ahead follows the recitation; a viewer who reads it a beat behind is always catching up, and stops trying."
+    },
+    {
+      "t": "h2",
+      "x": "The three mistakes that make a first video feel amateur"
+    },
+    {
+      "t": "p",
+      "x": "The first is a logo animation before the recitation starts. Nobody came for the logo, and the opening two seconds are the most expensive real estate you own. Start on the recitation."
+    },
+    {
+      "t": "p",
+      "x": "The second is a text style that changes between screens. One font, one size, one position, for the whole video. If a line does not fit, shorten the line or split it, but do not shrink the font, because the viewer reads at a constant size and a sudden change reads as a mistake."
+    },
+    {
+      "t": "p",
+      "x": "The third is exporting a file that is too long because the passage was too long. Cut the passage, not the audio. A video that ends on a complete verse at 25 seconds will outperform one that ends on a clipped verse at 60 seconds, every time, in the only metric that matters: did the viewer reach the end."
+    },
+    {
+      "t": "p",
+      "x": "Fix those three and a first video will look deliberate. It will not look professional yet, and that is fine. Deliberate is what makes people watch the second one."
+    }
+  ],
+  "faq": [
+    [
+      "How long should my first Quran video be?",
+      "20 to 40 seconds of recitation, roughly 15 to 25 words. Long enough to carry a complete meaning, short enough that you can finish the edit in one sitting."
+    ],
+    [
+      "Can I use a reciter's audio from YouTube?",
+      "No, not without permission or a licence. Being publicly listenable is not permission to republish. Use your own recording, licensed audio, or audio you have written permission for, and keep the licence page saved."
+    ],
+    [
+      "What export settings should I use?",
+      "H.264 MP4, 1080 pixels on the short side, 30 fps, audio at 192 kbps or above. Skip 4K for a first upload."
+    ],
+    [
+      "Why is my text unreadable on a phone?",
+      "Usually the safe margins, not the font size. Platform captions and buttons cover the bottom of vertical video, so keep text 180 pixels clear of the top and bottom edges."
+    ],
+    [
+      "Do I need music behind the recitation?",
+      "No, and it is a bad idea. It competes with the recitation, and it also tends to trigger copyright claims on its own."
+    ]
+  ],
+  "cta": {
+    "text": "Skip the setup work and start from a working template.",
+    "href": "/en/quran-video-maker/",
+    "label": "Open the maker"
+  },
+  "related": [
+    "quran-video-maker-free-guide",
+    "quran-video-export-specs",
+    "quran-reels-generator-guide"
+  ],
+  "refs": [
+    "YouTube Help. (2026). <i>Upload videos</i>. Google. <a href='https://support.google.com/youtube/answer/6375112'>https://support.google.com/youtube/answer/6375112</a>",
+    "YouTube Help. (2026). <i>Copyright basics</i>. Google. <a href='https://support.google.com/youtube/answer/10059070'>https://support.google.com/youtube/answer/10059070</a>",
+    "World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.1: Contrast minimum</i>. <a href='https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html'>https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html</a>",
+    "Creative Commons. (n.d.). <i>Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</i>. <a href='https://creativecommons.org/licenses/by-sa/4.0/'>https://creativecommons.org/licenses/by-sa/4.0/</a>"
+  ]
+}
