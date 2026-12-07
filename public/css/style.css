@@ -93,7 +93,6 @@ button{cursor:pointer;background:none;border:none}
 .hdr-nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
 .hdr-nav a:hover{color:var(--gold-3)}
 @media(max-width:760px){.header-in{flex-wrap:wrap}.hdr-nav{order:3;flex-basis:100%;justify-content:center;gap:18px;padding-top:8px}.header-in>.btn-em{display:none}}
-@media(max-width:700px){table.tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.78rem}table.tbl th,table.tbl td{padding:6px 7px}}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.16rem}
 .brand-logo{
   width:42px;height:42px;border-radius:13px;flex:0 0 auto;
@@ -1081,3 +1080,4 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .svi{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:.35em;flex:0 0 auto}
 .step-card .s-ic .svi{width:1.7rem;height:1.7rem;margin:0}
 .panel-title .ic .svi{margin:0}
+@media(max-width:700px){table.tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.78rem}table.tbl th,table.tbl td{padding:6px 7px}}
