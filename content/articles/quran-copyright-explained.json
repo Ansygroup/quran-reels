@@ -159,6 +159,10 @@
       "x": "For a channel, three decisions cover most of the risk: use one or two audio sources you can prove, avoid background music entirely, and put the attribution where the licence asks for it. Those three are boring, and boring is what a channel needs to keep publishing."
     },
     {
+      "t": "p",
+      "x": "Batch tools raise the same question at a different scale: a generator that pulls assets automatically can repeat one licence mistake across fifty videos before anyone notices. The settings that keep a batch defensible are in <a href='/en/articles/quran-reels-generator-guide/'>the generator guide</a>."
+    },
+    {
       "t": "h2",
       "x": "The text: why a modern printed page is not free to copy"
     },
@@ -394,7 +398,7 @@
     },
     {
       "t": "p",
-      "x": "If you want the practical side of sourcing and downloading, <a href='/articles/quran-audio-download-rights/'>the guide to audio download rights</a> goes through it step by step, and the cost of free tools, including what their libraries allow, is covered in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs you</a>."
+      "x": "If you want the practical side of sourcing and downloading, the steps are always the same: find the licence, save the link, keep a copy. The cost of free tools, including what their libraries allow, is covered in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs you</a>."
     },
     {
       "t": "p",
