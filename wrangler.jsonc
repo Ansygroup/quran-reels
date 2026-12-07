@@ -2,6 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "quran-reels",
   "main": "src/worker.js",
+  "kv_namespaces": [
+    { "binding": "KV", "id": "dd82da751dee4191a82383f1574d472d" }
+  ],
+  "routes": [
+    { "pattern": "quranreels.chatora.us.ci", "custom_domain": true }
+  ],
+
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
