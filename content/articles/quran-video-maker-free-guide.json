@@ -319,7 +319,7 @@
     },
     {
       "t": "p",
-      "x": "The three-layer distinction matters here too, because an open image and an open recording are different grants. The layers and their limits are set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>, and the specific case of recitation files is covered in <a href='/articles/quran-audio-download-rights/'>audio download rights</a>."
+      "x": "The three-layer distinction matters here too, because an open image and an open recording are different grants. The layers and their limits are set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>, and the specific case of recitation files follows the same three layers."
     },
     {
       "t": "h2",
@@ -360,6 +360,10 @@
     {
       "t": "p",
       "x": "In each of those cases, paying is cheaper than the workaround. A month of a paid tool usually costs less than the afternoon you spend removing a watermark, re-exporting a batch, or recovering an account from a claim."
+    },
+    {
+      "t": "p",
+      "x": "A generator is a different kind of free: it saves time, but it multiplies whatever licence mistake you feed it. What it automates, and what it should never be allowed to decide, is in <a href='/en/articles/quran-reels-generator-guide/'>the generator guide</a>."
     },
     {
       "t": "h2",
