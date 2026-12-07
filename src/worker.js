@@ -56,16 +56,22 @@ async function qfToken(env, force) {
   if (!force && qfTok.v && Date.now() < qfTok.exp) return qfTok.v;
   const id = env.QF_CLIENT_ID || "", sec = env.QF_CLIENT_SECRET || "";
   if (!id || !sec) return "";
-  let r;
-  try {
-    r = await fetch(QF_TOKEN_URL, { method: "POST",
-      headers: { authorization: "Basic " + btoa(id + ":" + sec), "content-type": "application/x-www-form-urlencoded" },
-      body: "grant_type=client_credentials&scope=content.quran.read" });
-  } catch { return ""; }
-  if (!r.ok) return "";
-  let j; try { j = await r.json(); } catch { return ""; }
-  qfTok = { v: j.access_token || "", exp: Date.now() + Math.max(60, (j.expires_in || 3600) - 60) * 1000 };
-  return qfTok.v;
+  /* نطلب أوسع مجموعة صلاحيات يقبلها التطبيق: القراءة + الـsync. */
+  const scopes = ["content.quran.read content.sync.read", "content", "content.quran.read"];
+  for (const scope of scopes) {
+    let r;
+    try {
+      r = await fetch(QF_TOKEN_URL, { method: "POST",
+        headers: { authorization: "Basic " + btoa(id + ":" + sec), "content-type": "application/x-www-form-urlencoded" },
+        body: "grant_type=client_credentials&scope=" + encodeURIComponent(scope) });
+    } catch { return ""; }
+    if (!r.ok) continue;
+    let j; try { j = await r.json(); } catch { continue; }
+    if (!j.access_token) continue;
+    qfTok = { v: j.access_token, exp: Date.now() + Math.max(60, (j.expires_in || 3600) - 60) * 1000 };
+    return qfTok.v;
+  }
+  return "";
 }
 
 /* طلب واحد على الـContent API عشان التوكن يتحقق فعلاً؛ 401 بيجدّد مرة واحدة بس. */
@@ -130,6 +136,56 @@ async function ayahAudio(request, url, env) {
     const v = up.headers.get(k); if (v) h.set(k, v);
   }
   return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: h });
+}
+
+const SYNC_KEY = "qfsync:state";
+
+/* Content Sync: المسار الوحيد المسموح لبناء/تحديث أي نسخة محلية (شروط الرخصة).
+   إحنا مش بنحتفظ بالصوت ولا بالنص — بنحتفظ بسجل: التوكن وعدد التغييرات. */
+async function qfSync(env) {
+  const ids = [...new Set(Object.values(AYAH_RECITERS).map((r) => r.qf))];
+  /* الـAPI بيسمح بمجموعة واحدة لكل مجموعة موارد، فالأرقام بتتكتب مفصولة بفاصلة:
+     recitations:1,2,3 — مش recitations:1;recitations:2 (دي بترجع 422). */
+  const resources = "recitations:" + ids.join(",");
+  const prev = await env.KV.get(SYNC_KEY, "json");
+  let path = "/content/api/v4/resources/sync?resources=" + encodeURIComponent(resources) + "&per_page=100";
+  path += prev && prev.token ? "&sync_token=" + encodeURIComponent(prev.token) : "&bootstrap=true";
+  let pages = 0, mutations = 0, token = "", snapshots = 0, status = 0;
+  while (path && pages < 25) {
+    const r = await qfCall(env, path);
+    if (!r) return { ok: false, error: "auth_unavailable" };
+    status = r.status;
+    if (!r.ok) {
+      let d = "";
+      try {
+        const t = await r.text();
+        try { const jj = JSON.parse(t); d = JSON.stringify(jj.errors || jj.error || jj.message || jj).slice(0, 400); }
+        catch { d = String(t).slice(0, 300); }
+      } catch {}
+      return { ok: false, error: "sync_failed", status, detail: d, path };
+    }
+    let j = {};
+    try { j = await r.json(); } catch { return { ok: false, error: "bad_json", status }; }
+    const sy = j.sync || {};
+    const muts = sy.mutations || [];
+    mutations += muts.length;
+    snapshots += muts.filter((m) => m && m.snapshot_url).length;
+    if (sy.next_sync_token) token = sy.next_sync_token;
+    pages++;
+    const next = sy.next_page_url || "";
+    path = next ? next.replace(/^\/api\/v4/, "/content/api/v4") : "";
+  }
+  const state = { at: new Date().toISOString(), token, resources: ids, pages, mutations, snapshots,
+                  prev_at: prev ? prev.at : null, prev_mutations: prev ? prev.mutations : null };
+  await env.KV.put(SYNC_KEY, JSON.stringify(state));
+  return { ok: true, before: prev || null, after: state };
+}
+
+async function contentSyncRoute(request, url, env) {
+  const key = request.headers.get("x-cron-secret") || url.searchParams.get("key") || "";
+  if (!env.CRON_SECRET || key !== env.CRON_SECRET) return json(401, { error: "unauthorized" });
+  const out = await qfSync(env);
+  return json(out.ok ? 200 : 503, out);
 }
 
 async function proxy(request, url) {
@@ -198,10 +254,15 @@ async function serveAsset(request, env, p) {
 }
 
 export default {
+  /* كرون أسبوعي: Content Sync على الأقل كل 7 أيام كما تشترط الرخصة. */
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(qfSync(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname.replace(/\/+$/, "") || "/";
     if (p === "/api/ayah-audio") return ayahAudio(request, url, env);
+    if (p === "/api/content-sync") return contentSyncRoute(request, url, env);
     if (p === "/proxy" || p === "/api/proxy") {
       if (limited(request.headers.get("cf-connecting-ip") || "x")) return text(429, "rate limit");
       return proxy(request, url);

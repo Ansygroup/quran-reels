@@ -5,6 +5,7 @@
   "kv_namespaces": [
     { "binding": "KV", "id": "dd82da751dee4191a82383f1574d472d" }
   ],
+  "triggers": { "crons": ["0 3 * * 1"] },
   "routes": [
     { "pattern": "quranreels.chatora.us.ci", "custom_domain": true }
   ],
