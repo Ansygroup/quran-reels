@@ -36,9 +36,10 @@ const AyahPlayer = {
     return this.ctx;
   },
 
+  /* مسار الآية الواحدة (للقُرّاء اللي عندهم توقيت آية-بآية): صوت Quran Foundation
+     من مسارنا الوسيط، ومفيش أي مصدر تاني للتلاوات هنا. */
   url(reciter, s, a) {
-    const folder = reciter;
-    return `/proxy?u=${encodeURIComponent(`https://everyayah.com/data/${folder}/${pad(s)}${pad(a)}.mp3`)}`;
+    return `/api/ayah-audio?s=${s}&a=${a}&r=${encodeURIComponent(reciter)}`;
   },
 
   estimate(s, a) {
@@ -105,7 +106,13 @@ const AyahPlayer = {
       const key = reciter + "/ch" + ch.surah;
       const num = String(ch.surah).padStart(3, "0");
       const directUrl = ch.info.urlFor ? ch.info.urlFor(num) : ch.info.base + num + ".mp3";
-      if (opts && opts.stream) return this._prepareChapterStream(directUrl, ayat, onProgress);
+      /* الرندر كمان بيبثّ بدل ما ينزّل الملف كله ويفكّه (البقرة ٨٠ ميجا بتفكّ
+         لنصف جيجا وتوقّع التاب). الفرق إن رابط الرندر بيمر بـ/proxy عشان يبقى
+         نفس الأصل، وساعتها MediaElementSource بيوصّل الصوت للمسجّل بدون CORS. */
+      if (opts && opts.stream) {
+        const src = opts.render && ch.info.proxyUrlFor ? ch.info.proxyUrlFor(num) : directUrl;
+        return this._prepareChapterStream(src, ayat, onProgress, !!(opts && opts.render));
+      }
       this._dropStream();
       if (!this.cache.has(key)) {
         try {
@@ -121,9 +128,7 @@ const AyahPlayer = {
         }
       }
       const audio = this.cache.get(key);
-      const sum = this.estimates.reduce((a, b) => a + b, 0) || 1;
-      const scale = audio.duration / sum;
-      this.estimates = this.estimates.map(e2 => e2 * scale);
+      this._setChapterSegment(audio.duration);
       onProgress && onProgress(ayat.length, ayat.length);
       return { ok: ayat.length, total: ayat.length, failed: 0 };
     }
@@ -146,17 +151,7 @@ const AyahPlayer = {
           if (signal?.aborted) throw new Error("aborted");
           errs.push(v);
           this.lastPrepareError = String((e && e.message) || e).slice(0, 120);
-          // بديل: محاولة مباشرة بدون بروكسي (لو كان السماح بالـ CORS)
-          try {
-            const buf = await this._fetchAudio(`https://everyayah.com/data/${reciter}/${pad(v.s)}${pad(v.a)}.mp3`, 12000, signal);
-            if (signal?.aborted) throw new Error("aborted");
-            const audio = await this._awaitAudio(this.ctx.decodeAudioData(buf), signal);
-            if (signal?.aborted) throw new Error("aborted");
-            this.cache.set(key, audio);
-          } catch (e2) {
-            if (signal?.aborted) throw new Error("aborted");
-            this.lastPrepareError += " / " + String((e2 && e2.message) || e2).slice(0, 80);
-          }
+
         }
       }
       if (signal?.aborted) throw new Error("aborted");
@@ -174,11 +169,18 @@ const AyahPlayer = {
   },
 
   /** تشغيل السورة الكاملة بثًّا من مصدرها بدل تنزيل الملف كله وفكّه. */
-  _prepareChapterStream(url, ayat, onProgress) {
+  _prepareChapterStream(url, ayat, onProgress, viaGraph) {
     this._dropStream();
     const a = new Audio();
     a.preload = "metadata";
     a.src = url;
+    if (viaGraph) {
+      this.ensureCtx();
+      try {
+        this._mediaSrc = this.ctx.createMediaElementSource(a);
+        this._mediaSrc.connect(this.gain);
+      } catch { this._mediaSrc = null; }
+    }
     this._stream = a;
     return new Promise((resolve) => {
       let settled = false;
@@ -186,11 +188,7 @@ const AyahPlayer = {
         if (settled) return;
         settled = true;
         const dur = isFinite(a.duration) && a.duration > 0 ? a.duration : 0;
-        if (dur) {
-          const sum = this.estimates.reduce((x, y) => x + y, 0) || 1;
-          const k = dur / sum;
-          this.estimates = this.estimates.map(e => e * k);
-        }
+        if (dur) this._setChapterSegment(dur);
         onProgress && onProgress(ayat.length, ayat.length);
         resolve({ ok: dur ? ayat.length : 0, total: ayat.length, failed: dur ? 0 : ayat.length });
       };
@@ -199,7 +197,25 @@ const AyahPlayer = {
       setTimeout(finish, 12000);
     });
   },
+  /* حدود المقطع داخل ملف السورة الكامل: المدة الحقيقية للملف بتتوزّع على
+     الآيات بأوزان أطوال نصّها (تقدير)، والقص عند حدود الآيات التقديرية.
+     مفيش توقيت آية-بآية لهؤلاء القُرّاء، والواجهة بتقول للمستخدم إن المقطع
+     مقصوص وإن التوقيت تقديري. */
+  _setChapterSegment(duration) {
+    const first = this.ayat[0], last = this.ayat[this.ayat.length - 1];
+    const total = (typeof Quran !== "undefined" && Quran.ayahCount) ? Quran.ayahCount(first.s) : last.a;
+    const full = [];
+    for (let n = 1; n <= total; n++) full.push(this.estimate(first.s, n));
+    const sum = full.reduce((x, y) => x + y, 0) || 1;
+    const k = duration / sum;
+    const scaled = full.map(e => e * k);
+    const cum = i => scaled.slice(0, i).reduce((x, y) => x + y, 0);
+    this._segStart = cum(first.a - 1);
+    this._segEnd = cum(last.a);
+    this.estimates = scaled.slice(first.a - 1, last.a);
+  },
   _dropStream() {
+    if (this._mediaSrc) { try { this._mediaSrc.disconnect(); } catch {} this._mediaSrc = null; }
     if (!this._stream) return;
     try { this._stream.pause(); } catch {}
     try { this._stream.removeAttribute("src"); this._stream.load(); } catch {}
@@ -249,10 +265,11 @@ const AyahPlayer = {
   _playChapter(chapterOffset) {
     if (this._stream) {
       const a = this._stream;
-      const off = Math.min(Math.max(0, chapterOffset || 0), Math.max(0, (a.duration || 0) - 0.05));
+      const start = this._segStart || 0, end = this._segEnd || (a.duration || 0);
+      const off = Math.min(Math.max(start + (chapterOffset || 0), 0), Math.max(0, end - 0.05));
       try { a.currentTime = off; } catch {}
       let i = 0;
-      while (i < this.ayat.length - 1 && off >= this.elapsedBefore(i + 1)) i++;
+      while (i < this.ayat.length - 1 && (off - start) >= this.elapsedBefore(i + 1)) i++;
       this.index = i;
       a.onended = () => {
         if (!this.playing || this.paused) return;
@@ -268,10 +285,11 @@ const AyahPlayer = {
     const buf = this.cache.get(this.reciter + "/ch" + this._chapter.surah);
     if (!buf) { this.playing = false; this.onEnd && this.onEnd(); this.onState && this.onState(false); return; }
     this.stopSource();
-    const off = Math.min(Math.max(0, chapterOffset || 0), buf.duration - 0.05);
+    const start = this._segStart || 0, end = this._segEnd || buf.duration;
+    const off = Math.min(Math.max(start + (chapterOffset || 0), 0), Math.max(0, end - 0.05));
     // حدّث الفهرس الحالي من الإزاحة
     let i = 0;
-    while (i < this.ayat.length - 1 && off >= this.elapsedBefore(i + 1)) i++;
+    while (i < this.ayat.length - 1 && (off - start) >= this.elapsedBefore(i + 1)) i++;
     this.index = i;
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
@@ -336,12 +354,20 @@ const AyahPlayer = {
       if (!this.playing || this.paused) return;
       let ayahElapsed;
       if (this._chapter && !this.silent) {
-        const chElapsed = this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart;
+        const chAbs = this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart;
+        const chElapsed = chAbs - (this._segStart || 0);
+        if (this._segEnd && chAbs >= this._segEnd) {
+          this.playing = false;
+          if (this._stream) { try { this._stream.pause(); } catch {} } else this.stopSource();
+          this.onEnd && this.onEnd();
+          this.onState && this.onState(false);
+          return;
+        }
         let i = this.index;
         while (i < this.ayat.length - 1 && chElapsed >= this.elapsedBefore(i + 1)) i++;
         if (i !== this.index) { this.index = i; this.onAyah && this.onAyah(i); }
         ayahElapsed = chElapsed - this.elapsedBefore(this.index);
-        this.onTick && this.onTick(Math.min(chElapsed, this.totalDuration()), this.totalDuration(), this.index, ayahElapsed);
+        this.onTick && this.onTick(Math.min(Math.max(chElapsed, 0), this.totalDuration()), this.totalDuration(), this.index, ayahElapsed);
         if (this.playing) this._raf = requestAnimationFrame(step);
         return;
       }
@@ -378,10 +404,10 @@ const AyahPlayer = {
     this.paused = true;
     if (this._chapter && !this.silent) {
       if (this._stream) {
-        this._chapterPausedAt = Math.max(0, this._stream.currentTime);
+        this._chapterPausedAt = Math.max(0, this._stream.currentTime - (this._segStart || 0));
         try { this._stream.pause(); } catch {}
       } else {
-        this._chapterPausedAt = Math.max(0, this.ctx.currentTime - this._chapterStart);
+        this._chapterPausedAt = Math.max(0, this.ctx.currentTime - this._chapterStart - (this._segStart || 0));
         this.stopSource();
       }
     } else if (!this.silent) {
@@ -435,7 +461,7 @@ const AyahPlayer = {
     if (this._chapter && !this.silent) {
       if (!this.playing) return this.elapsedBefore(this.index);
       const e = this.paused && this._chapterPausedAt != null ? this._chapterPausedAt
-        : (this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart);
+        : ((this._stream ? this._stream.currentTime : this.ctx.currentTime - this._chapterStart) - (this._segStart || 0));
       return Math.min(Math.max(e, 0), this.totalDuration());
     }
     if (this.silent || !this.playing) return this.elapsedBefore(this.index) + (this.paused ? this.offset : 0);

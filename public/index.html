@@ -191,6 +191,20 @@
                     </div>
                   </div>
                 </div>
+                <div class="field" id="segBlock" hidden>
+                  <div class="label label-stack">
+                    <b>المقطع من السورة</b>
+                    <span class="muted" id="segInfo">اسحب البداية والنهاية لتعمل مقطعًا من تلاوة السورة الكاملة.</span>
+                  </div>
+                  <label class="hint" for="rngFrom">آية البداية</label>
+                  <input type="range" id="rngFrom" min="1" value="1" step="1" style="width:100%">
+                  <label class="hint" for="rngTo">آية النهاية</label>
+                  <input type="range" id="rngTo" min="1" value="4" step="1" style="width:100%">
+                  <div class="row" style="gap:8px;margin-top:6px">
+                    <button class="chip" id="btnWholeSurah" type="button">السورة كاملة</button>
+                    <span class="hint" id="segCutNote">التلاوة مقصوصة من سورة كاملة، والتوقيت تقديري لأن هذا القارئ بدون توقيت لكل آية.</span>
+                  </div>
+                </div>
                 <div class="field">
                   <div class="label"><b>معاينة النص</b></div>
                   <div id="curAyahPreview"></div>
@@ -301,7 +315,7 @@
               </div>
 
               <!-- زر الإنشاء -->
-              <p class="hint" id="createRightsNotice" style="margin-top:20px">التلاوات من EveryAyah؛ لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح. تحقّق من حقوق التسجيل والترجمة والصور قبل النشر. <a href="/terms/">تفاصيل الاستخدام</a></p>
+              <p class="hint" id="createRightsNotice" style="margin-top:20px">كل التلاوات هنا مرخّصة للنشر: اذكر القارئ والمصدر والرخصة الظاهرة في خطوة القارئ. راجع أيضًا حقوق الترجمة والصور قبل النشر. <a href="/content-sources/">المصادر والتراخيص</a> · <a href="/terms/">تفاصيل الاستخدام</a></p>
               <div class="create-bar" style="margin-top:12px">
                 <button class="btn btn-gold btn-lg" id="btnCreate" aria-describedby="createRightsNotice">⬇ إنشاء الفيديو الآن</button>
               </div>
@@ -340,7 +354,7 @@
         <h3>تم إنشاء الفيديو ✨</h3>
         <div class="export-visual"><video id="resultVideo" playsinline controls preload="metadata" style="width:100%;height:100%;display:block;background:#000"></video></div>
         <p id="resultMeta"></p>
-        <p class="hint" id="exportRightsNotice">التلاوات من EveryAyah؛ لم نتحقق من تراخيص جميع التسجيلات للنشر أو الربح. تحقّق من حقوق التسجيل والترجمة والصور قبل مشاركة الفيديو أو نشره؛ قد تظهر مطالبة على يوتيوب. <a href="/terms/">تفاصيل الاستخدام</a></p>
+        <p class="hint" id="exportRightsNotice">التلاوة من كتالوج تطبيق ذكر الهدى (CC BY 4.0) أو من قارئ مرخّص آخر مذكور في القائمة — اذكر القارئ والمصدر والرخصة عند النشر. راجع أيضًا حقوق الترجمة والصور قبل المشاركة. <a href="/content-sources/">المصادر والتراخيص</a> · <a href="/terms/">تفاصيل الاستخدام</a></p>
         <div class="switch-row" style="margin-top:6px">
           <div class="t">إشعار عند اكتمال التحميل<small>إن كان مسموحًا في المتصفح</small></div>
           <label class="switch"><input type="checkbox" id="chkNotify"><i></i></label>

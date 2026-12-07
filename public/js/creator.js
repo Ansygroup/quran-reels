@@ -84,16 +84,20 @@ const Creator = {
   },
   _applyChapterReciterLock() {
     const ch = this._chapterInfo();
-    const ids = ["#txtFrom", "#txtTo", "#stepFromP", "#stepFromM", "#stepToP", "#stepToM"];
-    ids.forEach(id => { const x = $(id); if (x) x.disabled = !!ch; });
+    const seg = $("#segBlock");
+    if (seg) seg.hidden = !ch;
     this._renderRightsNotice(ch);
     if (!ch) return;
+    /* السلايدر هو حدود المقطع داخل السورة الكاملة. الأرقام اللي فوق بتتزامن
+       معاه، والقارئ نفسه بيقص الصوت عند حد الآية التقديري. */
     const count = Quran.ayahCount(Selection.surah);
-    Selection.from = 1;
-    Selection.to = count;
-    const fromEl = $("#txtFrom"), toEl = $("#txtTo");
-    if (fromEl) fromEl.value = 1;
-    if (toEl) toEl.value = count;
+    Selection.from = Math.max(1, Math.min(Selection.from, count));
+    Selection.to = Math.max(Selection.from, Math.min(Selection.to, count));
+    const rFrom = $("#rngFrom"), rTo = $("#rngTo");
+    if (rFrom) { rFrom.max = count; rFrom.value = Selection.from; }
+    if (rTo) { rTo.max = count; rTo.value = Selection.to; }
+    const info = $("#segInfo");
+    if (info) info.textContent = `المقطع: الآيات ${toAr(Selection.from)}–${toAr(Selection.to)} من ${toAr(count)}.`;
     const lic = this._chapterLicense(ch, Selection.surah);
     this._audioIssue = lic
       ? ""
@@ -231,6 +235,31 @@ const Creator = {
     $("#stepFromP").addEventListener("click", () => { $("#txtFrom").value = Selection.from + 1; rangeChanged(); });
     $("#stepToM").addEventListener("click", () => { $("#txtTo").value = Math.max(1, Selection.to - 1); rangeChanged(); });
     $("#stepToP").addEventListener("click", () => { $("#txtTo").value = Selection.to + 1; rangeChanged(); });
+
+    /* سلايدر المقطع (للقُرّاء أصحاب ملف السورة الكامل) */
+    const syncSeg = (which) => {
+      const count = Quran.ayahCount(Selection.surah);
+      let f = parseInt($("#rngFrom").value, 10) || 1;
+      let t = parseInt($("#rngTo").value, 10) || count;
+      if (f > t) { if (which === "from") t = f; else f = t; }
+      f = Math.max(1, Math.min(f, count));
+      t = Math.max(f, Math.min(t, count));
+      $("#rngFrom").value = f; $("#rngTo").value = t;
+      $("#txtFrom").value = f; $("#txtTo").value = t;
+      $("#txtFrom").dispatchEvent(new Event("change"));
+      const info = $("#segInfo");
+      if (info) info.textContent = `المقطع: الآيات ${toAr(f)}–${toAr(t)} من ${toAr(count)}.`;
+    };
+    $("#rngFrom")?.addEventListener("input", () => syncSeg("from"));
+    $("#rngTo")?.addEventListener("input", () => syncSeg("to"));
+    $("#btnWholeSurah")?.addEventListener("click", () => {
+      const count = Quran.ayahCount(Selection.surah);
+      $("#rngFrom").value = 1; $("#rngTo").value = count;
+      $("#txtFrom").value = 1; $("#txtTo").value = count;
+      $("#txtFrom").dispatchEvent(new Event("change"));
+      const info = $("#segInfo");
+      if (info) info.textContent = `السورة كاملة: ${toAr(count)} آية.`;
+    });
 
     $("#selFamous").addEventListener("change", e => {
       if (!e.target.value) return;
@@ -753,11 +782,12 @@ const Creator = {
   async _prepareForExport(signal) {
     const note = $("#expStage");
     try {
+      /* الرندر بيبثّ الصوت من /proxy (نفس الأصل) بدل تنزيل السورة كاملة وفكّها. */
       const res = await AyahPlayer.prepare(Selection.reciter, Selection.list(), (d, t) => {
         if (signal?.aborted) return;
         $("#expBar").style.width = Math.round((d / t) * 15) + "%";
         note.textContent = `تحضير التلاوة… ${toAr(d)}/${toAr(t)}`;
-      }, signal);
+      }, signal, { stream: true, render: true });
       if (signal?.aborted) throw new Error("aborted");
       this.prepared = res.failed === 0;
       this._audioIssue = "";

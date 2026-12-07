@@ -549,7 +549,7 @@ window.PublishApp = {
         <div class="acct-appearance-body">
       <div class="f-group"><label for="acctBackgroundFile">صورة من الجهاز (JPEG أو PNG، حتى ١٠ ميجابايت)</label><input id="acctBackgroundFile" type="file" accept="image/jpeg,image/png"><p class="hint">تُعرض محليًا أولًا، وعند اختيار «صورة من جهازي» والضغط على حفظ تُصغّر وتُرفع إلى حسابك بشكل خاص لتعمل الأتمتة حتى والموقع مغلق. قد تظهر في الفيديو المنشور. عند حفظ خلفية أخرى تُحذف الصورة المحفوظة؛ قد يكون تشغيل بدأ بالفعل قد استخدمها.</p></div>
       <div class="acct-reel-editor">
-        <div class="acct-preview"><div class="preview-label">معاينة الشكل <span>● مباشرة</span></div><div class="phone-screen" id="acctPreviewScreen"><canvas id="acctPreviewCanvas" width="405" height="720" aria-label="معاينة شكل الريل"></canvas></div><p class="hint" id="acctPreviewNote">المعاينة صورة تقريبية؛ الاختيارات التلقائية تتحدد وقت التشغيل.</p><div id="acctAudioPreview" hidden><label for="acctAudio">استمع لأول آية بالقارئ المختار</label><audio id="acctAudio" controls preload="none"></audio></div></div>
+        <div class="acct-preview"><div class="preview-label">معاينة الشكل <span>● مباشرة</span></div><div class="phone-screen" id="acctPreviewScreen"><canvas id="acctPreviewCanvas" width="405" height="720" aria-label="معاينة شكل الريل"></canvas></div><p class="hint" id="acctPreviewNote">المعاينة صورة تقريبية؛ الاختيارات التلقائية تتحدد وقت التشغيل.</p><div id="acctAudioPreview" hidden><label for="acctAudio">استمع لتلاوة السورة بالقارئ المختار</label><audio id="acctAudio" controls preload="none"></audio></div></div>
         <div class="acct-reel-controls">
           <label class="chk"><input type="checkbox" id="acctDesignEnabled" ${template.design ? "checked" : ""}> استخدم تخصيص الشكل بدل الشكل التلقائي</label>
           <div class="acct-grid2">
@@ -642,8 +642,12 @@ window.PublishApp = {
         const reader = get("acctReciter").value;
         audioWrap.hidden = !fixed || !reader;
         if (fixed && reader) {
-          const url = "/proxy?u=" + encodeURIComponent(`https://everyayah.com/data/${reader}/${String(s).padStart(3, "0")}${String(from).padStart(3, "0")}.mp3`);
-          if (audio.getAttribute("src") !== url) audio.setAttribute("src", url);
+          /* مفيش everyayah خلاص: المعاينة بتستخدم تلاوة مرخّصة من كتالوج ذكر الهدى
+             (رابط الأرشيف مباشرة، والبلاير مش محتاج CORS ولا بروكسي). */
+          const ch = (typeof CHAPTER_RECITERS !== "undefined" && CHAPTER_RECITERS[reader]) || null;
+          const url = ch && ch.urlFor ? ch.urlFor(String(s).padStart(3, "0")) : "";
+          audioWrap.hidden = !fixed || !url;
+          if (url && audio.getAttribute("src") !== url) audio.setAttribute("src", url);
         } else if (audio.hasAttribute("src")) { audio.pause(); audio.removeAttribute("src"); audio.load(); }
         const enabled = get("acctDesignEnabled").checked;
         const tr = enabled ? get("acctTranslation").value : "none";
