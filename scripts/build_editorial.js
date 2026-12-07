@@ -225,7 +225,7 @@ function page(a, all) {
     '<h1 class="ed-h1">' + a.h1 + "</h1>" +
     '<p class="ed-dek">' + a.dek + "</p>" +
     '<div class="ed-meta">' + metaLine + "</div></header>" + clusterTop +
-    '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="' + heroW + '" height="' + heroH + '" style="aspect-ratio:' + heroW + '/' + heroH + '" fetchpriority="high" decoding="async">' +
+    '<div class="ed-hero"><figure><img src="' + img + '" alt="' + esc(a.hero.alt) + '" width="' + heroW + '" height="' + heroH + '" style="aspect-ratio:' + heroW + '/' + heroH + '" fetchpriority="high" decoding="async" srcset="' + img.replace(/\.jpg$/, '-800.jpg') + ' 800w, ' + img + ' ' + heroW + 'w" sizes="(max-width: 760px) 100vw, ' + heroW + 'px">' +
     (a.hero.caption ? "<figcaption>" + a.hero.caption + "</figcaption>" : "") + "</figure></div>" +
     tocHtml +
     '<article class="ed-body">' + html + "</article>" +

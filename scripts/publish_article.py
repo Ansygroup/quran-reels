@@ -98,6 +98,7 @@ def main():
 
     sh(["node", "scripts/build_keep_list.js"])
     sh(["node", "scripts/build_editorial.js"])
+    sh(["python3", "scripts/optimize_heroes.py"])  # نسخة ٨٠٠px + ضغط أي hero فوق ٣٠٠KB
     sh(["node", "scripts/build_sitemap.js"])
     sh(["node", "scripts/check_keep_list.js"])
     sh(["node", "scripts/apply_noindex.js", "--check"])
