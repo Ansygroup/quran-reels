@@ -574,14 +574,14 @@ class ReelRenderer {
     while (size > min) {
       const font = `${size}px AmiriQuran, Amiri, serif`;
       const { lines } = this._wrap(text, font, maxW);
-      const lh = size * 1.9;
+      const lh = size * 2.35;
       const widest = lines.reduce((m, ln) => Math.max(m, this.ctx.measureText(ln).width), 0);
       if (lines.length * lh <= maxH && widest * 1.06 <= maxW) return { lines, size, lh };
       size *= 0.92;
     }
     const font = `${min}px AmiriQuran, Amiri, serif`;
     const { lines } = this._wrap(text, font, maxW);
-    return { lines, size: min, lh: min * 1.85 };
+    return { lines, size: min, lh: min * 2.3 };
   }
 
   /* ------ كلمة-بكلمة (كمل#14): تحديد مرئي للكلمة الجارية ------ */
@@ -722,7 +722,7 @@ class ReelRenderer {
     const text = verse.text;
     const cardX = W * 0.065, cardW = W * 0.87;
     const basePx = Math.min(W * 0.066, H * 0.042) * (st.fontSize / 100);
-    const maxTextH = vertical ? H * 0.34 : H * 0.42;
+    const maxTextH = vertical ? H * 0.38 : H * 0.44;
     /* بادينج داخلي ثابت ٨٠px لكل جنب + مساحة ميدالية رقم الآية، فمفيش نص
        بيلمس حافة الكارت ولا يتقطع. */
     const numR = 26 * S;
@@ -864,7 +864,7 @@ class ReelRenderer {
       c.textAlign = "left";
       c.fillStyle = "rgba(230,196,106,0.75)";
       c.font = `700 ${26 * S}px Tajawal, sans-serif`;
-      c.fillText("﴿ قرآن ريلز ﴾", W * 0.07, H * 0.918);
+      c.fillText("قرآن ريلز", W * 0.07, H * 0.918);
     }
 
     /* شريط التقدم السفلي */
