@@ -313,6 +313,10 @@
       "x": "This is worth saying plainly because the marketing implies otherwise. The tool is fast at assembling; it is not making editorial decisions. Every minute you spend choosing the verse is worth more than an hour of template browsing."
     },
     {
+      "t": "p",
+      "x": "What it cannot fix is the licence behind the assets it drops in, and a batch multiplies a licence mistake as efficiently as it multiplies a good template. Which free libraries are actually open, and what a free tier is quietly selling, is set out in <a href='/en/articles/quran-video-maker-free-guide/'>what free actually costs</a>."
+    },
+    {
       "t": "h2",
       "x": "Choosing a verse that fits a template"
     },
@@ -335,6 +339,10 @@
     {
       "t": "p",
       "x": "If you need a translation, set the line breaks yourself and check that each English line corresponds to a full Arabic phrase. That is slower than accepting the default, and it is the difference between a bilingual video and a video with two languages fighting each other."
+    },
+    {
+      "t": "p",
+      "x": "If the video carries a second language, the subtitle layer has to be planned before the template is chosen, not after the batch is exported. The ordering that keeps the Arabic and the translation from competing is in <a href='/en/articles/quran-translation-video-guide/'>the translation video guide</a>."
     },
     {
       "t": "h2",
