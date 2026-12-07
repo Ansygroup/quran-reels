@@ -35,6 +35,10 @@
       "x": "People describe resolution by the number they see in the menu, which is usually the long side. What matters for text sharpness is the short side, because that is where a line of text has the fewest pixels to work with."
     },
     {
+      "t": "p",
+      "x": "<i>Keep the short side at 1080 or above whenever text is on screen.</i>"
+    },
+    {
       "t": "table",
       "head": [
         "Frame",
@@ -73,12 +77,15 @@
           "3840",
           "Unnecessary for a first series"
         ]
-      ],
-      "caption": "Keep the short side at 1080 or above whenever text is on screen."
+      ]
     },
     {
       "t": "p",
       "x": "Exporting 4K does not fix blur after upload, because the platform re-encodes your file to its own ladder and often serves a lower rung to viewers on mobile data. A clean 1080 file at a healthy bitrate beats a 4K file at a low one."
+    },
+    {
+      "t": "p",
+      "x": "The short side is the number that travels: 1080 means 1080 pixels across the narrow edge, whatever the video's shape. Once you think in short sides, choosing a size becomes one decision instead of a table, and the table becomes a confirmation rather than a lookup."
     },
     {
       "t": "h2",
@@ -87,6 +94,10 @@
     {
       "t": "p",
       "x": "This is where most Quran videos fail. A default preset often targets a bitrate that is fine for talking heads and too low for dense text. Raise it until the text stops shimmering, then stop."
+    },
+    {
+      "t": "p",
+      "x": "<i>Two-pass encoding at a target bitrate gives more predictable results than a quality slider.</i>"
     },
     {
       "t": "table",
@@ -116,12 +127,15 @@
           "4–6 Mbps",
           "Text is the reason for the high numbers above"
         ]
-      ],
-      "caption": "Two-pass encoding at a target bitrate gives more predictable results than a quality slider."
+      ]
     },
     {
       "t": "p",
       "x": "Check the export at 100 percent zoom on the smallest diacritic in the frame. If the mark merges into the letter below it, the bitrate is too low. If it holds its shape, the setting is right, whatever the number says."
+    },
+    {
+      "t": "p",
+      "x": "Bitrate is the budget the encoder has per second, and text is where a small budget shows first. If your platform lets you choose, take the higher option for a video that is mostly text on a flat background, and do not compensate by adding texture behind the words."
     },
     {
       "t": "h2",
@@ -134,6 +148,10 @@
     {
       "t": "p",
       "x": "Keep the frame rate constant. Variable frame rate files from phone recordings are a common cause of audio drift after editing, where the recitation slowly slides out of sync with the text."
+    },
+    {
+      "t": "p",
+      "x": "Higher frame rates cost bitrate that would otherwise protect the text, and they buy nothing for a still image with a fade. Thirty frames per second is the sane default for this kind of video, and sixty is worth it only if something in the frame actually moves."
     },
     {
       "t": "h2",
@@ -154,9 +172,13 @@
     },
     {
       "t": "callout",
-      "kind": "tip",
-      "title": "The phone test",
-      "x": "Play the export on a phone speaker at 40 percent volume. If the words are still distinguishable, the audio survives real viewing conditions. Laptop speakers flatter everything."
+      "title": "",
+      "x": "<b>The phone test</b> Play the export on a phone speaker at 40 percent volume. If the words are still distinguishable, the audio survives real viewing conditions. Laptop speakers flatter everything.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "Viewers forgive a slightly soft picture and do not forgive a recitation that sounds thin or clipped. Check the audio on a phone speaker, not on headphones, because most of your audience will hear it that way. The editing side of this is covered in <a href='/en/articles/quran-video-editing-capcut/'>editing on CapCut</a>."
     },
     {
       "t": "h2",
@@ -171,6 +193,10 @@
       "x": "If you want a reference for how much contrast is enough, the WCAG contrast guidance for web text is a reasonable starting point, even though it was written for screens rather than video. Aim well above the minimum, since video compression eats contrast."
     },
     {
+      "t": "p",
+      "x": "Contrast is the setting that decides whether the verse is read or skipped, and it is the one setting you can check without any tool: look at the frame in daylight on a phone. If the text does not stand out immediately, raise the contrast rather than changing the colour."
+    },
+    {
       "t": "h2",
       "x": "Container and codec"
     },
@@ -181,6 +207,10 @@
     {
       "t": "p",
       "x": "Keep the file name descriptive and stable. A folder of files called export_final_v3.mp4 is how a series loses track of which version was published."
+    },
+    {
+      "t": "p",
+      "x": "The standard combination that plays everywhere is an MP4 container with H.264 video and AAC audio. Anything more modern may look better on your machine and fail on someone else's, and the failure is silent until a viewer tells you the video will not play."
     },
     {
       "t": "h2",
@@ -195,11 +225,195 @@
       "x": "Name them with a suffix that says which is which, so a month later you do not publish the captioned file on a page that already has its own headings."
     },
     {
+      "t": "p",
+      "x": "The two viewers are the one watching on a phone with sound off, and the one listening with the screen in a pocket. The first needs the text large and readable; the second needs the audio clean and the levels even. A single export can serve both, but only if you check both conditions."
+    },
+    {
+      "t": "h2",
+      "x": "Why text is the first thing compression destroys"
+    },
+    {
+      "t": "p",
+      "x": "Compression spends its budget on what moves and on what has fine detail. Arabic text on a plain background has almost no movement and a great deal of fine detail, so it is exactly the kind of content an encoder will simplify first. That is why a video looks sharp in the preview and soft after upload."
+    },
+    {
+      "t": "p",
+      "x": "The practical consequence is that you should export for the text, not for the picture. A slightly higher bitrate, a slightly larger text size, and a background with less texture will all survive the second compression better than a beautiful gradient behind thin lettering."
+    },
+    {
+      "t": "h2",
+      "x": "What each platform does to your file"
+    },
+    {
+      "t": "p",
+      "x": "Every platform re-encodes what you upload, and none of them keeps your original. The upload is a starting point, not the final file. Knowing this changes two decisions: export at the top of the acceptable range rather than the bottom, and avoid settings the platform will undo anyway."
+    },
+    {
+      "t": "p",
+      "x": "Platforms also crop differently. A vertical video is safe almost everywhere; a square one is safe in some feeds and cropped in others. If you publish in more than one place, the vertical export is the one to keep as your master."
+    },
+    {
+      "t": "h2",
+      "x": "Sizes for the places you actually publish"
+    },
+    {
+      "t": "p",
+      "x": "You do not need every size; you need the two or three you use. Decide which platforms you publish to this month, write their vertical and square requirements next to each other, and export only those. A folder of eight exports nobody posts is time you could have spent on the next verse."
+    },
+    {
+      "t": "p",
+      "x": "Keep one master export at the highest quality you can afford. When a platform changes its preference, re-export from the project rather than upscaling an old file, because upscaling never recovers detail that compression already removed."
+    },
+    {
+      "t": "h2",
+      "x": "File size, storage and the phone in your pocket"
+    },
+    {
+      "t": "p",
+      "x": "Large exports fill a phone quickly, and a full phone produces interrupted exports that look complete. If you work on a phone, export to the highest quality once, upload it, then move the file off the device before starting the next one."
+    },
+    {
+      "t": "p",
+      "x": "Cloud storage is not a backup if the upload failed silently. Check that the file plays from the cloud location before you delete the local copy, and keep the project file either way."
+    },
+    {
+      "t": "h2",
+      "x": "When to export twice"
+    },
+    {
+      "t": "p",
+      "x": "Export twice when the video is going to two audiences with different screens: a vertical for phones and a landscape for a website or a long-form platform. Export twice also when one version will be embedded somewhere you do not control, because you cannot assume the embed will re-encode kindly."
+    },
+    {
+      "t": "p",
+      "x": "Do not export twice to compare two bitrates unless you are prepared to look at both on a phone in daylight. A comparison made on a desktop monitor at arm's length will tell you the opposite of what your viewers see."
+    },
+    {
+      "t": "h2",
+      "x": "Naming files so you can find them"
+    },
+    {
+      "t": "p",
+      "x": "A file name is the cheapest index you will ever build. Include the verse reference, the platform, and the date, in that order, and never leave a file called final or final2. Six months from now the name is the only thing that will tell you which export is which."
+    },
+    {
+      "t": "p",
+      "x": "The same discipline applies to the project file. If the export and the project share a name, you will always be able to re-export the right video, and you will never publish a file you cannot rebuild."
+    },
+    {
+      "t": "h2",
+      "x": "The five-minute test before you upload"
+    },
+    {
+      "t": "p",
+      "x": "Watch the exported file on a phone, at arm's length, with the sound at the level you would use in a bus. Then ask three questions: can I read the smallest line, can I hear every word, and does it end cleanly. If all three are yes, upload it."
+    },
+    {
+      "t": "p",
+      "x": "This test catches more than any settings guide, because it is the same test your viewer runs. And it takes five minutes, which is less than the time you would spend wondering whether the export was good enough."
+    },
+    {
+      "t": "h2",
+      "x": "Loudness: why the same file sounds different everywhere"
+    },
+    {
+      "t": "p",
+      "x": "Platforms normalise audio to their own target, so a file that sounds loud on your computer may arrive quieter or louder elsewhere. The fix is not to push the level up but to leave headroom: a file with peaks well below the ceiling will be turned down rather than distorted."
+    },
+    {
+      "t": "p",
+      "x": "For a recitation, that matters more than for music, because the voice is the whole content. Listen to the exported file at a fixed volume on two devices. If one is noticeably quieter, the problem is the export, not the platform."
+    },
+    {
+      "t": "p",
+      "x": "If you cannot measure loudness, use one rule: leave the peaks clearly below the top of the meter, and never let the recitation touch it. A file with headroom survives normalisation; a file that is already at the ceiling does not."
+    },
+    {
+      "t": "h2",
+      "x": "Subtitles: burned in or uploaded separately"
+    },
+    {
+      "t": "p",
+      "x": "Burned-in text is part of the picture and cannot be turned off, which is right for a short verse video and wrong for anything a viewer might want to read in their own language. Uploaded subtitles are switchable, searchable, and re-editable, and they survive a re-export."
+    },
+    {
+      "t": "p",
+      "x": "The practical split: burn the Arabic verse into the picture, and upload any translation as a subtitle file. That way the verse always looks the way you designed it, and the translation can be corrected later without re-rendering."
+    },
+    {
+      "t": "h2",
+      "x": "Colour after upload: what changes and what does not"
+    },
+    {
+      "t": "p",
+      "x": "Colour shifts come from two places: the colour space tag on your export, and the platform's own conversion. A tag the platform misreads produces washed-out or oversaturated results, and the fix is usually to export in the standard space rather than an exotic one."
+    },
+    {
+      "t": "p",
+      "x": "The visible symptom in Quran videos is contrast: black backgrounds that look grey, and white text that looks dim. If that happens, check the colour space before you touch the brightness, because raising brightness to fix a tag makes the whole file worse."
+    },
+    {
+      "t": "h2",
+      "x": "Exporting from a generator versus an editor"
+    },
+    {
+      "t": "p",
+      "x": "Generators hide the export settings and choose for you, which is fine for a draft and risky for a published file. Editors show you everything, which is slower and more reliable. The split that works is to draft in the generator and finish in an editor when the video matters."
+    },
+    {
+      "t": "p",
+      "x": "If you only ever use a generator, find its export panel at least once and read every option. The defaults are chosen for file size, not for text, and one change to bitrate can be the difference between sharp and soft."
+    },
+    {
+      "t": "h2",
+      "x": "Keeping the master, and why it matters later"
+    },
+    {
+      "t": "p",
+      "x": "A master is the best-quality export you made, kept untouched. Everything else is derived from it: platform versions, shorter cuts, re-uploads. Without a master, every new version is a copy of a copy, and the text degrades each time."
+    },
+    {
+      "t": "p",
+      "x": "Store the master with the project file, and name it so it is obvious which one it is. When a platform changes its requirements, you will re-derive from the master instead of starting again, and the difference is an evening."
+    },
+    {
+      "t": "p",
+      "x": "Keep the master on two devices if you can. A phone is replaced, a laptop is repaired, and the master is the one file that cannot be recreated without the original project. And name it master, so the next export does not overwrite it by accident. Two copies in two places is the whole backup plan you need for this work. And check both copies open before you trust them."
+    },
+    {
+      "t": "h2",
+      "x": "When a platform refuses the file"
+    },
+    {
+      "t": "p",
+      "x": "A refusal is usually one of three things: a container the platform does not accept, a resolution outside its range, or an audio track it cannot read. All three are fixed by re-exporting to a standard combination rather than by re-uploading the same file."
+    },
+    {
+      "t": "p",
+      "x": "Keep a known-good export preset for exactly this reason. When something is rejected, you export with the preset you know works, publish, and investigate later. Publishing on time is worth more than the perfect setting."
+    },
+    {
+      "t": "p",
+      "x": "And one refusal has nothing to do with settings: a rights claim on the audio. If the file is rejected for a claim rather than a format, re-exporting will not help, and the answer is a recording you are allowed to publish. The three layers of that question are set out in <a href='/en/articles/quran-copyright-explained/'>Quran copyright explained</a>."
+    },
+    {
+      "t": "h2",
+      "x": "A short list of what not to change"
+    },
+    {
+      "t": "p",
+      "x": "Do not change resolution, bitrate, frame rate and audio level in the same export. If the result is worse, you will not know which change caused it, and you will spend the next three exports guessing. Change one setting at a time, on a video you can afford to re-export."
+    },
+    {
+      "t": "p",
+      "x": "And do not chase the settings of a channel you admire. Their export was tuned for their content and their platform mix. Your text size, your background, and your audience decide more than their numbers do."
+    },
+    {
       "t": "h2",
       "x": "A checklist you can reuse"
     },
     {
-      "t": "steps",
+      "t": "ol",
       "items": [
         "Short side at 1080, frame rate 30, constant.",
         "Bitrate at 10 Mbps for static text, 16 for moving footage.",
@@ -228,28 +442,58 @@
     {
       "t": "p",
       "x": "Keep the preset with your project files, not in your head. Presets are the cheapest documentation a solo creator can keep."
+    },
+    {
+      "t": "callout",
+      "title": "",
+      "x": "<b>About this article</b> Quran Reels collects and organises this material and shows its sources. A ruling belongs to the scholars: for a decision specific to your situation, ask a qualified scholar you trust.",
+      "kind": "tip"
+    },
+    {
+      "t": "p",
+      "x": "If you are making your first video and this list feels long, start with the three that matter most: the text readable on a phone, the audio clean on a speaker, and the file plays to the end. The rest can wait for video two, as <a href='/en/articles/quran-video-how-to-first-video/'>the ninety-minute first video</a> sets out."
+    },
+    {
+      "t": "p",
+      "x": "Almost always bitrate. Text has sharp edges that a low bitrate cannot preserve. Raise the target bitrate to 10 Mbps or more for static text and check the smallest diacritic at 100 percent zoom."
+    },
+    {
+      "t": "p",
+      "x": "No. Platforms re-encode and often serve a lower resolution to mobile viewers. A clean 1080 file at a good bitrate looks better than a 4K file at a low one."
+    },
+    {
+      "t": "p",
+      "x": "30 fps, constant. Sixty doubles the data for no visible gain with mostly static content, and variable frame rate causes audio drift."
+    },
+    {
+      "t": "p",
+      "x": "AAC at 192 kbps or higher at 48 kHz, with peaks around −1 dB so platform processing does not clip the recitation."
+    },
+    {
+      "t": "p",
+      "x": "H.264 in MP4 is the safest choice. H.265 is smaller but slower and less reliably supported by older upload pipelines."
     }
   ],
   "faq": [
     [
       "Why does my Arabic text blur after uploading?",
-      "Almost always bitrate. Text has sharp edges that a low bitrate cannot preserve. Raise the target bitrate to 10 Mbps or more for static text and check the smallest diacritic at 100 percent zoom."
+      ""
     ],
     [
       "Should I export Quran videos in 4K?",
-      "No. Platforms re-encode and often serve a lower resolution to mobile viewers. A clean 1080 file at a good bitrate looks better than a 4K file at a low one."
+      ""
     ],
     [
       "What frame rate is best?",
-      "30 fps, constant. Sixty doubles the data for no visible gain with mostly static content, and variable frame rate causes audio drift."
+      ""
     ],
     [
       "What audio bitrate should I use?",
-      "AAC at 192 kbps or higher at 48 kHz, with peaks around −1 dB so platform processing does not clip the recitation."
+      ""
     ],
     [
       "Does the file format matter?",
-      "H.264 in MP4 is the safest choice. H.265 is smaller but slower and less reliably supported by older upload pipelines."
+      ""
     ]
   ],
   "cta": {
