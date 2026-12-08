@@ -116,7 +116,7 @@
         ux_mode: "popup",
         use_fedcm_for_prompt: true,
       });
-      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", locale: "ar" });
+      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", width: 280 });
     } catch (e) {
       say("تعذّر تحميل تسجيل الدخول بجوجل الآن. جرّب تاني بعد شوية.", true);
     }
