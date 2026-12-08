@@ -6,7 +6,8 @@ const vm = require('vm');
 
 const nodes = new Map();
 function node(tag = 'div', attrs = {}, text = '') {
-  return { tag, attrs, text, children: [], events: {}, innerHTML: '', value: '',
+  return { tag, attrs, text, children: [], events: {}, innerHTML: '', value: '', textContent: '',
+    setAttribute(name, val) { this.attrs[name] = val; },
     appendChild(child) { this.children.push(child); },
     addEventListener(type, fn) { this.events[type] = fn; },
     focus() { this.focused = true; }, click() { this.clicked = true; if (this.events.click) this.events.click(); },
@@ -15,7 +16,8 @@ function node(tag = 'div', attrs = {}, text = '') {
 function $(id) { if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); }
 const source = JSON.parse(fs.readFileSync('public/data/quran-uthmani.json', 'utf8')).data;
 const notifications = [];
-const ctx = vm.createContext({ window: {}, document: { addEventListener() {}, getElementById() { return null; } }, $, $$: () => [],
+const ctx = vm.createContext({ window: {}, document: { addEventListener() {}, getElementById() { return null; },
+    createElement(tag) { return node(tag); } }, $, $$: () => [],
   el: node, toAr: String, esc: s => s, toast: text => notifications.push(text), source });
 for (const p of ['public/js/data.js', 'public/js/quran.js', 'public/js/creator.js'])
   vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p });
