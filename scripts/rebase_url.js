@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { guardWrite, finish } = require("./write_guard.js");
 /* ============================================================
    تبديل نطاق الموقع الأساسي (كمل#14) — انظر docs/domain-setup.md
    الاستخدام:  node scripts/rebase_url.js quran-reels.ansygroup.com
@@ -35,7 +36,7 @@ function walk(dir) {
     try { s = fs.readFileSync(p, "utf8"); } catch { continue; }
     if (!s.includes(OLD)) continue;
     const n = s.split(OLD).length - 1;
-    fs.writeFileSync(p, s.split(OLD).join(NEW));
+    guardWrite(p, s.split(OLD).join(NEW));
     files++; hits += n;
     console.log(`  ${path.relative(ROOT, p)}  (${n})`);
   }
@@ -54,3 +55,4 @@ console.log(`\n✓ تم. الخطوات التالية:
   2) vercel deploy --prod
   3) GSC: أضف الدومين الجديد + أرسل sitemap
   4) IndexNow مرة واحدة للدومين الجديد`);
+finish();

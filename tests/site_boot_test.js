@@ -111,7 +111,7 @@ setTimeout(async () => {
   const faqItems = [...d.querySelectorAll("#faqList .faq-item")];
   const accountFaq = faqItems.find(item => item.querySelector('.faq-q')?.textContent.includes('هل ربط حساباتي آمن؟'));
   const scheduleFaq = faqItems.find(item => item.querySelector('.faq-q')?.textContent.includes('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟'));
-  chk("الأسئلة الظاهرة توضّح حدود الفصل والجدولة", Boolean(accountFaq && /لا ينبغي افتراض نجاح حذفها/.test(accountFaq.textContent) && scheduleFaq && /بتوقيتك انت/.test(scheduleFaq.textContent) && /كل ١٥ دقيقة/.test(scheduleFaq.textContent)));
+  chk("الأسئلة الظاهرة توضّح حدود الفصل والجدولة", Boolean(accountFaq && /مفيش ربط حسابات/.test(accountFaq.textContent) && scheduleFaq && /مفيش ربط قنوات ومفيش نشر تلقائي/.test(scheduleFaq.textContent)));
   chk("كل سؤال مرتبط بإجابة مخفية وحالته مغلقة", faqItems.every(item => {
     const button = item.querySelector(".faq-q"), answer = item.querySelector(".faq-a");
     return button.getAttribute("aria-expanded") === "false" && answer.hidden && button.getAttribute("aria-controls") === answer.id && d.getElementById(answer.id) === answer;
