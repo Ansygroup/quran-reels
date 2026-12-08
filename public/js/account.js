@@ -110,13 +110,21 @@
       var c = await loadCfg();
       try { await refresh(); await enter(); return; } catch (e) { /* مش مسجّل: كمّل لزرار جوجل */ }
       await loadGsi();
+      /* popup مش مضمون في متصفحات جوّا التطبيقات وفي بعض متصفحات الموبايل،
+       * فبنجرّب redirect في الحالات دي وفي ?ux=redirect، وpopup في غير كده. */
+      const ua = navigator.userAgent || "";
+      const webview = /(FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|Snapchat)/i.test(ua);
+      const mobile = /(iPhone|iPad|iPod|Android)/i.test(ua);
+      const forced = new URLSearchParams(location.search).get("ux") === "redirect";
+      const fb = $("gsi-fallback");
+      if (forced || webview || mobile) { if (fb) fb.hidden = true; }
       window.google.accounts.id.initialize({
         client_id: c.googleClientId,
         callback: onCredential,
-        ux_mode: "popup",
+        ux_mode: (forced || webview || mobile) ? "redirect" : "popup",
         use_fedcm_for_prompt: true,
       });
-      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", width: 280 });
+      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", width: 280, locale: "ar" });
     } catch (e) {
       say("تعذّر تحميل تسجيل الدخول بجوجل الآن. جرّب تاني بعد شوية.", true);
     }

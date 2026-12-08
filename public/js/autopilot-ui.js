@@ -57,6 +57,10 @@ const T = {
     unknown: "الرفع اتقطع بعد ما بدأ — راجع يوتيوب",
   },
   missedWhyOther: "من غير نشر",
+  armed: "الأتمتة شغالة — أول فيديو هيتنشر",
+  armedNoLib: "الأتمتة شغالة، بس المكتبة فاضية فمفيش حاجة هتتنشر. ارفع فيديو تحت.",
+  emptyLib: "مفيش فيديوهات في مكتبتك. الأتمتة بتنشر من مكتبتك — ارفع فيديو من الزرار اللي تحت، وبعدها «الرفع القادم» هيتحدد لوحده.",
+  disconnectHint: "«فصل القناة» بيوقف النشر فورًا وبيمسح تصريح يوتيوب. «حذف بياناتي» بيمسح الفيديوهات والسجل والإعدادات نهائيًا.",
 };
 
 function esc(value) {
@@ -131,6 +135,7 @@ function ensureStyles() {
     ".qr-file-meta{font-size:14px;opacity:.75}",
     ".qr-link{color:inherit;text-decoration:none;border-bottom:1px solid rgba(31,81,48,.35)}",
     ".qr-link:hover,.qr-link:focus-visible{border-bottom-color:currentColor}",
+    ".qr-hint{font-size:13px;opacity:.8;line-height:1.8;margin:6px 0 12px}",
     ".qr-alert{display:block;background:#fdecec;border:1px solid #e0b0b0;color:#8a1c1c;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:600;line-height:1.6}",
   ].join("");
   document.head.appendChild(st);
@@ -139,6 +144,28 @@ function ensureStyles() {
 /** نفس الحماية للأرقام اللي جنب بعضها: "١ / ١٠٠" كان بيظهر "١٠٠ / ١". */
 function ltr(value) {
   return `\u2066${value}\u2069`;
+}
+
+/** أقرب سلوت جاي من إعدادات المستخدم، محسوب على توقيته هو مش على توقيت المتصفح. */
+function nextSlotAt(settings) {
+  const perDay = Number(settings.per_day) === 2 ? 2 : 3;
+  const step = 24 / perDay;
+  const start = Number(settings.start_hour) || 0;
+  let h = 0, m = 0;
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: settings.tz || undefined, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    const hm = parts.split(":");
+    h = Number(hm[0]) || 0; m = Number(hm[1]) || 0;
+  } catch { const d = new Date(); h = d.getHours(); m = d.getMinutes(); }
+  const nowMin = h * 60 + m;
+  let best = null;
+  for (let d = 0; d < 3; d++) {
+    for (let k = 0; k < perDay; k++) {
+      const offset = d * 1440 + ((start + k * step) % 24) * 60 - nowMin;
+      if (offset > 0 && (best === null || offset < best)) best = offset;
+    }
+  }
+  return best === null ? null : new Date(Date.now() + best * 60000);
 }
 
 function statusBanner(mount) {
@@ -196,6 +223,10 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
           <button class="btn btn-em" data-act="disconnect">${esc(T.disconnect)}</button>
           <button class="btn btn-em" data-act="purge">${esc(T.purge)}</button>
         </div>
+        <p class="qr-hint" data-hint>${esc(T.disconnectHint)}</p>
+        ${settings.enabled ? `<p class="count-badge" data-armed>${esc((library.unused || 0) > 0
+          ? `${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt(settings) ? nextSlotAt(settings).toISOString() : ""), settings.tz)}`
+          : T.armedNoLib)}</p>` : ""}
         <label>${esc(T.perDay)}
           <select data-field="per_day">
             <option value="2" ${settings.per_day === 2 ? "selected" : ""}>2</option>
@@ -220,6 +251,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       ` : `<div class="lp-cta" style="margin:12px 0">
              <button class="btn btn-em" data-act="connect">${esc(T.connect)}</button>
            </div>`}
+      ${(library.unused || 0) === 0 ? `<p class="qr-alert" data-empty-lib role="status">${esc(T.emptyLib)}</p>` : ""}
       <h3>${esc(T.upload)}</h3>
       <p>${esc(T.uploadHint)}</p>
       <form data-upload>

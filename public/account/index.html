@@ -20,6 +20,8 @@
   .acct-msg{min-height:1.6em;color:var(--muted);font-size:.93rem;margin-top:10px}
   .acct-msg.err{color:#ff9d8a}
   #g-btn{display:flex;justify-content:center;min-height:44px}
+  .acct-note{color:var(--muted);font-size:.9rem;line-height:1.9;margin:8px 0 12px}
+  .acct-note a{color:var(--gold-3)}
 </style>
 </head>
 <body>
@@ -41,15 +43,26 @@
   <div class="acct-card" id="signin" data-state="signed-out">
     <b>الخطوة ١: تسجيل الدخول</b>
     <p class="acct-msg" id="signin-msg">سجّل الدخول بجوجل عشان نعرف حسابك.</p>
+    <p class="acct-note">
+      هنطلب منك إذن <b>رفع الفيديوهات</b> على قناتك و<b>قراءة</b> بيانات القناة، عشان نقدر ننشر ونتأكد إن الرفع نجح.
+      بنحفظ تصريح تجديد عشان النشر يكمّل من غير ما تسجّل دخول كل مرة.
+      اللي بيوقف النشر فعلًا هو <b>«فصل القناة»</b> — تسجيل الخروج لوحده مش بيوقفه.
+      التفاصيل في <a href="/privacy/">سياسة الخصوصية</a> و<a href="/terms/">الشروط</a>.
+    </p>
     <div id="g-btn"></div>
+    <p class="acct-msg" id="gsi-fallback">
+      لو الزرار مش بيفتح: افتح الصفحة دي في كروم أو سفاري، أو جرّب
+      <a href="/account/?ux=redirect">تسجيل الدخول في صفحة كاملة</a>.
+    </p>
   </div>
   <div class="acct-card" id="user" hidden>
     <div class="acct-user"><span id="who"></span><button class="btn btn-sm" id="signout" type="button">تسجيل الخروج</button></div>
+    <p class="acct-note">الخروج بيمسح جلستك من المتصفح بس؛ القناة بتفضل مربوطة والنشر بيكمل. عشان توقف النشر فعلًا استخدم <b>«فصل القناة»</b> تحت.</p>
   </div>
   <div id="panel" hidden><div data-autopilot></div></div>
   <noscript><p class="acct-msg">الصفحة محتاجة جافاسكريبت.</p></noscript>
 </section>
 </main>
-<script src="/js/account.js?v=2" defer></script>
+<script src="/js/account.js?v=3" defer></script>
 </body>
 </html>
