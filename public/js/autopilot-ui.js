@@ -257,7 +257,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         </label>
         <button class="btn btn-em" data-act="save">${esc(T.save)}</button>
         <ul>
-          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal((next_slot && next_slot.at) || (settings.enabled && nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz))}</b></li>
+          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal((next_slot && next_slot.at) || (settings.enabled && !gen.needs_reauth && nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz))}</b></li>
           <li>${esc(T.quota)}: <b>${esc(ltr(`${quota.used} / ${quota.cap}`))}</b></li>
           <li>${esc(T.library)}: <b>${esc(library.unused)} ${esc(T.unused)}</b> (${esc(library.total)})</li>
         </ul>
