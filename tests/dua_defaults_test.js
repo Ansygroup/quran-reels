@@ -55,9 +55,15 @@ vm.runInContext(source, context, {filename: 'public/js/tools-a.js'});
   assert(grid.children.some(c => c.innerHTML.includes('<div class="m-title">الدعاء قبل الطعام</div>')));
   search('');
   assert.strictEqual(grid.children.length, fav.length, 'clearing search restores defaults');
-  assert(fs.readFileSync('public/js/app.js', 'utf8').includes('js/tools-a.js?v=5'));
+  /* app.js بيبني ?v= من الخريطة المشتركة بدل ما يكتب الرقم بإيده */
+  const appSrc = fs.readFileSync('public/js/app.js', 'utf8');
+  assert(appSrc.includes('"js/tools-a.js"') && appSrc.includes('self.QR_VERSIONS[name]'));
   assert(fs.readFileSync('public/index.html', 'utf8').includes('js/app.js?v=9'));
   const sw = fs.readFileSync('public/sw.js', 'utf8');
-  assert(sw.includes('/js/tools-a.js?v=5') && sw.includes('/js/app.js?v=9'));
+  /* الـsw بيبني القائمة من الخريطة المشتركة، فنتأكد من الخريطة نفسها */
+  const vmCtx = require('node:vm').createContext({ self: {} });
+  require('node:vm').runInContext(require('node:fs').readFileSync('public/js/versions.js', 'utf8'), vmCtx);
+  assert(vmCtx.self.QR_VERSIONS['js/tools-a.js'] && vmCtx.self.QR_VERSIONS['js/app.js']);
+  assert(/importScripts\("\/js\/versions\.js"\)/.test(sw));
   console.log(`Dua defaults PASS: ${fav.length} real categories, unchanged texts, search and cache versions`);
 })().catch(e => { console.error(e); process.exitCode = 1; });

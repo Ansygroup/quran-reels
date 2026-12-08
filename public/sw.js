@@ -1,10 +1,11 @@
 /* Quran Reels service worker — offline shell + data, network-only for proxy/API. */
-const CACHE = "qr-v207";
+const CACHE = "qr-v208";
 // النسخ من مصدر واحد (public/js/versions.js) — نفس الخريطة اللي app.js بيقراها،
 // فمفيش رقمين بيختلفوا ويخلّوا الكاش يفوت الأدوات.
 try { importScripts("/js/versions.js"); } catch { /* لو الملف مش متاح: نكاش بدون نسخ */ }
 const V = self.QR_VERSIONS || {};
-const v = (p) => (V[p] ? `${p}?v=${V[p]}` : p);
+// مفاتيح الخريطة من غير شرطة البداية ("js/app.js")، والمسارات هنا بشرطة — نطبّع قبل البحث
+const v = (p) => { const k = p.replace(/^\//, ""); return V[k] ? `${p}?v=${V[k]}` : p; };
 const SHELL = [
   "/",
   v("/css/style.css"),

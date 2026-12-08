@@ -22,8 +22,12 @@ assert.doesNotMatch(home, /js\/publish\.js/);
 assert.doesNotMatch(home, /js\/auth\.js/);
 assert.doesNotMatch(home, /id="btnSchedule"/);
 
+/* نسخ الأصول من خريطة واحدة (public/js/versions.js) بدل مطابقة نص في sw.js */
 const version = (home.match(/js\/creator\.js\?v=(\d+)/) || [])[1];
-assert(version && sw.includes(`/js/creator.js?v=${version}`), 'creator version must match the service worker precache list');
+const vmCtx = require('node:vm').createContext({ self: {} });
+require('node:vm').runInContext(fs.readFileSync('public/js/versions.js', 'utf8'), vmCtx);
+assert(version && vmCtx.self.QR_VERSIONS['js/creator.js'] === version, 'creator version must match the shared version map');
+assert(/importScripts\("\/js\/versions\.js"\)/.test(sw), 'service worker must read the shared version map');
 
 const scripts = [...terms.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const answer = scripts.find(x => x['@type'] === 'FAQPage').mainEntity.find(x => x.name === 'هل يمكنني استخدام الفيديوهات تجاريًا؟').acceptedAnswer.text;

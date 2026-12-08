@@ -24,9 +24,21 @@ async function main() {
   const caches = { open: async name => { assert.equal(name, expectedCache()); return cache; }, keys: async () => [prevCache(), expectedCache()], delete: async k => { deleted.push(k); } };
   const self = { location: { origin: "https://example.test" }, registration: { pushManager: { getSubscription: async () => ({ unsubscribe: async () => { unsubscribed = true; } }) } }, clients: { claim: async () => { claimed = true; } }, skipWaiting: async () => { skipped = true; }, addEventListener: (name, fn) => { handlers[name] = fn; } };
   const code = fs.readFileSync("public/sw.js", "utf8");
-  vm.runInNewContext(code, { self, caches, URL, Request: class { constructor(url, opts) { this.url = url; this.cache = opts.cache; } }, Response: { error: () => "error" }, fetch: async req => { if (offline) throw Error("offline"); if (req.cache === 'reload') { fetched.push(req.url); if (req.url === '/js/tools-a.js?v=5') return makeResponse('missing', {status:404}); } return networkResponse; } });
+  // النسخ بقت من الخريطة المشتركة: الـsw بيعمل importScripts("/js/versions.js")
+  const versionsSrc = fs.readFileSync("public/js/versions.js", "utf8");
+  const imported = [];
+  const versionsCtx = vm.createContext({ self });
+  const importScripts = (p) => { imported.push(p); assert.equal(p, "/js/versions.js"); vm.runInContext(versionsSrc, versionsCtx); };
+  // Request الحقيقي بيسمح بأوميت options؛ الـpolyfill القديم كان بيرمي لو مفيش opts
+  const RequestStub = class { constructor(url, opts = {}) { this.url = String(url); this.cache = opts.cache; } };
+  // createContext + runInContext (مش runInNewContext): الخريطة بتتكتب على self وقت التشغيل،
+  // ولازم الـsw يشوفها في نفس السياق.
+  const swCtx = vm.createContext({ self, caches, URL, Request: RequestStub, Response: { error: () => "error" }, importScripts, fetch: async req => { if (offline) throw Error("offline"); if (req.cache === 'reload') { fetched.push(req.url); if (req.url === '/js/tools-a.js?v=5') return makeResponse('missing', {status:404}); } return networkResponse; } });
+  vm.runInContext(code, swCtx);
   let pending;
   handlers.install({ waitUntil: p => { pending = p; } }); await pending;
+  assert.deepStrictEqual(imported, ["/js/versions.js"], "sw must import the shared version map");
+  assert(fetched.includes('/js/tools-a.js?v=5') && fetched.includes('/js/app.js?v=9'), 'SHELL versions come from the shared map: ' + fetched.slice(0, 4).join(','));
   assert(skipped && stored.get('/') === networkResponse && fetched.length >= 5, 'precached assets fetched: ' + fetched.length);
   assert(!stored.has('/js/tools-a.js?v=5'), 'failed assets are not cached');
   handlers.activate({ waitUntil: p => { pending = p; } }); await pending;

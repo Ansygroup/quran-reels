@@ -19,5 +19,11 @@ assert.match(get('كيف أربط قناتي بيوتيوب أو المنصات�
 assert.match(get('هل ربط حساباتي آمن؟'),/مفيش ربط حسابات/,'account answer must deny account linking');
 for (const [q,a] of pairs) assert.doesNotMatch(a,/لوحة الحساب|بيرفع الفيديوهات|النشر من داخل الموقع يعتمد|وقت البداية اللي تختارهم/,`FAQ promises a removed feature: ${q}`);
 for(const q of ['هل بياناتي محفوظة عندكم؟','هل ربط حساباتي آمن؟'])assert.doesNotMatch(get(q),/الخادم فقط|ولا تظهر في أي استجابة|تُحذف فورًا|تُحذف بضغطة/);
-const ver=(html.match(/js\/data\.js\?v=(\d+)/)||[])[1];assert(ver&&sw.includes(`/js/data.js?v=${ver}`),'service worker must cache the same data version');
+/* نسخ الأصول بقت من خريطة واحدة (public/js/versions.js): نتأكد إن نسخة data.js
+ * في index.html هي نفسها اللي الخريطة بتديها للـsw، بدل مطابقة نص في sw.js. */
+const ver=(html.match(/js\/data\.js\?v=(\d+)/)||[])[1];
+const vmVersions=require('node:vm').createContext({self:{}});
+require('node:vm').runInContext(fs.readFileSync('public/js/versions.js','utf8'),vmVersions);
+assert(ver&&vmVersions.self.QR_VERSIONS['js/data.js']===ver,`service worker must cache the same data version (index.html ?v=${ver}, map ?v=${vmVersions.self.QR_VERSIONS['js/data.js']})`);
+assert(/importScripts\("\/js\/versions\.js"\)/.test(sw),'service worker must read the shared version map');
 console.log('ALL OK: displayed and structured FAQ agree that the tool is browser-only: no account, no channel linking, no auto publishing');
