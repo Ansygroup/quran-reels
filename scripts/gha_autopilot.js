@@ -38,7 +38,8 @@ function dayIndex(day) { const d = Date.parse(day + "T00:00:00Z"); return Math.f
  * الساعة بتخلّيه ثابت ومتكررش: نفس السلوت = نفس الوصفة. */
 function slotIndex(item, day) {
   const h = Number(String((item && item.slot) || "").slice(11, 13));
-  return dayIndex(day) * 24 + (Number.isFinite(h) ? h : 0);
+  const pos = Number.isFinite(h) ? Math.round(h / 8) % 3 : 0;
+  return dayIndex(day) * 3 + pos;
 }
 
 async function processOne(item, day, deps) {

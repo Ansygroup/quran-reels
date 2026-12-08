@@ -21,7 +21,7 @@ const c = recipeFor(day + "T00", day);
 check("تلات سلوتات في نفس اليوم → تلات وصفات مختلفة", new Set([a, b, c]).size === 3, [a, b, c].join(" | "));
 check("نفس السلوت مرتين → نفس الوصفة", recipeFor(day + "T16", day) === b, b);
 check("نفس الساعة في يوم تاني → وصفة مختلفة", recipeFor("2026-12-09T16", "2026-12-09") !== b, recipeFor("2026-12-09T16", "2026-12-09"));
-check("فهرس السلوت = يوم×٢٤ + ساعة", slotIndex({ slot: day + "T16" }, day) === slotIndex({ slot: day + "T08" }, day) + 8, String(slotIndex({ slot: day + "T16" }, day)));
+check("فهرس السلوت = يوم×٣ + موقع السلوت في اليوم", slotIndex({ slot: day + "T16" }, day) === slotIndex({ slot: day + "T08" }, day) + 1 && slotIndex({ slot: day + "T00" }, day) === slotIndex({ slot: day + "T08" }, day) - 1, String(slotIndex({ slot: day + "T16" }, day)));
 check("سلوت مش مكتوب صح → مفيش انفجار", Number.isFinite(slotIndex({}, day)), String(slotIndex({}, day)));
 
 let fail = 0;
