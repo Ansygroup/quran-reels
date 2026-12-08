@@ -232,7 +232,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         </div>
         <p class="qr-hint" data-hint>${esc(T.disconnectHint)}</p>
         ${gen.last_status === "failed" && gen.last_error ? `<p class="qr-hint" data-last-error>${esc(T.lastError)} ${esc(String(gen.last_error).slice(0, 160))}</p>` : ""}
-        ${settings.enabled ? `<p class="qr-note" data-armed>${esc(`${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
+        ${settings.enabled && !gen.needs_reauth ? `<p class="qr-note" data-armed>${esc(`${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
         <label>${esc(T.perDay)}
           <select data-field="per_day">
             <option value="2" ${(gen.per_day ?? settings.per_day) === 2 ? "selected" : ""}>2</option>
