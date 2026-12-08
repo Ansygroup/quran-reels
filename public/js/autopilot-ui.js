@@ -61,6 +61,8 @@ const T = {
   emptyLib: "مكتبتك فاضية، وده عادي: المولّد بيعمل الفيديو بنفسه. لو رفعت فيديو جاهز، هينشر منه الأول قبل ما يولّد.",
   reciterLabel: "القارئ",
   reauth: "جوجل لغى تصريح القناة، والنشر واقف. اضغط «اربط قناة يوتيوب» من جديد عشان يرجع.",
+  connectedOn: "القناة اتربطت والأتمتة اتفعّلت — أول فيديو هيتنشر",
+  connectedCap: "القناة اتربطت، بس مش قدرنا نفعّل الأتمتة: وصلنا سقف الحسابات على مشروع الرفع. كلّمنا على support@chatora.us.ci.",
   lastError: "آخر محاولة فشلت:",
   contentLabel: "نوع المحتوى",
   privacyLabel: "الخصوصية",
@@ -173,11 +175,14 @@ function nextSlotAt(settings) {
   return best === null ? null : new Date(Date.now() + best * 60000);
 }
 
+let justConnected = false;
 function statusBanner(mount) {
   const q = new URLSearchParams(location.search).get("youtube");
   if (!q) return "";
+  if (q === "connected") justConnected = true;
   const msg = {
-    connected: "تم ربط القناة ✓",
+    connected: "تم ربط القناة والأتمتة اتفعّلت ✓",
+    connected_cap: "القناة اتربطت، بس الأتمتة محتاجة مساحة على مشروع الرفع — كلّمنا على support@chatora.us.ci.",
     denied: "رفضت الوصول من جوجل — الأتمتة محتاجة إذن الرفع.",
     failed: "فشل الربط — جرّب تاني.",
     no_refresh_token: "جوجل مرجّعش تصريح تجديد — افصل الربط من حساب جوجل وجرّب تاني.",
@@ -223,6 +228,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
     body.innerHTML = `
       ${health && health.ok === false ? `<p class="qr-alert" role="alert" data-health-alert>${esc(T.healthBroken)}</p>` : ""}
       ${gen.needs_reauth ? `<p class="qr-alert" role="alert" data-reauth>${esc(T.reauth)}</p>` : ""}
+      ${justConnected ? `<p class="qr-note" data-just-connected>${esc(`${T.connectedOn}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
       <p class="count-badge">${connected ? esc(T.connected) + " · " + esc(connection.channel_title || connection.channel_id) : esc(T.notConnected)}</p>
       ${connected ? `
         <div class="lp-cta" style="margin:12px 0">
@@ -285,6 +291,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       <h3>${esc(T.notifications)}</h3>
       <ul>${(notifications || []).map(n => `<li>${esc(n.text)}${n.url ? ` · <a class="qr-link" href="${esc(n.url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}</li>`).join("") || `<li>${esc(T.none)}</li>`}</ul>
     `;
+    justConnected = false;
     wire(mount, { state });
   };
 

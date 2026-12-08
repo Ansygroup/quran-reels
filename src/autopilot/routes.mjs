@@ -122,6 +122,19 @@ async function oauthCallback(request, env, url) {
       last_error: null,
     });
     await S.notify(env.KV, payload.uid, { kind: "connected", text: `تم ربط قناة يوتيوب: ${channel.title}` });
+    /* الربط بيفعّل الأتمتة لوحده — المستخدم طالب إنها تشتغل من غير خطوة زيادة.
+     * الخصوصية مش بتتغيّر هنا: القالب بيفضل على "خاص" لحد ما هو يغيّرها بنفسه. */
+    const enabledUsers = await S.listEnabledUsers(env.KV);
+    if (!enabledUsers.includes(payload.uid) && enabledUsers.length >= MAX_ACCOUNTS_PER_PROJECT) {
+      return back("connected_cap");
+    }
+    const settings = await S.forceSettings(env.KV, payload.uid, { enabled: true });
+    await writeLegacy(env.KV, payload.uid, {
+      enabled: true,
+      per_day: settings.per_day,
+      start_hour: settings.start_hour,
+      tz: settings.tz,
+    });
     return back("connected");
   } catch (e) {
     await S.notify(env.KV, payload.uid, { kind: "connect_failed", text: `فشل ربط القناة: ${String(e.message || e).slice(0, 160)}` });
