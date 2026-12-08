@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>حسابي والنشر التلقائي — قرآن ريلز</title>
+<meta name="description" content="سجّل الدخول بجوجل، اربط قناة يوتيوب، وشغّل النشر التلقائي لفيديوهات قرآن ريلز.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://quranreels.chatora.us.ci/account/">
+<meta name="theme-color" content="#050f0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026A16%2016%200%201%201%2044%2014z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=2">
+<link rel="stylesheet" href="/css/style.css?v=3">
+<style>
+  .acct{max-width:760px;margin:34px auto 60px}
+  .acct h1{font-size:clamp(1.5rem,4.4vw,2.2rem);font-weight:900;margin-bottom:10px}
+  .acct p.lead{color:var(--muted);line-height:1.95;margin-bottom:18px}
+  .acct-card{background:var(--panel);border:1px solid var(--line-2);border-radius:16px;padding:20px;margin:14px 0}
+  .acct-user{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .acct-msg{min-height:1.6em;color:var(--muted);font-size:.93rem;margin-top:10px}
+  .acct-msg.err{color:#ff9d8a}
+  #g-btn{display:flex;justify-content:center;min-height:44px}
+</style>
+</head>
+<body>
+<div class="topbar">☽ صدقة جارية على نبيّنا محمد ﷺ · الموقع مجاني 100%</div>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="/">
+      <span class="brand-logo"><svg viewBox="0 0 64 64" fill="none"><path d="M46 10a22 22 0 1 0 7 30A17.5 17.5 0 1 1 46 10z" fill="#1d1403"/><circle cx="49" cy="19" r="3.4" fill="#1d1403"/></svg></span>
+      <span>قرآن ريلز<small>صانع فيديو قرآن مجاني</small></span>
+    </a>
+    <nav class="hdr-nav" aria-label="القائمة"><a href="/">الصانع</a><a href="/#/tools">الأدوات</a><a href="/articles/">المقالات</a><a href="/blog/">المدونة</a></nav>
+    <a class="btn btn-em" href="/">↩️ رجوع للموقع</a>
+  </div>
+</header>
+<main class="container">
+<section class="acct" id="acct">
+  <h1>حسابي والنشر التلقائي</h1>
+  <p class="lead">سجّل دخولك بحساب جوجل، اربط قناة يوتيوب، ثم شغّل النشر التلقائي. الصفحة دي بس للنشر التلقائي ومش مطلوبة لاستخدام الصانع.</p>
+  <div class="acct-card" id="signin" data-state="signed-out">
+    <b>الخطوة ١: تسجيل الدخول</b>
+    <p class="acct-msg" id="signin-msg">سجّل الدخول بجوجل عشان نعرف حسابك.</p>
+    <div id="g-btn"></div>
+  </div>
+  <div class="acct-card" id="user" hidden>
+    <div class="acct-user"><span id="who"></span><button class="btn btn-sm" id="signout" type="button">تسجيل الخروج</button></div>
+  </div>
+  <div id="panel" hidden><div data-autopilot></div></div>
+  <noscript><p class="acct-msg">الصفحة محتاجة جافاسكريبت.</p></noscript>
+</section>
+</main>
+<script src="/js/account.js?v=1" defer></script>
+</body>
+</html>

@@ -16,5 +16,7 @@ self.QR_VERSIONS = {
   "js/tools-b.js": "5",
   "js/tools-c.js": "5",
   "js/app.js": "9",
+  "js/account.js": "1",
+  "js/autopilot-ui.js": "1",
   "manifest.json": "2",
 };

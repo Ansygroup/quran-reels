@@ -64,6 +64,10 @@ const referenced = new Set();
 for (const [, name] of [...html.matchAll(/(?:src|href)="(?:\.\/)?js\/([^"?]+)/g)]) referenced.add(`js/${name}`);
 for (const m of sw.matchAll(/v\("(\/js\/[^"]+)"\)/g)) referenced.add(m[1].replace(/^\//, ''));
 for (const m of app.matchAll(/"(js\/[a-z-]+\.js)"/g)) referenced.add(m[1]);
+/* صفحة الحساب: بتحمّل js/account.js بوسم script، وهو بيستورد js/autopilot-ui.js ديناميكيًا */
+const acctPage = read('account/index.html');
+for (const [, name] of [...acctPage.matchAll(/<script src="\/js\/([^"?]+)/g)]) referenced.add(`js/${name}`);
+for (const m of read('js/account.js').matchAll(/import\("\/(js\/[^"?]+)/g)) referenced.add(m[1]);
 for (const a of assets) {
   if (a.endsWith('.css')) continue; // css يُحمَّل من صفحات HTML مختلفة، مش من index.html بس
   assert(referenced.has(a), `${a} exists but nothing loads it (dead asset)`);
