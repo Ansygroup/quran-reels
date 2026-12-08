@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakat Calculator — Nisab and 2.5% in EGP or USD | Quran Reels</title>
+<meta name="description" content="Free zakat calculator: enter your cash, gold and silver, choose the nisab basis (85 g gold or 595 g silver), and get your nisab, your total and 2.5% in EGP with a USD conversion. Runs in your browser.">
+<link rel="canonical" href="https://quranreels.chatora.us.ci/en/zakat-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zakat Calculator — Nisab and 2.5% in EGP or USD">
+<meta property="og:description" content="Enter your zakatable assets, pick the gold or silver nisab, and read the nisab, the total and the 2.5% due. No sign-up, nothing leaves your browser.">
+<meta property="og:url" content="https://quranreels.chatora.us.ci/en/zakat-calculator/">
+<meta property="og:image" content="https://quranreels.chatora.us.ci/img/articles/zakat-on-cash-og.jpg">
+<link rel="stylesheet" href="/css/style.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zakat Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://quranreels.chatora.us.ci/en/zakat-calculator/","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"Calculates the zakat nisab from the price of gold or silver per gram and returns 2.5% of the zakatable total."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the nisab today?","acceptedAnswer":{"@type":"Answer","text":"The nisab is 85 grams of pure gold or 595 grams of silver, whichever you choose to calculate with. Enter the price of one gram in your currency and the calculator turns the weight into an amount."}},
+{"@type":"Question","name":"How much zakat is due?","acceptedAnswer":{"@type":"Answer","text":"One fortieth, which is 2.5%, of the zakatable total, once the total reaches the nisab and a full lunar year has passed."}},
+{"@type":"Question","name":"Why does the calculator offer silver as well as gold?","acceptedAnswer":{"@type":"Answer","text":"Because the two nisab values differ once converted to money. Dar al-Ifta al-Misriyyah names 85 grams of 21-karat gold in fatwa 11653, while IslamWeb fatwa 94761 reports the view of the fiqh assemblies and the Permanent Committee that the lower of the two is used, as it benefits the poor more."}},
+{"@type":"Question","name":"Does the calculator know whether a lunar year has passed?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator only does arithmetic. The lunar year, your debts and the ownership of each asset are yours to check; the article linked below walks through them."}},
+{"@type":"Question","name":"Do my numbers leave my device?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation runs in your browser. There is no account and no server call."}}]}
+</script>
+</head>
+<body>
+<div class="topbar">☽ A voluntary project · 100% free · no account needed</div>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="/en/">
+      <span class="brand-logo"><svg viewBox="0 0 64 64" fill="none"><path d="M46 10a22 22 0 1 0 7 30A17.5 17.5 0 1 1 46 10z" fill="#1d1403"/><circle cx="49" cy="19" r="3.4" fill="#1d1403"/></svg></span>
+      <span>Quran Reels<small>Free Quran video maker</small></span>
+    </a>
+    <nav class="hdr-nav" aria-label="Site"><a href="/en/quran-video-maker/">Video maker</a><a href="/en/tools/">Tools</a><a href="/en/articles/">Articles</a></nav>
+    <a class="btn btn-em" href="#calc">Calculate zakat</a>
+  </div>
+</header>
+<main class="container">
+  <section class="lp-hero">
+    <h1>Zakat Calculator — Nisab and 2.5% in EGP or USD</h1>
+    <p class="lead">Enter your cash, your gold and silver by weight and karat, and the price of one gram of gold or silver. The calculator returns your zakatable total, the nisab that total is measured against, and the 2.5% due, in Egyptian pounds with a dollar conversion. It runs in your browser and nothing is sent anywhere.</p>
+    <div class="lp-cta"><a class="btn btn-em" href="#calc">Open the calculator</a><a class="btn btn-em" href="/en/articles/zakat-on-cash/">Read the method</a></div>
+    <div class="lp-cta" style="margin-top:14px"><span class="count-badge">2.5%</span><span class="count-badge">85 g gold</span><span class="count-badge">595 g silver</span><span class="count-badge">EGP and USD</span><span class="count-badge">Works offline</span></div>
+  </section>
+
+  <section class="lp-sec" id="calc">
+    <h2>Enter your numbers</h2>
+    <p>Prices are the ones you read today, in Egyptian pounds. Leave a field empty if it does not apply to you; an empty field counts as zero.</p>
+    <div class="zcalc" style="display:grid;gap:12px;max-width:640px">
+      <label>Cash and bank balances (EGP)<input id="zc-cash" type="number" inputmode="decimal" min="0" step="0.01" placeholder="150000" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Business goods at market value (EGP)<input id="zc-goods" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Money owed to you that you expect to collect (EGP)<input id="zc-debts" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Gold you own, in grams of pure metal<input id="zc-gold" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Price of one gram of 24-karat gold (EGP)<input id="zc-goldprice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="6000" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Silver you own, in grams<input id="zc-silver" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Price of one gram of silver (EGP)<input id="zc-silverprice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="40" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <label>Nisab basis
+        <select id="zc-basis" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7">
+          <option value="silver">Silver — 595 grams (the lower of the two)</option>
+          <option value="gold">Gold — 85 grams of pure gold</option>
+          <option value="both">Show both</option>
+        </select>
+      </label>
+      <label>US dollars per Egyptian pound (for the conversion line)<input id="zc-fx" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="0.02" style="width:100%;padding:10px;border-radius:10px;border:1px solid #3a4a63;background:#0f1723;color:#eef2f7"></label>
+      <button class="btn btn-em" id="zc-go" type="button" style="justify-self:start">Calculate</button>
+    </div>
+    <div id="zc-out" aria-live="polite" style="margin-top:18px"></div>
+  </section>
+
+  <section class="lp-sec">
+    <h2>How the calculator works</h2>
+    <ul>
+      <li><b>Zakatable total</b> = cash and bank balances + business goods at market value + money you expect to collect + the value of your gold + the value of your silver.</li>
+      <li><b>Nisab</b> = 85 grams of pure gold × the price of one gram of 24-karat gold, <b>or</b> 595 grams of silver × the price of one gram of silver. You choose which one you measure against.</li>
+      <li><b>Zakat</b> = 2.5% of the total, but only once the total reaches the nisab you chose and a full lunar year has passed on it.</li>
+    </ul>
+    <h3>Worked example, the same numbers as the article</h3>
+    <p>Suppose you hold 150,000 EGP in cash, the price of one gram of silver is 40 EGP, and the price of one gram of 24-karat gold is 6,000 EGP. The silver nisab is 595 × 40 = <b>23,800 EGP</b>. Your total, 150,000, is above it, so zakat is due on the total: 150,000 × 2.5% = <b>3,750 EGP</b>. The gold nisab would be 85 × 6,000 = <b>510,000 EGP</b>, and against that figure your 150,000 is below the nisab, so no zakat would be due on that basis. Same money, same rate, two different answers, because the two nisab values differ once converted to money.</p>
+    <p>Type those numbers into the fields above with the basis set to silver and you get 23,800, 150,000 and 3,750. Set the basis to gold and you get 510,000 and a verdict of below the nisab. If the calculator ever disagrees with this paragraph, the calculator is wrong and this paragraph is right.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2>What the calculator does not decide</h2>
+    <ul>
+      <li><b>The lunar year.</b> A full hijri year, about 354 days, must pass on the wealth after it reached the nisab. The calculator cannot know your date.</li>
+      <li><b>Debts you owe.</b> Whether they are subtracted before the calculation is a question with more than one answer. Dar al-Ifta al-Misriyyah fatwa 15928 sets out the four schools and selects the Hanafi view; read it and ask before you deduct.</li>
+      <li><b>Gold worn as jewellery.</b> The ruling differs between schools. Dar al-Ifta fatwa 17238 and fatwa 20631 separate jewellery worn from gold kept as savings, and the calculator treats every gram you enter as savings.</li>
+      <li><b>Prices.</b> The calculator uses the price you type. It does not fetch a live price, because a price that looks official but is a day old is worse than one you read yourself.</li>
+    </ul>
+    <p class="muted">The nisab figures come from published fatwas: 85 grams of 21-karat gold in Dar al-Ifta al-Misriyyah fatwa 11653, and the 595-gram silver nisab reported with the view of the fiqh assemblies and the Permanent Committee in IslamWeb fatwa 94761 and fatwa 334966. A calculator is arithmetic, not a fatwa; for your own case ask a scholar.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2>Questions people ask</h2>
+    <div class="qa"><h3>What is the nisab today?</h3><p>85 grams of pure gold or 595 grams of silver. The weight is fixed; the amount in pounds changes with the price of the metal, which is why you enter the price yourself.</p></div>
+    <div class="qa"><h3>How much is the zakat?</h3><p>2.5% of the zakatable total once it reaches the nisab. On 150,000 EGP that is 3,750 EGP, as in the worked example above.</p></div>
+    <div class="qa"><h3>Should I use the gold nisab or the silver one?</h3><p>Both are reported. Fatwa 11653 names gold; fatwa 94761 reports the lower of the two as the position of the fiqh assemblies. In most years the silver nisab is the lower figure, so it brings more wealth into zakat, which is why it is described as the option that benefits the poor.</p></div>
+    <div class="qa"><h3>Does it handle karats other than 24?</h3><p>Enter the pure gold, not the total weight. 100 grams of 21-karat gold is 87.5 grams of pure gold, because 21 divided by 24 is 0.875.</p></div>
+    <div class="qa"><h3>Why is there a dollar line?</h3><p>Because many readers keep savings in dollars. The zakat is owed in the wealth you hold; the dollar line only restates the same amount in another currency at the rate you enter.</p></div>
+    <div class="qa"><h3>Is anything sent to a server?</h3><p>No. The page has no account and no server call. Close the tab and the numbers are gone.</p></div>
+  </section>
+
+  <div class="lp-links">
+    <a href="/en/articles/zakat-on-cash/">Zakat on cash and savings</a>
+    <a href="/en/articles/zakat-gold-savings-guide/">Gold as savings</a>
+    <a href="/en/tools/">All tools</a>
+    <a href="/en/articles/zakat-gold-savings-guide/">Gold as savings</a>
+    <a href="/en/tools/">All tools</a>
+  </div>
+</main>
+<footer class="footer" style="margin-top:30px">
+  <div class="container foot-bottom">
+    <span>© 2026 Quran Reels — <a href="/en/" style="color:var(--gold-3)">Home</a> · <a href="/en/quran-video-maker/" style="color:var(--gold-3)">Video maker</a> · <a href="/en/articles/" style="color:var(--gold-3)">Articles</a> · <a href="/en/tools/" style="color:var(--gold-3)">Tools</a> · <a href="/en/prayer-times/" style="color:var(--gold-3)">Prayer times</a></span>
+    <span>﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var ids=['cash','goods','debts','gold','goldprice','silver','silverprice','fx'];
+  function val(id){var el=document.getElementById('zc-'+id);var v=parseFloat(el.value);return isFinite(v)&&v>0?v:0;}
+  function money(n){return n.toLocaleString('en-EG',{maximumFractionDigits:2});}
+  function calc(){
+    var cash=val('cash'),goods=val('goods'),debts=val('debts');
+    var goldG=val('gold'),goldP=val('goldprice'),silverG=val('silver'),silverP=val('silverprice');
+    var fx=val('fx');
+    var goldValue=goldG*goldP, silverValue=silverG*silverP;
+    var total=cash+goods+debts+goldValue+silverValue;
+    var nisabGold=85*goldP, nisabSilver=595*silverP;
+    var basis=document.getElementById('zc-basis').value;
+    var out=document.getElementById('zc-out');
+    var lines=[];
+    lines.push('<p><b>Zakatable total:</b> '+money(total)+' EGP'+(fx>0?' (about '+money(total*fx)+' USD)':'')+'</p>');
+    lines.push('<p>Cash '+money(cash)+' · goods '+money(goods)+' · receivables '+money(debts)+' · gold '+money(goldValue)+' · silver '+money(silverValue)+'</p>');
+    if(basis!=='gold'){
+      lines.push('<p><b>Silver nisab:</b> 595 × '+money(silverP)+' = '+money(nisabSilver)+' EGP '+(silverP>0?'':'<em>(enter a silver price)</em>')+'</p>');
+    }
+    if(basis!=='silver'){
+      lines.push('<p><b>Gold nisab:</b> 85 × '+money(goldP)+' = '+money(nisabGold)+' EGP '+(goldP>0?'':'<em>(enter a gold price)</em>')+'</p>');
+    }
+    var chosen = basis==='gold'?nisabGold:nisabSilver;
+    var label = basis==='gold'?'gold':'silver';
+    if(basis==='both'){
+      var dueS = nisabSilver>0 && total>=nisabSilver;
+      var dueG = nisabGold>0 && total>=nisabGold;
+      lines.push('<p><b>2.5% of the total:</b> '+money(total*0.025)+' EGP</p>');
+      lines.push('<p>Against the silver nisab: '+(dueS?'<b>due</b>':'<b>not due</b>')+'. Against the gold nisab: '+(dueG?'<b>due</b>':'<b>not due</b>')+'.</p>');
+    } else if(chosen<=0){
+      lines.push('<p>Enter the price of one gram of '+label+' to get a nisab figure.</p>');
+    } else if(total>=chosen){
+      lines.push('<p><b>Zakat due: '+money(total*0.025)+' EGP</b>'+(fx>0?' (about '+money(total*0.025*fx)+' USD)':'')+' on the '+label+' nisab.</p>');
+    } else {
+      lines.push('<p><b>No zakat on the '+label+' nisab:</b> the total is below '+money(chosen)+' EGP by '+money(chosen-total)+' EGP. No zakat is due until it reaches the nisab and a lunar year passes.</p>');
+    }
+    out.innerHTML=lines.join('');
+  }
+  document.getElementById('zc-go').addEventListener('click',calc);
+  ids.forEach(function(id){var el=document.getElementById('zc-'+id); if(el){el.addEventListener('input',calc);}});
+  document.getElementById('zc-basis').addEventListener('change',calc);
+  var q=new URLSearchParams(location.search);
+  if(q.has('demo')){
+    document.getElementById('zc-cash').value=150000;
+    document.getElementById('zc-silverprice').value=40;
+    document.getElementById('zc-goldprice').value=6000;
+    if(q.get('basis')){document.getElementById('zc-basis').value=q.get('basis');}
+    calc();
+  }
+})();
+</script>
+</body>
+</html>

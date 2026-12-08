@@ -1,0 +1,334 @@
+{
+  "slug": "zakat-on-cash",
+  "lang": "en",
+  "kicker": "Zakat",
+  "title": "Zakat on Cash and Savings: Nisab, the Lunar Year, and the 2.5% | Quran Reels",
+  "h1": "Zakat on Cash and Savings: What Counts, What the Nisab Is, and When It Is Due",
+  "desc": "Zakat on money in plain steps: the nisab of 85 grams of gold or 595 grams of silver, the 354-day lunar year, a worked example you can check on the calculator, salary savings, money that arrives mid-year, and the errors that ruin the sum.",
+  "kw": "zakat on cash, zakat on savings, zakat nisab, how to calculate zakat, zakat on salary, silver nisab, 2.5 percent zakat",
+  "published": "2026-12-08T13:00:00+02:00",
+  "publishedHuman": "8 December 2026",
+  "cardTitle": "Zakat on cash",
+  "cardNote": "Nisab and the year",
+  "hero": {
+    "src": "/img/articles/zakat-on-cash-en.jpg",
+    "og": "/img/articles/zakat-on-cash-en-og.jpg",
+    "alt": "A ring of small gold squares on a pale green background, suggesting counted wealth around a single measure",
+    "caption": "The sum rests on three figures: a nisab, a year, and a rate."
+  },
+  "dek": "Nobody argues about the rate: it is 2.5%. The argument, and every arithmetic mistake, sits in the two questions before it. Has the money reached the nisab? Has a lunar year passed on it? This article answers both with numbers taken from named fatwas, and shows the sums.",
+  "blocks": [
+    {
+      "t": "p",
+      "x": "Zakat on cash is not a tax on income and not a charge on every pound that passes through your account. It is a claim on wealth that has reached a threshold and stayed with you for a full lunar year. Because the rate is fixed, the errors cluster in the two places where judgement enters: which nisab you measure against, and which day your year began."
+    },
+    {
+      "t": "callout",
+      "kind": "tip",
+      "title": "Three figures, one of which moves",
+      "x": "The nisab: 85 grams of 21-karat gold, the figure Dar al-Ifta al-Misriyyah names in fatwa 11653. The rate: one fortieth, 2.5%. The year: 354 days, not 365. Two of those are fixed forever. The third, the nisab, is a weight, so the amount in pounds or dollars changes with the price of gold, which is why no honest article can print it as a permanent number."
+    },
+    {
+      "t": "h2",
+      "x": "What counts as cash for zakat"
+    },
+    {
+      "t": "p",
+      "x": "Start with everything that is money or behaves like money on the day your year completes: the balance in each bank account, money in a wallet app, notes in the house, and the value of gold and silver you hold as savings rather than as jewellery you wear. Business stock is counted at its market value that day, not at what you paid for it. Money you have lent and expect to collect is a separate question, treated in zakat and debt."
+    },
+    {
+      "t": "p",
+      "x": "What stays out is equally clear. The flat you live in, the car you drive, the furniture, the phone in your hand, the tools of your trade: these are things held for use, not for growth, and they are not revalued every year. A workshop lathe that earns your living is not stock in trade. Nor is gold that is worn: the ruling on jewellery is its own question, and <a href='/en/articles/zakat-gold-savings-guide/'>gold as savings</a> deals with the karats and the valuation. The same lathe bought to sell at a profit is."
+    },
+    {
+      "t": "h2",
+      "x": "The nisab is a weight, so the amount changes"
+    },
+    {
+      "t": "p",
+      "x": "Dar al-Ifta al-Misriyyah, in its fatwa on the amount of the nisab, states that the nisab of wealth is 85 grams of 21-karat gold, and that zakat is paid on whatever reaches that value or more once a lunar year has passed, at one fortieth, which is 2.5%. Notice what the fatwa does not do: it does not name a sum in Egyptian pounds. It names a weight, and leaves the conversion to the day you calculate."
+    },
+    {
+      "t": "p",
+      "x": "That is why two neighbours with the same savings can disagree about whether they owe anything, and both be right on the arithmetic. One read the price of gold last Ramadan, the other read it this Ramadan, and the metal moved in between. The weight is the anchor; the price is the weather."
+    },
+    {
+      "t": "h2",
+      "x": "Why a second nisab exists, in silver"
+    },
+    {
+      "t": "p",
+      "x": "IslamWeb fatwa 94761 reports that the position relied on in the fiqh assemblies, and in the fatwas of a number of contemporary scholars, is that the nisab of currency is measured by the value of the nisab in either metal, gold or silver, taking whichever is more beneficial to the poor. The same fatwa quotes the Permanent Committee: the nisab of the dollar and other paper currencies is the equivalent of twenty mithqals of gold or one hundred and forty mithqals of silver, whichever of the two is more beneficial to the poor, given that prices differ by time and country."
+    },
+    {
+      "t": "quote",
+      "x": "\"Whichever of the two is more beneficial to the poor, given that prices differ by time and country.\" — the Permanent Committee, quoted in full in IslamWeb fatwa 94761."
+    },
+    {
+      "t": "p",
+      "x": "IslamWeb fatwa 334966 puts the two figures plainly: 85 grams of pure gold, or 595 grams of pure silver, and the lower of the two is taken because it benefits the poor more. In most years the silver figure, converted to money, is far below the gold figure. In a country where gold has climbed sharply, the gap can be enormous, and the two answers to the same question are not close."
+    },
+    {
+      "t": "table",
+      "caption": "The same money measured against two nisabs. Prices are illustrative only: gold at 6,000 EGP per gram of 21-karat, silver at 40 EGP per gram.",
+      "head": [
+        "Basis",
+        "Weight",
+        "Sum",
+        "Nisab in EGP"
+      ],
+      "rows": [
+        [
+          "Gold, 21 karat",
+          "85 g",
+          "85 × 6,000",
+          "510,000"
+        ],
+        [
+          "Silver",
+          "595 g",
+          "595 × 40",
+          "23,800"
+        ],
+        [
+          "Your savings",
+          "—",
+          "—",
+          "150,000"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Read the last row against the two above it. On the gold nisab, 150,000 EGP owes nothing. On the silver nisab it owes 3,750 EGP. The rate did not change, the money did not change, only the ruler did. Dar al-Ifta's fatwa 11653 names gold and does not mention silver; the IslamWeb fatwas report the lower-of-the-two position. That is a difference between published positions, not a slip in either."
+    },
+    {
+      "t": "h2",
+      "x": "The year is 354 days"
+    },
+    {
+      "t": "p",
+      "x": "The hawl is a lunar year: about 354 days. Set against the Gregorian year it loses eleven days, which means a Muslim who keeps a fixed Gregorian date pays eleven days late every year, and after three years is more than a month behind. The claim belongs to the poor from the day it falls due; delaying it without a reason is not a matter of preference."
+    },
+    {
+      "t": "p",
+      "x": "The practical fix takes one line. Write down the hijri date on which your savings first reached the nisab. If that was 1 Ramadan 1447, your year completes on 1 Ramadan 1448. If you prefer a Gregorian date, count 354 days forward rather than adding a year, and correct it each cycle."
+    },
+    {
+      "t": "callout",
+      "kind": "warn",
+      "title": "The Ramadan habit",
+      "x": "Many people pay in Ramadan every year and call that their zakat date. That is correct only if their own year happens to complete in Ramadan. Someone who began saving in Sha'ban owes in Sha'ban. Paying early in Ramadan is permitted; treating Ramadan as the date regardless of when the wealth reached the nisab is not the same thing."
+    },
+    {
+      "t": "h2",
+      "x": "A worked example you can check"
+    },
+    {
+      "t": "steps",
+      "items": [
+        "List every cash balance on the day your year completes: bank accounts, wallet apps, notes at home, and any deposit you can withdraw.",
+        "Read the price of one gram of 21-karat gold that day, and write the price beside the date you read it.",
+        "Multiply 85 by that price. The result is the gold nisab in your currency.",
+        "If you are using the silver basis, multiply 595 by the price of one gram of silver instead.",
+        "Compare your total with the nisab. Below it, nothing is due this year; recalculate when the total rises or the price falls.",
+        "Above it, and with a full lunar year passed, multiply the total by 0.025. That is the amount due."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Take 150,000 EGP held in a bank account and a wallet app, with silver at 40 EGP per gram. The silver nisab is 595 × 40 = 23,800 EGP, the total is above it, and the zakat is 150,000 × 0.025 = 3,750 EGP. Put the same numbers into the <a href='/en/zakat-calculator/'>zakat calculator</a> on this site, with the basis set to silver, and it returns 23,800, 150,000 and 3,750. Set the basis to gold with a gram at 6,000 EGP and it returns a nisab of 510,000 and a verdict of below the nisab, with nothing due."
+    },
+    {
+      "t": "p",
+      "x": "If the calculator and this paragraph ever disagree, the calculator is wrong. The example is written down here precisely so that a wrong figure has something to be checked against, and so that you can test the tool yourself before trusting it with a real sum."
+    },
+    {
+      "t": "h2",
+      "x": "Savings from a salary: two defensible methods"
+    },
+    {
+      "t": "p",
+      "x": "Salaried people ask this more than any other question, because income arrives in monthly pieces and each piece has its own birthday. IslamWeb fatwa 3922 sets out two routes. The first is exact: give every amount you save its own lunar year, starting on the day you came to own it, and pay zakat on each amount when its own year completes. Precise, and it needs a ledger."
+    },
+    {
+      "t": "p",
+      "x": "The second is easier and, in the fatwa's words, greater in reward: pay zakat on everything you hold of cash when the year completes on the first nisab you ever reached. If your savings first reached the nisab in Ramadan, then every Ramadan you look at the whole balance and pay 2.5% of it. Whatever you pay on money whose own year has not yet completed counts as zakat paid in advance, which is permitted."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ledger method: one year per deposit. Exact, needs discipline, suits large and varied savings.",
+        "Single-date method: one year for the first nisab, then the whole balance every year on that date. Easier, and it brings some zakat forward.",
+        "A salary spent in full owes nothing: zakat is on what remains, not on what passes through.",
+        "Money that never reaches the nisab, alone or with your other cash, owes nothing, and its year starts the day the total reaches the nisab."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Money that arrives after your date"
+    },
+    {
+      "t": "p",
+      "x": "IslamWeb fatwa 104394 separates two kinds of money acquired during the year. The first grows out of what you already had, such as trading profit: it is added to the capital and paid with it, because the year of the profit is the year of its source. No new year begins for it."
+    },
+    {
+      "t": "p",
+      "x": "The second arrives from outside, as salary, inheritance, a gift, or rent. Here you choose: add it to your capital and pay on it when the original year completes, or start a fresh year for it from the day you received it, even if that sum is below the nisab on its own, because it follows the original capital in reaching the nisab. If you had no nisab at all and the addition brings you to one, the year starts the day the total reaches the nisab."
+    },
+    {
+      "t": "p",
+      "x": "Say you hold 60,000 EGP with six months of its year gone, then inherit 40,000. Add the inheritance and you pay on 100,000 in six months. Start a new year for it and you pay on the 60,000 in six months and on the 40,000 a year after the inheritance. Both are permitted. Pick one and stay with it; switching methods each year to pay less is not following a school, it is following your convenience."
+    },
+    {
+      "t": "h2",
+      "x": "When the balance dips below the nisab"
+    },
+    {
+      "t": "p",
+      "x": "Here the schools genuinely differ, and IslamWeb fatwa 429106 sets it out. The Shafi'is and Hanbalis, on the relied-upon view in their schools, require the nisab to exist throughout the year: if it drops even slightly, the year is broken and nothing is due at its end. The Hanafis require it only at the two ends: if the wealth reaches the nisab at the start and at the end, zakat is due even if it fell in between, provided the wealth did not vanish entirely."
+    },
+    {
+      "t": "p",
+      "x": "The fatwa calls the Hanafi position the safer and the more clearing of responsibility. The reasoning is easy to see: a balance that dips for a month and returns would otherwise wipe out a claim that belongs to the poor, and the whole of it turns on the timing of a bank transfer. Paying on the Hanafi view gives nothing away that the majority view would have kept, since any excess counts as voluntary charity. What no school accepts is emptying the account just before the year completes, every year: that is looking for an exit, not for a ruling."
+    },
+    {
+      "t": "h2",
+      "x": "Foreign currency, and gold you already own"
+    },
+    {
+      "t": "p",
+      "x": "If part of your savings sits in dollars or euros, the calculation does not begin with the foreign currency. Convert every balance into the currency you are calculating in, at the rate on the day your year completes, from a bank rather than a street board. IslamWeb fatwa 94761 makes the principle clear: the nisab of currency, of whatever form, is measured by the value of the nisab in gold or silver. So the metal sets the threshold, and your own currency only restates your wealth."
+    },
+    {
+      "t": "p",
+      "x": "Gold you already own goes in by weight and purity, not by the price you paid. 100 grams of 21-karat gold contains 87.5 grams of pure gold, because 21 divided by 24 is 0.875. If you are measuring against the gold nisab, you can either convert your gold to pure grams and compare with 85, or value it at the day's price and compare with the money value of 85 grams. Both roads arrive at the same place when the arithmetic is done honestly."
+    },
+    {
+      "t": "p",
+      "x": "One trap: a jeweller's price includes making charges and shop margin, which can add a quarter to the metal's value. The nisab is measured on the metal. Use the price of one gram of the karat you hold, and if the shop will not separate the two, ask for the scrap price, which tracks the metal rather than the display case."
+    },
+    {
+      "t": "h2",
+      "x": "What one page in a notebook should hold"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The hijri date your savings first reached the nisab, and the Gregorian equivalent beside it.",
+        "Each balance on the day the year completes, with the account name, not a rounded total.",
+        "The gold or silver price you used, the karat, the date you read it, and where you read it.",
+        "Your debts, with the amount due now separated from instalments that fall due later.",
+        "The nisab you chose, the total, the 2.5%, and the date you paid and to whom.",
+        "The method you follow for salary savings, so that next year you repeat it instead of re-deciding."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That page is worth more than any article, this one included. It is the difference between a person who pays zakat and a person who thinks he probably pays zakat. It also settles arguments with yourself: whether you used the silver basis last year, whether that deposit was included, whether the payment went out before or after the year completed. Six lines, kept in one place, answer all of it."
+    },
+    {
+      "t": "h2",
+      "x": "Six errors that spoil the sum"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Valuing gold at the jeweller's retail price, including the making charge. The nisab is measured on the metal, and the craftsmanship is a fee, not wealth.",
+        "Counting the year in Gregorian days, which pushes the payment eleven days later every cycle.",
+        "Dropping zakat because the money sits in a bank rather than in your hand. A bank balance is the clearest form of ownership there is.",
+        "Valuing the total on the day you finally pay, after it was higher on the day the year completed. The day that matters is the day of completion.",
+        "Confusing zakat with sadaqah: charity is voluntary, any amount, any time, and it does not replace the fixed claim.",
+        "Deducting your debts without asking. The schools differ on this, and it is treated below rather than settled here."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Debts: the question this article will not answer"
+    },
+    {
+      "t": "p",
+      "x": "You hold 100,000 and owe 80,000 due now. Do you pay zakat on 100,000 or on 20,000? Dar al-Ifta al-Misriyyah fatwa 15928 surveys the four schools: the Shafi'is hold that a debt does not prevent zakat at all, since the owner holds a nisab he can dispose of; the Malikis prevent it in gold and silver but not in crops and livestock; the Hanbalis prevent it even when the debt is of a different kind; the Hanafis prevent it except in crops, and distinguish a debt owed to people from a purely devotional debt such as an expiation, which does not block zakat. The fatwa selects the Hanafi view."
+    },
+    {
+      "t": "p",
+      "x": "That is a real answer from a named authority, and it is not the only one. Because the schools divide, and because the practical result depends on whether your debt is due now or in instalments years away, this article does not compute a figure for you. The separate article on zakat and debt sets out the positions in their own words; your own case belongs with a scholar who can see your numbers. Where an estate is involved rather than a running debt, the order of claims is set out in <a href='/en/articles/islamic-inheritance-calculator-guide/'>the inheritance calculation</a>."
+    },
+    {
+      "t": "h2",
+      "x": "Where the money goes"
+    },
+    {
+      "t": "p",
+      "x": "The Quran names eight categories in Surat al-Tawbah: the poor, the needy, those employed to collect it, those whose hearts are to be reconciled, to free those in bondage, the debt-burdened, in the cause of God, and the traveller. The poor and the needy come first, and the point of the transfer is that it reaches them. Handing your zakat to an institution that banks it for a month and distributes it later satisfies a receipt, not necessarily the verse."
+    },
+    {
+      "t": "p",
+      "x": "One condition is often missed: you may not pay zakat to someone whose maintenance is already your duty, such as your father or your young child. Their need is met by your support, and zakat is a separate claim that belongs outside your household's obligations. Relatives who are poor but not dependent on you are another matter, and often the best place for it. Where an estate is involved, the order matters more: debts and then the bequest come out before the heirs divide anything, which is set out in the site's inheritance calculation. Zakat al-fitr is a different claim entirely, due on the person rather than on the wealth, and it is covered in zakat al-fitr. If you want to check the sums rather than read about them, the <a href='/en/tools/'>tools page</a> lists what the site can compute in your browser, and <a href='/en/prayer-times/'>the prayer times page</a> gives the hijri date your lunar year runs on."
+    },
+    {
+      "t": "p",
+      "x": "None of this replaces the arithmetic, and the arithmetic does not replace the ruling. Keep a single page with your date, your balances, the gold or silver price you used and its source, and the amount you paid. Ten minutes a year, and the next time someone asks what your zakat was, the answer is on the page instead of in your memory."
+    },
+    {
+      "t": "callout",
+      "kind": "tip",
+      "title": "A note on this page",
+      "x": "Quran Reels gathers this material, orders it and shows its sources. The ruling belongs to scholars: for your own case, with your debts and your dates, ask someone qualified. The figures in the example are illustrative arithmetic, not prices, and the calculator on this site is an estimating tool that works from what you type into it. It is not a fatwa."
+    }
+  ],
+  "faq": [
+    [
+      "What is the nisab for cash?",
+      "85 grams of 21-karat gold, or its value in your currency, as stated in Dar al-Ifta al-Misriyyah fatwa 11653. IslamWeb fatwas 94761 and 334966 report the position that the silver nisab of 595 grams is also used, taking whichever of the two is lower because it benefits the poor more."
+    ],
+    [
+      "How much is the zakat on money?",
+      "2.5%, one fortieth of the total once it reaches the nisab and a lunar year has passed. On 150,000 EGP the zakat is 3,750 EGP, as in the worked example on this page and in the calculator."
+    ],
+    [
+      "Is the year lunar or Gregorian?",
+      "Lunar, about 354 days. Using a Gregorian year delays the payment by roughly eleven days each cycle, which is why a fixed hijri date is easier to keep."
+    ],
+    [
+      "Do I pay zakat on my salary every month?",
+      "No. Zakat is on what remains, not on what arrives and is spent. IslamWeb fatwa 3922 gives two methods: a separate year for each amount saved, or one date set by the first nisab, with the whole balance paid on that date each year."
+    ],
+    [
+      "My balance fell below the nisab for a month. What now?",
+      "The Shafi'i and Hanbali view is that the year breaks and nothing is due; the Hanafi view, preferred in IslamWeb fatwa 429106, is that reaching the nisab at both ends is enough, provided the wealth did not disappear entirely."
+    ],
+    [
+      "I inherited money while already paying zakat. Does it start a new year?",
+      "You choose, per IslamWeb fatwa 104394: add it to your capital and pay when the original year completes, or start a fresh year from the day you received it, even if it is below the nisab alone, because it follows your capital."
+    ],
+    [
+      "Should I deduct debts before calculating?",
+      "The schools differ, and Dar al-Ifta fatwa 15928 selects the Hanafi view: a debt that swallows the wealth removes the obligation, and if wealth remains above the debt you pay on the remainder if it reaches the nisab. The Shafi'i view does not deduct at all, so this is worth asking about for your own case."
+    ],
+    [
+      "Which price do I use for gold?",
+      "The price on the day your lunar year completes, for the karat you are converting, read from a source you can name. Not the price you paid, and not the price on the day you get round to paying."
+    ]
+  ],
+  "cta": {
+    "text": "Run your own numbers",
+    "href": "/en/zakat-calculator/",
+    "label": "Open the calculator"
+  },
+  "related": [
+    "zakat-gold-savings-guide",
+    "islamic-inheritance-calculator-guide",
+    "quran-copyright-explained",
+    "witr-prayer-guide"
+  ],
+  "refs": [
+    "Dar al-Ifta al-Misriyyah. (2007, August 19). The amount of the zakat nisab (Fatwa No. 11653). <a href=\"https://www.dar-alifta.org/ar/Fatwa/Details/11653/\" target=\"_blank\" rel=\"noopener\">https://www.dar-alifta.org/ar/Fatwa/Details/11653/</a>",
+    "IslamWeb. (2016, September 19). The nisab to be considered for paper currency (Fatwa No. 334966). <a href=\"https://www.islamweb.net/ar/fatwa/334966/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/334966/</a>",
+    "IslamWeb. (2020, September 30). The nisab of money is measured by the nisab of gold or silver (Fatwa No. 429106). <a href=\"https://www.islamweb.net/ar/fatwa/429106/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/429106/</a>",
+    "IslamWeb. (2007, April 16). Measuring the nisab of currencies of every form (Fatwa No. 94761). <a href=\"https://www.islamweb.net/ar/fatwa/94761/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/94761/</a>",
+    "IslamWeb. (2008, February 6). Zakat on wealth acquired during the year (Fatwa No. 104394). <a href=\"https://www.islamweb.net/ar/fatwa/104394/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/104394/</a>",
+    "IslamWeb. (2001, July 18). Zakat is due on salary saved until a lunar year passes (Fatwa No. 3922). <a href=\"https://www.islamweb.net/ar/fatwa/3922/\" target=\"_blank\" rel=\"noopener\">https://www.islamweb.net/ar/fatwa/3922/</a>",
+    "Dar al-Ifta al-Misriyyah. (1955, September 8). The schools on deducting debt when calculating zakat (Fatwa No. 15928). <a href=\"https://www.dar-alifta.org/ar/fatwa/details/15928/\" target=\"_blank\" rel=\"noopener\">https://www.dar-alifta.org/ar/fatwa/details/15928/</a>"
+  ]
+}
