@@ -38,7 +38,11 @@ function dayIndex(day) { const d = Date.parse(day + "T00:00:00Z"); return Math.f
  * (نسخة مكررة تلات مرات). الساعة بتخلّيه ثابت ومتكررش: نفس السلوت = نفس الوصفة. */
 function slotIndex(item, day) {
   const h = Number(String((item && item.slot) || "").slice(11, 13));
-  return dayIndex(day) * 24 + (Number.isFinite(h) ? h : 0);
+  /* موقع السلوت داخل اليوم (٠ · ١ · ٢) مش الساعة نفسها: الساعة بتتقدّم ٨ كل
+   * سلوت، و٨ مع عدد سور ٢٠ بتعمل دورة من ٥ سور بس. الخطوة ١ بتلف على السور
+   * كلها: ٦ سلوتات = ٦ سور مختلفة. */
+  const pos = Number.isFinite(h) ? Math.round(h / 8) % 3 : 0;
+  return dayIndex(day) * 3 + pos;
 }
 
 async function processOne(item, day, deps) {
