@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 /* Isolated DOM/network tests: no production calls and no publication. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

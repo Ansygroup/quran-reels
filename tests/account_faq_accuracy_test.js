@@ -6,19 +6,18 @@ const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)
 const ld=scripts.find(x=>x['@type']==='FAQPage');assert(ld);const visible=new Map(pairs);
 for(const q of ld.mainEntity){assert(visible.has(q.name),`structured FAQ is absent from displayed FAQ: ${q.name}`);assert.equal(q.acceptedAnswer.text,visible.get(q.name),`FAQ text differs for ${q.name}`)}
 const get=q=>{assert(visible.has(q),q);return visible.get(q)};
-assert.match(get('هل أحتاج تسجيل حساب أو تثبيت برنامج؟'),/جدولة.*غير متاحة/);
-assert.match(get('على أي منصات أنشر الفيديو؟'),/تيليجرام وواتساب غير متاح/);
+assert.match(get('هل أحتاج تسجيل حساب أو تثبيت برنامج؟'),/مفيش ربط قنوات ولا نشر من داخل الموقع/);
+assert.match(get('على أي منصات أنشر الفيديو؟'),/الجدولة تتظبط من داخل المنصة/);
 /* المواعيد مش رقم ثابت: بتتحسب من per_day وstart_hour وtz — نقراها من نفس مصدر الحقيقة */
 const sched=fs.readFileSync('src/autopilot/schedule.mjs','utf8');
 for(const k of ['per_day','start_hour','tz','slotHours'])assert(sched.includes(k),`schedule source must define ${k}`);
+/* المنتج بقى أداة متصفح فقط: أي إجابة تعد الزائر بنشر تلقائي أو ربط قنوات بتبقى وعدًا مش موجود */
 const auto=get('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟');
-assert.match(auto,/بتوقيتك/, 'answer must say slots follow the user timezone');
-assert.match(auto,/عدد الفيديوهات في اليوم/,'answer must say slots come from per_day');
-assert.match(auto,/وقت البداية/,'answer must say slots come from start_hour');
-assert.match(auto,/كل ١٥ دقيقة/,'answer must say the check runs every quarter hour');
-assert.match(get('هل يمكن للموقع أن ينشر فيديوهاتي تلقائيًا؟'),/النشر غير مضمون/);
-assert.match(get('كيف أربط قناتي بيوتيوب أو المنصات؟'),/قد يؤدي الربط إلى تفعيل الأتمتة/);
-assert.match(get('هل ربط حساباتي آمن؟'),/لا ينبغي افتراض نجاح حذفها/);
+assert.match(auto,/مفيش ربط قنوات ومفيش نشر تلقائي/,'answer must say there is no auto publishing');
+assert.match(auto,/ترفعه وتجدوله بنفسك/,'answer must say the user uploads and schedules');
+assert.match(get('كيف أربط قناتي بيوتيوب أو المنصات؟'),/مفيش ربط قنوات/,'linking answer must deny channel linking');
+assert.match(get('هل ربط حساباتي آمن؟'),/مفيش ربط حسابات/,'account answer must deny account linking');
+for (const [q,a] of pairs) assert.doesNotMatch(a,/لوحة الحساب|بيرفع الفيديوهات|النشر من داخل الموقع يعتمد|وقت البداية اللي تختارهم/,`FAQ promises a removed feature: ${q}`);
 for(const q of ['هل بياناتي محفوظة عندكم؟','هل ربط حساباتي آمن؟'])assert.doesNotMatch(get(q),/الخادم فقط|ولا تظهر في أي استجابة|تُحذف فورًا|تُحذف بضغطة/);
 const ver=(html.match(/js\/data\.js\?v=(\d+)/)||[])[1];assert(ver&&sw.includes(`/js/data.js?v=${ver}`),'service worker must cache the same data version');
-console.log('ALL OK: displayed and structured FAQ agree on account, scheduling, connection and direct messaging limitations');
+console.log('ALL OK: displayed and structured FAQ agree that the tool is browser-only: no account, no channel linking, no auto publishing');

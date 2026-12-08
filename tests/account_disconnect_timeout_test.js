@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 /* Destructive request timeout behavior; DOM and all auth/network are mocked. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');

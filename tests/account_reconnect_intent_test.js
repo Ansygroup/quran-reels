@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 'use strict';
 /* UI intent warning: all auth and provider traffic are fake. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');

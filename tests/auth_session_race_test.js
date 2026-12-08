@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/auth.js');
 /* Local auth implementation with synthetic sessions/network; no real provider. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
 const src=fs.readFileSync('public/js/auth.js','utf8');
