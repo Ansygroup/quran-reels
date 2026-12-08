@@ -26,6 +26,113 @@ const CLUSTERS = [
 ];
 const clusterOf = slug => CLUSTERS.find(c => c.slugs.includes(slug)) || null;
 
+/* أزواج العربي/الإنجليزي: النسخة الإنجليزية من مقال عربي (أو العكس).
+   كانت معلومة في بيانات الصفحة نفسها، فلما انبنى المقال من جديد ضاع بلوك الـhreflang.
+   هنا في المولّد: إعادة الرندر ما بتمسحوش، وأي مقال جديد له توأم يتضاف في سطر واحد. */
+const TWINS = {
+  "islamic-inheritance-steps-ar": "islamic-inheritance-calculator-guide",
+  "khatma-plan-30-days-ar": "quran-khatma-30-days",
+  "prayer-times-by-location-ar": "prayer-times-calculation-guide",
+  "qibla-from-my-location-ar": "qibla-compass-accuracy",
+  "zakat-egp-calculator": "zakat-gold-savings-guide",
+};
+/* الاتجاه التاني: صفحة إنجليزية بتلاقي توأمها العربي من نفس الجدول */
+const TWINS_REV = Object.fromEntries(Object.entries(TWINS).map(([ar, en]) => [en, ar]));
+const twinOf = (a) => a.twin || TWINS[a.slug] || TWINS_REV[a.slug] || null;
+
+/* بعض المقالات القديمة بتكتب «ذات صلة» ككائنات {href,title} مش سلاج. نوحّدها هنا. */
+const relSlugOf = (r) => {
+  if (!r) return "";
+  if (typeof r === "string") return r.replace(/^\/articles\//, "").replace(/^\/en\/articles\//, "").replace(/\/$/, "");
+  return relSlugOf(r.slug || r.href || "");
+};
+
+
+/* hreflang للصفحة نفسها + توأمها + x-default على العربية. */
+function hreflangTags(a, loc) {
+  const tw = twinOf(a);
+  if (!tw) return "";
+  const lang = a.lang === "en" ? "en" : "ar";
+  const arUrl = lang === "ar" ? loc : ORIGIN + "/articles/" + tw + "/";
+  const enUrl = lang === "en" ? loc : ORIGIN + "/en/articles/" + tw + "/";
+  return '<link rel="alternate" hreflang="ar" href="' + arUrl + '">\n' +
+    '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n' +
+    '<link rel="alternate" hreflang="x-default" href="' + arUrl + '">\n';
+}
+
+/* شبكة «مقالات ذات صلة» من الداتا: نبدأ باختيار الكاتب، ثم نكمل بعدل —
+   المقال اللي عنده أقل روابط داخلة بياخد الأولوية، وبنفضّل نفس الموضوع/العنقود.
+   النتيجة: كل مقال بيربط ٣-٤، وكل مقال بيوصله ٣ على الأقل. */
+function buildRelatedGraph(all) {
+  const graph = new Map();
+  for (const lang of ["ar", "en"]) {
+    const items = all.filter((x) => (x.lang === "en" ? "en" : "ar") === lang);
+    const byslug = new Map(items.map((x) => [x.slug, x]));
+    const inbound = new Map(items.map((x) => [x.slug, 0]));
+    const score = (a, x) => {
+      let v = inbound.get(x.slug) || 0;
+      if (a.kicker && x.kicker && a.kicker === x.kicker) v -= 1000;
+      const ca = clusterOf(a.slug), cx = clusterOf(x.slug);
+      if (ca && cx && ca.key === cx.key) v -= 500;
+      return v;
+    };
+    for (const a of items) {
+      const picks = (a.related || []).map((r) => relSlugOf(r)).filter((sl) => byslug.has(sl) && sl !== a.slug);
+      graph.set(a.slug, [...new Set(picks)].slice(0, 4));
+    }
+    const recount = () => {
+      for (const k of inbound.keys()) inbound.set(k, 0);
+      for (const a of items) for (const sl of graph.get(a.slug)) inbound.set(sl, (inbound.get(sl) || 0) + 1);
+    };
+    recount();
+    /* ١) كل مقال يربط ٣ على الأقل، بأقل المقالات واردًا أولًا */
+    for (const a of items) {
+      let guard = 0;
+      while (graph.get(a.slug).length < 3 && guard++ < 40) {
+        const pool = items.filter((x) => x.slug !== a.slug && !graph.get(a.slug).includes(x.slug));
+        if (!pool.length) break;
+        pool.sort((p, q) => score(a, p) - score(a, q) || (p.slug < q.slug ? -1 : 1));
+        const pick = pool[0];
+        graph.get(a.slug).push(pick.slug);
+        inbound.set(pick.slug, (inbound.get(pick.slug) || 0) + 1);
+      }
+    }
+    /* ٢) إصلاح الوارد: أي مقال بيوصله أقل من ٣ نُدخله في قائمة غيره،
+       وإذا كانت القائمة كاملة نستبدل وصلة عندها وارد زائد. */
+    let guard = 0;
+    while (guard++ < items.length * 10) {
+      const needy = items.filter((x) => (inbound.get(x.slug) || 0) < 3);
+      if (!needy.length) break;
+      const target = needy.sort((p, q) => (inbound.get(p.slug) || 0) - (inbound.get(q.slug) || 0) || (p.slug < q.slug ? -1 : 1))[0];
+      const hosts = items.filter((h) => h.slug !== target.slug && !graph.get(h.slug).includes(target.slug));
+      if (!hosts.length) break;
+      hosts.sort((p, q) => score(target, p) - score(target, q) || (p.slug < q.slug ? -1 : 1));
+      let placed = false;
+      for (const h of hosts) {
+        const list = graph.get(h.slug);
+        if (list.length < 4) {
+          list.push(target.slug);
+          inbound.set(target.slug, (inbound.get(target.slug) || 0) + 1);
+          placed = true;
+          break;
+        }
+        let worst = -1, worstN = 3;
+        list.forEach((sl, i) => { const n = inbound.get(sl) || 0; if (n > worstN) { worstN = n; worst = i; } });
+        if (worst >= 0) {
+          inbound.set(list[worst], (inbound.get(list[worst]) || 0) - 1);
+          list[worst] = target.slug;
+          inbound.set(target.slug, (inbound.get(target.slug) || 0) + 1);
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) break;
+    }
+  }
+  return graph;
+}
+
+
 const ICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23050f0c'/%3E%3Cpath%20d='M44%2014a20%2020%200%201%200%206%2026A16%2016%200%201%201%2044%2014z'%20fill='%23e6c46a'/%3E%3Ccircle%20cx='46'%20cy='22'%20r='3'%20fill='%23e6c46a'/%3E%3C/svg%3E";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -135,7 +242,7 @@ function ldJson(a, loc, img, readMin, wc) {
   return parts.map((p) => '<script type="application/ld+json">' + p.replace(/</g, "\\u003c") + "</script>").join("\n");
 }
 
-function page(a, all) {
+function page(a, all, relArg) {
   const lang = a.lang === "en" ? "en" : "ar";
   const t = L[lang];
   const base = lang === "en" ? "/en/articles/" : "/articles/";
@@ -162,13 +269,17 @@ function page(a, all) {
     ? '<div class="ed-cta"><p>' + a.cta.text + '</p><a class="btn btn-em" href="' + a.cta.href + '">' + a.cta.label + "</a></div>"
     : "";
   const cluster = clusterOf(a.slug);
-  /* ذات صلة: وصلات الكاتب الأول، وبعدها نكمل من نفس العنقود لحد ٣ */
+  /* ذات صلة: الشبكة المحسوبة من الداتا (٣-٤ لكل مقال، موزّعة بعدل) */
+  const relSlugs = (relArg && relArg.get && relArg.get(a.slug)) || [];
   const relList = [];
   const pushRel = (x) => { if (x && x.slug !== a.slug && !relList.some(r => r.slug === x.slug)) relList.push(x); };
-  (a.related || []).map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
-  if (cluster) cluster.slugs.map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
-  all.filter((x) => x.lang === lang && x.slug !== a.slug).forEach(pushRel);
-  const rel = relList.slice(0, 3);
+  relSlugs.map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
+  if (relList.length < 3) {
+    (a.related || []).map((r) => all.find((x) => x.slug === relSlugOf(r) && x.lang === lang)).forEach(pushRel);
+    if (cluster) cluster.slugs.map((s) => all.find((x) => x.slug === s && x.lang === lang)).forEach(pushRel);
+    all.filter((x) => x.lang === lang && x.slug !== a.slug).forEach(pushRel);
+  }
+  const rel = relList.slice(0, 4);
   const hubHtml = cluster && cluster.hub
     ? '<p class="ed-hub-link" style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">' + (lang === "en" ? "This article is part of the path: " : "هذا المقال جزء من مسار: ") + '<a href="' + cluster.hub.href + '" style="color:var(--gold-3);font-weight:700">' + esc(cluster.hub.name) + "</a></p>"
     : "";
@@ -197,7 +308,7 @@ function page(a, all) {
     '<meta name="keywords" content="' + esc(a.kw || "") + '">\n' +
     '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
     '<link rel="canonical" href="' + loc + '">\n' +
-    (a.twin ? '<link rel="alternate" hreflang="ar" href="' + ORIGIN + "/articles/" + a.twin + '/">\n<link rel="alternate" hreflang="en" href="' + ORIGIN + "/en/articles/" + a.twin + '/">\n' : "") +
+    hreflangTags(a, loc) +
     '<meta name="google-site-verification" content="' + VERIF + '">\n' +
     '<meta property="og:type" content="article">\n' +
     '<meta property="og:site_name" content="' + t.site + '">\n' +
@@ -251,6 +362,7 @@ function imgDims(file) {
 
 function main() {
   const all = loadAll();
+  const graph = buildRelatedGraph(all);
   const only = process.argv[2];
   let n = 0;
   for (const a of all) {
@@ -258,7 +370,7 @@ function main() {
     const lang = a.lang === "en" ? "en" : "ar";
     const dir = path.join(PUBLIC, lang === "en" ? "en/articles" : "articles", a.slug);
     fs.mkdirSync(dir, { recursive: true });
-    const html = page(a, all);
+    const html = page(a, all, graph);
     fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
     const wc = words([a.dek, renderBlocks(a.blocks).html].join(" "));
     console.log("✓ " + (lang === "en" ? "/en/articles/" : "/articles/") + a.slug + "/  (" + wc + " كلمة)");
@@ -278,4 +390,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { page, loadAll };
+module.exports = { page, loadAll, buildRelatedGraph, TWINS };
