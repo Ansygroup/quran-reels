@@ -12,6 +12,7 @@ import { dueSlot, nextSlot, missedSlots, localDayKey, shiftDay } from "./schedul
 import { reserveUpload, releaseUpload, readUsage, readMinuteUsage, projectOf, quotaDayKey, DAILY_UPLOAD_CAP, MINUTE_UPLOAD_CAP, MAX_ACCOUNTS_PER_PROJECT } from "./quota.mjs";
 import { seal, open, b64urlEncode, b64urlDecode } from "./tokens.mjs";
 import { requireUser } from "./firebase-auth.mjs";
+import { autoEnableOnLink, markLinked } from "./firstlink.mjs";
 
 /* خطاف للاختبار المحلي فقط (tests/oauth_harness): الإنتاج مبيندهوش أبدًا،
    فمفيش أي طريقة من الشبكة تتحكم في التحقق من المستخدم. */
@@ -122,12 +123,13 @@ async function oauthCallback(request, env, url) {
       last_error: null,
     });
     await S.notify(env.KV, payload.uid, { kind: "connected", text: `تم ربط قناة يوتيوب: ${channel.title}` });
-    /* الربط بيفعّل الأتمتة لوحده — المستخدم طالب إنها تشتغل من غير خطوة زيادة.
+    /* أول ربط بس هو اللي بيفعّل الأتمتة (المستخدم طلب «اربط قناتك وينزل لوحده»).
+     * إعادة الربط أو تجديد توكن جوجل ممنوع يفعّل أي حاجة: اللي وقف يفضل واقف.
      * الخصوصية مش بتتغيّر هنا: القالب بيفضل على "خاص" لحد ما هو يغيّرها بنفسه. */
     const enabledUsers = await S.listEnabledUsers(env.KV);
-    if (!enabledUsers.includes(payload.uid) && enabledUsers.length >= MAX_ACCOUNTS_PER_PROJECT) {
-      return back("connected_cap");
-    }
+    const verdict = await autoEnableOnLink({ kv: env.KV, uid: payload.uid, enabledUsers, cap: MAX_ACCOUNTS_PER_PROJECT });
+    if (verdict.reason === "cap") return back("connected_cap");
+    if (verdict.reason !== "first") return back("relinked");
     const settings = await S.forceSettings(env.KV, payload.uid, { enabled: true });
     await writeLegacy(env.KV, payload.uid, {
       enabled: true,
@@ -135,6 +137,7 @@ async function oauthCallback(request, env, url) {
       start_hour: settings.start_hour,
       tz: settings.tz,
     });
+    await markLinked({ kv: env.KV, uid: payload.uid });
     return back("connected");
   } catch (e) {
     await S.notify(env.KV, payload.uid, { kind: "connect_failed", text: `فشل ربط القناة: ${String(e.message || e).slice(0, 160)}` });

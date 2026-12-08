@@ -62,6 +62,17 @@ const T = {
   reciterLabel: "القارئ",
   reauth: "جوجل لغى تصريح القناة، والنشر واقف. اضغط «اربط قناة يوتيوب» من جديد عشان يرجع.",
   connectedOn: "القناة اتربطت والأتمتة اتفعّلت — أول فيديو هيتنشر",
+  relinkedOn: "القناة اتربطت من جديد. الأتمتة زي ما هي — شغالة.",
+  relinkedOff: "القناة اتربطت من جديد. الأتمتة لسه واقفة — شغّلها لما تكون جاهز.",
+  termsTitle: "قبل ما تربط — الشروط",
+  termsChannel: "القناة",
+  termsChannelValue: "اللي هتختارها في الخطوة الجاية عند جوجل",
+  termsSchedule: "النشر",
+  termsPrivacy: "الخصوصية",
+  termsFirst: "أول تشغيل",
+  termsGo: "تمام، اربط القناة",
+  termsCancel: "إلغاء",
+  everyHours: "كل ٨ ساعات",
   connectedCap: "القناة اتربطت، بس مش قدرنا نفعّل الأتمتة: وصلنا سقف الحسابات على مشروع الرفع. كلّمنا على support@chatora.us.ci.",
   lastError: "آخر محاولة فشلت:",
   contentLabel: "نوع المحتوى",
@@ -176,10 +187,12 @@ function nextSlotAt(settings) {
 }
 
 let justConnected = false;
+let justRelinked = false;
 function statusBanner(mount) {
   const q = new URLSearchParams(location.search).get("youtube");
   if (!q) return "";
   if (q === "connected") justConnected = true;
+  if (q === "relinked") justRelinked = true;
   const msg = {
     connected: "تم ربط القناة والأتمتة اتفعّلت ✓",
     connected_cap: "القناة اتربطت، بس الأتمتة محتاجة مساحة على مشروع الرفع — كلّمنا على support@chatora.us.ci.",
@@ -229,6 +242,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       ${health && health.ok === false ? `<p class="qr-alert" role="alert" data-health-alert>${esc(T.healthBroken)}</p>` : ""}
       ${gen.needs_reauth ? `<p class="qr-alert" role="alert" data-reauth>${esc(T.reauth)}</p>` : ""}
       ${justConnected ? `<p class="qr-note" data-just-connected>${esc(`${T.connectedOn}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
+      ${justRelinked ? `<p class="qr-note" data-relinked>${esc(settings.enabled ? T.relinkedOn : T.relinkedOff)}</p>` : ""}
       <p class="count-badge">${connected ? esc(T.connected) + " · " + esc(connection.channel_title || connection.channel_id) : esc(T.notConnected)}</p>
       ${connected ? `
         <div class="lp-cta" style="margin:12px 0">
@@ -292,16 +306,46 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       <ul>${(notifications || []).map(n => `<li>${esc(n.text)}${n.url ? ` · <a class="qr-link" href="${esc(n.url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}</li>`).join("") || `<li>${esc(T.none)}</li>`}</ul>
     `;
     justConnected = false;
+    justRelinked = false;
     wire(mount, { state });
   };
 
   const wire = (root, ctx = {}) => {
     const body = root.querySelector("[data-body]");
-    body.querySelector('[data-act="connect"]')?.addEventListener("click", async () => {
+    const goConnect = async () => {
       try {
         const { url } = await call("/oauth/start?json=1", { method: "POST", token: await getToken() });
         location.href = url;
       } catch (e) { alert(e.message); }
+    };
+    /* الشروط قبل ما جوجل تفتح: شاشة واحدة — القناة، الجدول، الخصوصية، أول تشغيل.
+     * اسم القناة نفسه مش معروف غير بعد ما جوجل ترجّعه، فالسطر بيقولها صريح بدل
+     * ما نخترع اسم. */
+    body.querySelector('[data-act="connect"]')?.addEventListener("click", () => {
+      if (body.querySelector("[data-connect-terms]")) return;
+      const st = (ctx.state && ctx.state.settings) || {};
+      const gen = (ctx.state && ctx.state.generator) || {};
+      const s = { ...st, ...gen };
+      const privOpts = (gen.options && gen.options.privacy) || [];
+      const priv = privOpts.find((o) => o.id === (gen.privacy || "private"));
+      const next = nextSlotAt(s);
+      const card = document.createElement("div");
+      card.className = "count-badge";
+      card.setAttribute("data-connect-terms", "");
+      card.innerHTML = `
+        <b>${esc(T.termsTitle)}</b>
+        <ul>
+          <li>${esc(T.termsChannel)}: ${esc(T.termsChannelValue)}</li>
+          <li>${esc(T.termsSchedule)}: ${esc(`${s.per_day || 3} ${T.perDay} · ${T.everyHours} · ${T.startHour} ${String(s.start_hour ?? 8).padStart(2, "0")}:00`)}</li>
+          <li>${esc(T.termsPrivacy)}: ${esc((priv && priv.name) || "خاص")}</li>
+          <li>${esc(T.termsFirst)}: <b>${esc(next ? whenLocal(next.toISOString(), s.tz) : "—")}</b></li>
+        </ul>
+        <button class="btn btn-em" data-act="connect-go">${esc(T.termsGo)}</button>
+        <button class="btn btn-em" data-act="connect-cancel">${esc(T.termsCancel)}</button>`;
+      card.querySelector('[data-act="connect-go"]').addEventListener("click", goConnect);
+      card.querySelector('[data-act="connect-cancel"]').addEventListener("click", () => card.remove());
+      const host = body.querySelector('[data-act="connect"]');
+      host.parentNode.insertBefore(card, host.nextSibling);
     });
     body.querySelector('[data-act="toggle"]')?.addEventListener("click", async () => {
       const next = !ctx.state.settings.enabled;
