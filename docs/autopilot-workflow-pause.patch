@@ -1,0 +1,21 @@
+commit 4df9ef2882a846b1fa89092fb8875987b7ee4c9e
+Author: Instinct Agent <agent@instinct.com>
+Date:   Tue Dec 8 10:41:47 2026 +0200
+
+    autopilot workflow: pause the schedule until a channel is linked; add ISSUE.md
+
+diff --git a/.github/workflows/autopilot.yml b/.github/workflows/autopilot.yml
+index 35291bbde..f86c555fa 100644
+--- a/.github/workflows/autopilot.yml
++++ b/.github/workflows/autopilot.yml
+@@ -1,7 +1,8 @@
+ name: autopilot
+ on:
+-  schedule:
+-    - cron: "20 * * * *"
++  # Schedule paused 2026-12-08: no YouTube channel is linked and autopilot is off, so every
++  # run reported "0 due". Restore `schedule` (cron "20 * * * *") once a channel is linked and
++  # autopilot is enabled from /account. See ISSUE.md.
+   workflow_dispatch: {}
+ concurrency:
+   group: autopilot
