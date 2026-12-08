@@ -192,19 +192,31 @@ async function contentSyncRoute(request, url, env) {
   return json(out.ok ? 200 : 503, out);
 }
 
+/* كل رفض في /proxy بيتسجل: لو العلم رجع تاني نعرف مين بيحاول بإيه. */
+function logProxyReject(reason, target, request) {
+  try {
+    console.log(JSON.stringify({
+      event: "proxy_reject", reason,
+      host: target && target.hostname ? String(target.hostname).slice(0, 120) : "",
+      path: target && target.pathname ? String(target.pathname).slice(0, 200) : "",
+      ip: (request && request.headers.get("cf-connecting-ip")) || "",
+    }));
+  } catch { /* اللوج مايكسرش الطلب */ }
+}
+
 async function proxy(request, url) {
   if (request.method !== "GET" && request.method !== "HEAD") return text(405, "method not allowed", { allow: "GET, HEAD" });
   const target = url.searchParams.get("u") || url.searchParams.get("url") || "";
-  if (!target) return text(400, "missing url");
+  if (!target) { logProxyReject("missing_url", null, request); return text(400, "missing url"); }
   let tp;
-  try { tp = new URL(target); } catch { return text(400, "bad url"); }
-  if (!okTarget(tp, PROXY_ITEMS)) return text(403, "target not allowed");
+  try { tp = new URL(target); } catch { logProxyReject("bad_url", null, request); return text(400, "bad url"); }
+  if (!okTarget(tp, PROXY_ITEMS)) { logProxyReject("target", tp, request); return text(403, "target not allowed"); }
   const range = request.headers.get("range");
   let cur = tp.toString(), r = null;
   for (let hop = 0; hop < 4; hop++) {
     let u;
     try { u = new URL(cur); } catch { return text(502, "upstream error: bad redirect"); }
-    if (!okTarget(u, PROXY_ITEMS)) return text(502, "upstream error: redirect not allowed");
+    if (!okTarget(u, PROXY_ITEMS)) { logProxyReject("redirect", u, request); return text(502, "upstream error: redirect not allowed"); }
     const h = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) QuranReels/1.0", Accept: "*/*" };
     /* Range must survive every redirect hop: archive.org/download answers 302 to a
        node host, and dropping Range there turns a 1 KB probe into the whole file. */
@@ -218,7 +230,7 @@ async function proxy(request, url) {
   if (!r || (!r.ok && r.status !== 206)) return text(502, "upstream error: status " + (r ? r.status : "none"));
   let type = r.headers.get("content-type") || "application/octet-stream";
   /* نوع مش مسموح = ملف تنزيل (zip/exe/torrent…) → 415 قبل أي بايت */
-  if (!typeAllowed(type)) return text(415, "content type not allowed");
+  if (!typeAllowed(type, tp.pathname)) { logProxyReject("type:" + String(type).slice(0, 60), tp, request); return text(415, "content type not allowed"); }
   if (type.startsWith("text/html") && !type.includes("charset")) type += "; charset=utf-8";
   const len = parseInt(r.headers.get("content-length") || "0", 10);
   if (len > maxBytesFor(type)) return text(413, "response too large");

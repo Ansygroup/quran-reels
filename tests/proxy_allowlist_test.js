@@ -29,10 +29,15 @@ const ROOT = path.join(__dirname, "..");
   chk("بروتوكول غير http مرفوض", !P.okTarget(U("ftp://archive.org/download/x/1.mp3"), items));
 
   chk("audio/mpeg مسموح", P.typeAllowed("audio/mpeg"));
-  chk("application/json مسموح", P.typeAllowed("application/json"));
+  /* /proxy بقى صوت بس: أي نوع تاني بيترفض 415 قبل أي بايت. */
+  chk("application/json مرفوض", !P.typeAllowed("application/json"));
   chk("application/zip مرفوض", !P.typeAllowed("application/zip"));
   chk("application/x-msdownload مرفوض", !P.typeAllowed("application/x-msdownload"));
-  chk("application/octet-stream مرفوض", !P.typeAllowed("application/octet-stream"));
+  chk("octet-stream على مسار mp3 مسموح", P.typeAllowed("application/octet-stream", "/download/x/001.mp3"));
+  chk("octet-stream على مسار غير صوت مرفوض", !P.typeAllowed("application/octet-stream", "/download/x/001.zip"));
+  chk(".. في المسار مرفوض", !P.okTarget(U(`https://archive.org/download/${one}/../001.mp3`), items));
+  chk("ترميز % في المسار مرفوض", !P.okTarget(U(`https://archive.org/download/${one}/%2e%2e/001.mp3`), items));
+  chk("امتداد غير صوتي على نفس الـitem مرفوض", !P.okTarget(U(`https://archive.org/download/${one}/x.zip`), items));
   chk("سقف الصوت 400MB", P.maxBytesFor("audio/mp4") === 400 * 1024 * 1024);
   chk("سقف غير الصوت 5MB", P.maxBytesFor("application/json") === 5 * 1024 * 1024);
   chk("الصوت inline باسم الملف", P.dispositionFor("audio/mpeg", "/download/x/001.m4a") === 'inline; filename="001.m4a"');
