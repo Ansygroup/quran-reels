@@ -136,6 +136,7 @@ function ensureStyles() {
     ".qr-link{color:inherit;text-decoration:none;border-bottom:1px solid rgba(31,81,48,.35)}",
     ".qr-link:hover,.qr-link:focus-visible{border-bottom-color:currentColor}",
     ".qr-hint{font-size:13px;opacity:.8;line-height:1.8;margin:6px 0 12px}",
+    ".qr-note{display:block;background:rgba(230,196,106,.12);border:1px solid rgba(230,196,106,.45);color:inherit;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.9}",
     ".qr-alert{display:block;background:#fdecec;border:1px solid #e0b0b0;color:#8a1c1c;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:600;line-height:1.6}",
   ].join("");
   document.head.appendChild(st);
@@ -224,7 +225,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
           <button class="btn btn-em" data-act="purge">${esc(T.purge)}</button>
         </div>
         <p class="qr-hint" data-hint>${esc(T.disconnectHint)}</p>
-        ${settings.enabled ? `<p class="count-badge" data-armed>${esc((library.unused || 0) > 0
+        ${settings.enabled ? `<p class="qr-note" data-armed>${esc((library.unused || 0) > 0
           ? `${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt(settings) ? nextSlotAt(settings).toISOString() : ""), settings.tz)}`
           : T.armedNoLib)}</p>` : ""}
         <label>${esc(T.perDay)}
@@ -240,7 +241,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
         </label>
         <button class="btn btn-em" data-act="save">${esc(T.save)}</button>
         <ul>
-          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal(next_slot && next_slot.at, settings.tz))}</b></li>
+          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal((next_slot && next_slot.at) || (settings.enabled && (library.unused || 0) > 0 && nextSlotAt(settings) ? nextSlotAt(settings).toISOString() : ""), settings.tz))}</b></li>
           <li>${esc(T.quota)}: <b>${esc(ltr(`${quota.used} / ${quota.cap}`))}</b></li>
           <li>${esc(T.library)}: <b>${esc(library.unused)} ${esc(T.unused)}</b> (${esc(library.total)})</li>
         </ul>
@@ -251,7 +252,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       ` : `<div class="lp-cta" style="margin:12px 0">
              <button class="btn btn-em" data-act="connect">${esc(T.connect)}</button>
            </div>`}
-      ${(library.unused || 0) === 0 ? `<p class="qr-alert" data-empty-lib role="status">${esc(T.emptyLib)}</p>` : ""}
+      ${(library.unused || 0) === 0 ? `<p class="qr-note" data-empty-lib role="status">${esc(T.emptyLib)}</p>` : ""}
       <h3>${esc(T.upload)}</h3>
       <p>${esc(T.uploadHint)}</p>
       <form data-upload>

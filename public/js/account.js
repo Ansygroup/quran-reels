@@ -122,9 +122,10 @@
         client_id: c.googleClientId,
         callback: onCredential,
         ux_mode: (forced || webview || mobile) ? "redirect" : "popup",
+        locale: "ar",
         use_fedcm_for_prompt: true,
       });
-      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", width: 280, locale: "ar" });
+      window.google.accounts.id.renderButton($("g-btn"), { theme: "filled_black", size: "large", text: "signin_with", shape: "pill", width: 280 });
     } catch (e) {
       say("تعذّر تحميل تسجيل الدخول بجوجل الآن. جرّب تاني بعد شوية.", true);
     }
