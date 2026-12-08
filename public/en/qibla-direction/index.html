@@ -68,12 +68,7 @@
 {"@context":"https://schema.org","@type":"WebPage","name":"Qibla Direction & Distance — Compass from Anywhere | Quran Reels","url":"https://quranreels.chatora.us.ci/en/qibla-direction/","inLanguage":"en","description":"Find the exact Qibla direction from your coordinates or city: bearing in degrees, distance to the Kaaba in km, and a live compass — free, offline-capable, no ads.","isPartOf":{"@type":"WebSite","name":"Quran Reels","url":"https://quranreels.chatora.us.ci/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does the Qibla change with my city?","acceptedAnswer":{"@type":"Answer","text":"Yes — the bearing depends on your coordinates; the tool recomputes it for wherever you are."}},
-{"@type":"Question","name":"Why does my mosque face a slightly different direction?","acceptedAnswer":{"@type":"Answer","text":"Differences of one or two degrees come from rounding conventions or building alignment; the great-circle bearing here is the mathematical reference."}},
-{"@type":"Question","name":"Does it work without internet?","acceptedAnswer":{"@type":"Answer","text":"Yes — after the first load the compass works offline."}},
-{"@type":"Question","name":"How is distance to Makkah calculated?","acceptedAnswer":{"@type":"Answer","text":"By the Haversine great-circle distance from your coordinates to the Kaaba, shown in kilometres."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the Qibla change with my city?","acceptedAnswer":{"@type":"Answer","text":"Yes, and by more than most people expect. The bearing is a great-circle course to one point, so it changes as your position changes. Within a single city the difference between neighbourhoods is too small to notice. Between cities it is real, and each location has to be computed on its own."}},{"@type":"Question","name":"Why does my mosque face a slightly different direction?","acceptedAnswer":{"@type":"Answer","text":"Usually because it was set by a different method: a local tradition, a paper compass with an uncorrected declination, or a calculation made decades ago. A few degrees is within the range the fatwas treat as staying inside the direction. A large difference, one that points at a different direction entirely, is worth raising calmly with the mosque administration with your evidence in hand."}},{"@type":"Question","name":"Does it work without internet?","acceptedAnswer":{"@type":"Answer","text":"After the first visit your location is stored locally and the bearing and distance keep working offline. Location itself needs a connection the first time, or you can pick your city from the built-in list."}},{"@type":"Question","name":"How is distance to Makkah calculated?","acceptedAnswer":{"@type":"Answer","text":"As a straight-line distance on the sphere between your coordinates and the Kaaba, in kilometres. It is not a road distance and not a travel plan, and it is shown next to the bearing in the same result."}},{"@type":"Question","name":"Why do two apps show different bearings on the same phone?","acceptedAnswer":{"@type":"Answer","text":"Because one shows magnetic heading and the other shows true north, or because one recalibrates the sensor and the other does not. A difference of a few degrees is a method difference. A large difference, or a number that changes as you rotate the phone, is the room rather than the app."}},{"@type":"Question","name":"Do I need a compass at all?","acceptedAnswer":{"@type":"Answer","text":"No. The qibla is a geographic direction to a fixed point, and it is not affected by the magnetic field. A compass is only a way of displaying a bearing on the ground, and it is the part that needs calibrating. A bearing and a known landmark can do the same job."}},{"@type":"Question","name":"How accurate can a phone be?","acceptedAnswer":{"@type":"Answer","text":"Outdoors, with a calibrated sensor and a current magnetic model, roughly one to three degrees. Indoors, near metal or electronics, the same phone can be ten to thirty degrees off and will not warn you. That gap is why the room matters more than the app."}},{"@type":"Question","name":"What if I am travelling and the direction feels wrong?","acceptedAnswer":{"@type":"Answer","text":"Recompute from the new location rather than adjusting the old bearing by eye, and check it against one landmark. If the reading conflicts with everything else, pray on your best estimate after making an effort, which is the case the fatwas above cover."}}]}
 </script>
 
 <script type="application/ld+json">
@@ -104,25 +99,63 @@
   </section>
 
   <section class="lp-sec">
-    <h2>How the bearing is computed</h2>
-    <p>The Qibla is the <b>great-circle path</b> from your position to the Kaaba (21.4225° N, 39.8262° E), not a flat-map line. The tool applies the standard initial-bearing formula to your coordinates, so results differ correctly between, for example, Cairo, London, Jakarta and New York.</p>
-    <h3>Sample bearings</h3>
-    <ul>
-      <li><b>Cairo</b> ≈ 136° · <b>London</b> ≈ 119° · <b>Jakarta</b> ≈ 295° · <b>New York</b> ≈ 58° · <b>Dubai</b> ≈ 258°</li>
-    </ul>
-    <p>Hold the phone flat, align the on-screen arrow with the bearing shown, and the highlighted direction points to the Kaaba. Calibration tip: move your phone in a figure-eight if the compass drifts.</p>
+    <h2>Magnetic north, true north, and the degrees between them</h2>
+    <p>A magnetic compass does not point at true north. It points at magnetic north, and the angle between the two is called magnetic declination. That angle is not a constant: it is close to zero in some places, a few degrees east in Egypt, and beyond twenty degrees in the far north. It also drifts, which is why the World Magnetic Model behind every published value is revised every five years.</p>
+    <p>This is the first reason two apps disagree on the same phone. One reports magnetic heading and calls it north; the other applies declination from your coordinates and reports true north. This tool works from true north directly, so the bearing it shows is the one you can compare with a map or a mosque wall without a correction step.</p>
+    <p>The number itself is fixed for a city, but the measurement is not. The phone has to be flat, away from metal, and calibrated with a figure-eight motion. If you want the longer version of why two readings on one device can differ by ten degrees, <a href="/en/articles/qibla-compass-accuracy/">the compass accuracy article</a> works through the sensor, the model, and the room.</p>
   </section>
+
   <section class="lp-sec">
-    <h2>Bearings and prayer times, together</h2>
-    <p>The same location feeds both tools — set it once and the Qibla bearing, distance to Makkah and today's prayer schedule all update together. Everything works without an account and keeps working offline after the first visit.</p>
+    <h2>Why the bearing changes from city to city</h2>
+    <p>The Kaaba is one point on a sphere, and the direction to it is the great-circle course between your position and that point. There is no single number for the qibla: from Cairo it is 136 degrees, from London 119, from Jakarta 295, from New York 58. The difference is geometry, not error. Move across the sphere and the line that reaches the same point changes direction.</p>
+    <p>That is why copying a city's bearing into another city does not work, and why a number you read in an article about a place you do not live in is not a measurement. The samples above are approximate for city coordinates. A usable bearing needs your own coordinates, which the tool takes from the browser or from the city you pick.</p>
+    <p>There is a second gap, between the map and the sphere. A flat map is a projection, and a projection distorts bearing as well as distance. Someone who measures an angle on a paper map and compares it with the tool will find a few degrees of difference and conclude the tool is wrong. The map is the one that bent.</p>
   </section>
+
+  <section class="lp-sec">
+    <h2>How to check your direction in a new place</h2>
+    <ol>
+      <li>Step a metre away from metal: a steel bed, a reinforced wall, a fridge, a laptop, a metal door frame, keys in your pocket.</li>
+      <li>Calibrate the sensor by moving the phone in a figure eight three times.</li>
+      <li>Hold the phone flat and still, and read the bearing after two seconds rather than on the first frame.</li>
+      <li>Cross-check two readings: two different apps, or the tool against a bearing computed from your coordinates. Agreement within a few degrees means the room is clean.</li>
+      <li>A check with no tools at all: at solar noon the shadow of a stick points away from the sun, and you can compare that line with the bearing you expect for your city.</li>
+      <li>Ask locally. The mihrab of an old mosque in a small town is stronger evidence than one disturbed reading in a crowded room.</li>
+    </ol>
+    <p>The fourth step catches most problems, because a disturbed sensor cannot hold a consistent 180 degree relationship between opposite orientations, and that shows in seconds. If the room is full of metal and there is no way out of it, read the bearing outside and carry it back in. For someone praying in an unfamiliar place for the first time, <a href="/en/articles/new-muslim-first-surahs/">the first surahs route</a> keeps the first week simple, and <a href="/en/articles/morning-adhkar-english/">the morning adhkar routine</a> is what follows the prayer. Once the direction is settled, <a href="/en/articles/prayer-times-calculation-guide/">the calculation guide</a> covers the other half of the same coordinate, the times, and <a href="/en/prayer-times/">the prayer times tool</a> uses the location you already saved.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2>Five reasons a compass lies</h2>
+    <ul>
+      <li><b>Metal nearby.</b> A bed frame or a metal door can move the reading several degrees, and a room full of devices can move it tens of degrees.</li>
+      <li><b>Phone orientation.</b> The reading assumes a flat device. Tilt it and the heading shifts unless the app compensates.</li>
+      <li><b>An old magnetic model.</b> An app that never updates its declination model reports magnetic heading as if it were north.</li>
+      <li><b>A magnetic case or a small magnet.</b> The most common cause people never think of.</li>
+      <li><b>Reading too fast.</b> One number on one frame can be noise. Wait two seconds and read again.</li>
+    </ul>
+    <p>Because a bearing is measured once and used many times, write the number down rather than remembering the arrow. A number like 136 can be written on a card and reused in the same city for years. An arrow cannot be written down, and it will look different the next time you open the app because the room, the case, or the hand changed.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2>If you prayed the wrong way and found out later</h2>
+    <p>The question people actually lose sleep over has an answer that turns on effort, not on degrees. A fatwa on IslamWeb states that a person who had no better way to determine the direction than modern devices, used them, and then discovered the error, is not obliged to repeat the prayer, because he did what he was able to do (Fatwa No. 279778). Another fatwa, about a student in a European city who prayed in the opposite direction for two weeks on the strength of an inaccurate app, reaches the same conclusion with a condition: if he made an effort to determine the direction, his prayer is valid and he does not repeat; if he prayed without any effort or could have asked and did not, he repeats (Fatwa No. 469183).</p>
+    <p>On the deviation itself, a fatwa looks at two mosques in one town, one off by about thirty degrees and the other by about forty-eight. The first does not leave the direction, so prayer there is valid. The second does leave it, so prayer there is not valid and the mosque was told to correct its qibla (Fatwa No. 23757). The thirty degrees was a judgment for that town at that distance, not a universal threshold. How far you can deviate before leaving the direction depends on how far you are from Makkah and on your bearing to it.</p>
+    <p>The practical conclusion: use the means you have, confirm them, then pray with confidence. Chasing a single degree after the prayer is not extra caution. It turns worship into anxiety.</p>
+  </section>
+
   <section class="lp-sec">
     <h2>Frequently asked questions</h2>
-    <div class="qa"><h3>Does the Qibla change with my city?</h3><p>Yes — the bearing depends on your coordinates; the tool recomputes it for wherever you are.</p></div>
-    <div class="qa"><h3>Why does my mosque face a slightly different direction?</h3><p>Differences of one or two degrees come from rounding conventions or building alignment; the great-circle bearing here is the mathematical reference.</p></div>
-    <div class="qa"><h3>Does it work without internet?</h3><p>Yes — after the first load the compass works offline.</p></div>
-    <div class="qa"><h3>How is distance to Makkah calculated?</h3><p>By the Haversine great-circle distance from your coordinates to the Kaaba, shown in kilometres.</p></div>
+    <div class="qa"><h3>Does the Qibla change with my city?</h3><p>Yes, and by more than most people expect. The bearing is a great-circle course to one point, so it changes as your position changes. Within a single city the difference between neighbourhoods is too small to notice. Between cities it is real, and each location has to be computed on its own.</p></div>
+    <div class="qa"><h3>Why does my mosque face a slightly different direction?</h3><p>Usually because it was set by a different method: a local tradition, a paper compass with an uncorrected declination, or a calculation made decades ago. A few degrees is within the range the fatwas treat as staying inside the direction. A large difference, one that points at a different direction entirely, is worth raising calmly with the mosque administration with your evidence in hand.</p></div>
+    <div class="qa"><h3>Does it work without internet?</h3><p>After the first visit your location is stored locally and the bearing and distance keep working offline. Location itself needs a connection the first time, or you can pick your city from the built-in list.</p></div>
+    <div class="qa"><h3>How is distance to Makkah calculated?</h3><p>As a straight-line distance on the sphere between your coordinates and the Kaaba, in kilometres. It is not a road distance and not a travel plan, and it is shown next to the bearing in the same result.</p></div>
+    <div class="qa"><h3>Why do two apps show different bearings on the same phone?</h3><p>Because one shows magnetic heading and the other shows true north, or because one recalibrates the sensor and the other does not. A difference of a few degrees is a method difference. A large difference, or a number that changes as you rotate the phone, is the room rather than the app.</p></div>
+    <div class="qa"><h3>Do I need a compass at all?</h3><p>No. The qibla is a geographic direction to a fixed point, and it is not affected by the magnetic field. A compass is only a way of displaying a bearing on the ground, and it is the part that needs calibrating. A bearing and a known landmark can do the same job.</p></div>
+    <div class="qa"><h3>How accurate can a phone be?</h3><p>Outdoors, with a calibrated sensor and a current magnetic model, roughly one to three degrees. Indoors, near metal or electronics, the same phone can be ten to thirty degrees off and will not warn you. That gap is why the room matters more than the app.</p></div>
+    <div class="qa"><h3>What if I am travelling and the direction feels wrong?</h3><p>Recompute from the new location rather than adjusting the old bearing by eye, and check it against one landmark. If the reading conflicts with everything else, pray on your best estimate after making an effort, which is the case the fatwas above cover.</p></div>
   </section>
+
   <div class="lp-links">
     <a href="/#/tool/qibla">Open the compass</a>
     <a href="/en/prayer-times/">Prayer times</a>
