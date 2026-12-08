@@ -26,3 +26,19 @@ Found 2026-12-08. Status: fixed by the /account page below, pending the first re
   (`.github/workflows/autopilot.yml`, legacy `/api/cron/*` path) only sees legacy `ap:<uid>`
   records. The new `ap:set:<uid>` model is published by the worker's own `scheduled` handler
   (`*/15`). Confirm which path publishes before re-enabling the GitHub schedule.
+
+## Open: the generator still runs from the `cloudflare-deploy` branch
+
+`.github/workflows/autopilot.yml` checks out `ref: cloudflare-deploy`, not `main`.
+That branch is 254 commits behind main and 160 ahead of it: it holds the generator
+(`scripts/gha_autopilot.js`) and a newer `lib/autopilot.js` (+144/-15, the
+`RECITERS_PUBLIC_ONLY` rights guardrail and `toPublicRecipe`) next to older copies of
+site files. On 2026-12-08 the generator script, its two tests and the `lib/autopilot.js`
+delta were copied onto main, so main now carries the rights guardrail. The branch itself
+is still what the workflow runs.
+
+To finish: change `ref: cloudflare-deploy` to `ref: main` in
+`.github/workflows/autopilot.yml` and archive the branch. The `ref` change needs a token
+with the `workflow` scope (the current one is refused:
+"refusing to allow a Personal Access Token to create or update workflow ... without
+`workflow` scope"), so it waits for the user or a scoped token.
