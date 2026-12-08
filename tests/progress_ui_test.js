@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 /* عرض المرحلة من ردود حقيقية الشكل مع شبكة مؤجلة، بلا نشر. */
 const assert = require('node:assert/strict'); const fs = require('node:fs');
 let JSDOM; try { ({ JSDOM } = require('jsdom')); } catch { console.log('WARN jsdom missing: progress DOM test skipped'); process.exit(0); }

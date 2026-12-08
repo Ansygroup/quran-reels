@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 /* UI/response review with mocked network, no login or publishing. */
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {JSDOM}=require('jsdom');

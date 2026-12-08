@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 /* Synthetic session switches around connection requests; no real network. */
 const assert=require('node:assert/strict'),fs=require('node:fs');const {JSDOM,VirtualConsole}=require('jsdom');
 const vc=new VirtualConsole(),errors=[];vc.on('jsdomError',e=>errors.push(e.message));

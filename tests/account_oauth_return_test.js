@@ -1,3 +1,4 @@
+require('./_legacy_ui_guard.js')('public/js/publish.js');
 'use strict';
 // The callback hash is untrusted display input, not evidence about account state.
 const assert=require('node:assert/strict');
