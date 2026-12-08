@@ -93,7 +93,7 @@
     return new Promise(function (resolve, reject) {
       if (window.google && window.google.accounts && window.google.accounts.id) return resolve();
       var s = document.createElement("script");
-      s.src = "https://accounts.google.com/gsi/client";
+      s.src = "https://accounts.google.com/gsi/client?hl=ar";
       s.async = true;
       s.onload = function () { resolve(); };
       s.onerror = function () { reject(new Error("gsi-blocked")); };
