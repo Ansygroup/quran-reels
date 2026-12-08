@@ -66,7 +66,7 @@ const NEW_MODEL = {
   "ap:index": JSON.stringify(["uid-legacy"]),
   "ap:users": JSON.stringify(["uid-legacy"]),
   "ap:set:uid-legacy": JSON.stringify({ enabled: true, tz: "Africa/Cairo", slots_per_day: 3 }),
-  "ap:lib:uid-legacy": JSON.stringify([{ blob_key: "vid:uid-legacy/a.mp4", title: "t" }]),
+  "ap:lib:uid-legacy": JSON.stringify([{ blob_key: "vid:uid-legacy/a.mp4", title: "t", used_at: "2026-12-07T08:00:00Z" }]),
   "ap:slots:uid-legacy:2026-12-08": JSON.stringify({ "08": { state: "uploaded" } }),
   "ap:notif:uid-legacy": JSON.stringify([{ kind: "x" }]),
 };
@@ -117,7 +117,9 @@ const LEGACY = { enabled: true, template: { content_mode: "mix" }, settings_revi
     ok(j.due.length === 0 && kv.puts.length === 0, "بيتخطى: " + label, JSON.stringify(j));
   }
 
-  /* 6) الخطر الأساسي: مفاتيح الموديل الجديد تحت ap: لازم تتخطى من غير لمس */
+  /* 6) الخطر الأساسي: مفاتيح الموديل الجديد تحت ap: لازم تتخطى من غير لمس.
+     الاستثناء الوحيد: ap:lib:<uid> وap:slots:<uid>:<day> بيتقروا للقراءة بس عشان
+     ترتيب «المكتبة الأول، وإلا توليد» — ومفيش أي كتابة عليهم من المسار ده. */
   const snapshot = JSON.stringify(NEW_MODEL);
   kv = new FakeKV({ ...NEW_MODEL });
   r = await handleCronApi(req("GET", SECRET), env(kv), "/api/cron/due", { now: AT_9AM });
@@ -130,10 +132,11 @@ const LEGACY = { enabled: true, template: { content_mode: "mix" }, settings_revi
   ok(!kv.gets.some((k) => /^ap:(set|lib|slots|notif):/.test(k)), "مفيش قراءة لمفاتيح فيها نقطتين", kv.gets.join(","));
 
   /* 7) خليط: قديم + جديد في نفس الـKV — القديم بس اللي بيطلع */
-  kv = new FakeKV({ ...NEW_MODEL, "ap:uid-legacy": JSON.stringify(LEGACY) });
+  kv = new FakeKV({ ...NEW_MODEL, "ap:uid-legacy": JSON.stringify(LEGACY), "ap:uid-fresh": JSON.stringify(LEGACY) });
   r = await handleCronApi(req("GET", SECRET), env(kv), "/api/cron/due", { now: AT_9AM });
   j = await r.json();
-  ok(j.due.length === 1 && j.due[0].uid === "uid-legacy", "خليط: القديم بس", JSON.stringify(j));
+  /* uid-legacy عنده سلوت ٠٨ متسجّل في الموديل الجديد (الوركر نشره)، فمش مستحق للمولّد. */
+  ok(j.due.length === 1 && j.due[0].uid === "uid-fresh", "خليط: القديم بس ومن غير تكرار", JSON.stringify(j));
   for (const k of Object.keys(NEW_MODEL)) ok(kv.map.get(k) === NEW_MODEL[k], "مفتاح جديد متغيّرش: " + k);
 
   /* 8) done: نجاح ورسوب */

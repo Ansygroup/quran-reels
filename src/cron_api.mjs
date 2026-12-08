@@ -11,6 +11,8 @@
  * أتمتة (enabled منطقي)، ومبيكتبش على أي سجل مش متحقق. أي توسيع للفلتر لازم يعدي
  * على مراجعة، وإلا السجلات الجديدة هتتقري كسجلات قديمة وتتكتب تاني بشكل غلط.
  */
+import { dueHours, markSlotDone, legacySlotState, normalizeLegacy, slotHours } from "./autopilot/legacy.mjs";
+
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -143,9 +145,26 @@ export async function handleCronApi(request, env, p, { now = new Date() } = {}) 
       const rec = await env.KV.get(k.name, "json");
       if (!isLegacyRecord(rec)) continue;
       if (!rec.enabled || rec.last_day === today || (rec.claim_until || 0) > now.getTime() || ((rec.attempts || 0) >= 3 && rec.attempt_day === today) || hm < DUE_AT_HM) continue;
-      rec.claim_until = now.getTime() + 90 * 60e3;
+      const full = normalizeLegacy(rec, k.name.slice(3));
+      const hours = dueHours(full, now);
+      if (!hours.length) continue;
+      /* المكتبة الأول: لو المستخدم رافع فيديو جاهز، الوركر هو اللي بينشره (كل ١٥ دقيقة)،
+       * والمولّد ميعملش واحد تاني في نفس الوقت. قراءة بس — مفيش كتابة على مفاتيح الموديل الجديد. */
+      const lib = await env.KV.get(`ap:lib:${full.uid}`, "json");
+      if (Array.isArray(lib) && lib.some((v) => v && !v.used_at)) continue;
+      /* ولا سلوت الوركر سجّله النهاردة. */
+      const workerSlots = await legacySlotState(env.KV, full.uid, today);
+      const taken = new Set(Object.entries(workerSlots)
+        .filter(([, v]) => v && v.state !== "retry")
+        .map(([hour]) => Number(hour)));
+      const free = hours.filter((h) => !taken.has(h));
+      if (!free.length) continue;
+      const hour = free[0];
+      const claim = now.getTime() + 90 * 60e3;
+      rec.claim_until = claim;
+      rec.pending = [...(Array.isArray(rec.pending) ? rec.pending : []), { hour, slot: `${today}T${String(hour).padStart(2, "0")}`, claim_until: claim }];
       await env.KV.put(k.name, JSON.stringify(rec));
-      due.push({ uid: k.name.slice(3), template: rec.template, revision: rec.settings_revision });
+      due.push({ uid: full.uid, template: full.template, revision: rec.settings_revision, slot: `${today}T${String(hour).padStart(2, "0")}` });
     }
     return json(200, { day: today, due });
   }
@@ -185,12 +204,23 @@ export async function handleCronApi(request, env, p, { now = new Date() } = {}) 
     }
     rec.attempts = (rec.attempts || 0) + 1;
     rec.claim_until = 0;
+    /* السكربت بينادي done بعد كل عنصر بالترتيب، فبنقفل أقدم claim مفتوح. */
+    const pending = Array.isArray(rec.pending) ? rec.pending.slice() : [];
+    const claimed = pending.shift();
+    rec.pending = pending;
     if (ok) {
       rec.needs_reauth = false;
-      rec.last_day = today;
       rec.last_video = String(b.video_id);
       rec.last_status = "ok";
       rec.last_error = "";
+      if (claimed && Number.isFinite(Number(claimed.hour))) {
+        const marked = markSlotDone(normalizeLegacy(rec, uid), Number(claimed.hour), today);
+        rec.slots = marked.slots;
+        const all = slotHours(rec.per_day, rec.start_hour).every((h) => rec.slots.hours.includes(h));
+        if (all) rec.last_day = today;
+      } else {
+        rec.last_day = today;
+      }
     } else {
       rec.last_status = "failed";
       rec.last_error = String(b.error || "failed").slice(0, 200);

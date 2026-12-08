@@ -58,8 +58,10 @@ const T = {
   },
   missedWhyOther: "من غير نشر",
   armed: "الأتمتة شغالة — أول فيديو هيتنشر",
-  armedNoLib: "الأتمتة شغالة، بس المكتبة فاضية فمفيش حاجة هتتنشر. ارفع فيديو تحت.",
-  emptyLib: "مفيش فيديوهات في مكتبتك. الأتمتة بتنشر من مكتبتك — ارفع فيديو من الزرار اللي تحت، وبعدها «الرفع القادم» هيتحدد لوحده.",
+  emptyLib: "مكتبتك فاضية، وده عادي: المولّد بيعمل الفيديو بنفسه. لو رفعت فيديو جاهز، هينشر منه الأول قبل ما يولّد.",
+  reciterLabel: "القارئ",
+  contentLabel: "نوع المحتوى",
+  privacyLabel: "الخصوصية",
   disconnectHint: "«فصل القناة» بيوقف النشر فورًا وبيمسح تصريح يوتيوب. «حذف بياناتي» بيمسح الفيديوهات والسجل والإعدادات نهائيًا.",
 };
 
@@ -212,6 +214,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       return;
     }
     const { settings, connection, library, next_slot, quota, notifications, missed, health } = state;
+    const gen = state.generator || {};
     const connected = connection && connection.status === "connected";
     const body = mount.querySelector("[data-body]");
 
@@ -225,23 +228,32 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
           <button class="btn btn-em" data-act="purge">${esc(T.purge)}</button>
         </div>
         <p class="qr-hint" data-hint>${esc(T.disconnectHint)}</p>
-        ${settings.enabled ? `<p class="qr-note" data-armed>${esc((library.unused || 0) > 0
-          ? `${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt(settings) ? nextSlotAt(settings).toISOString() : ""), settings.tz)}`
-          : T.armedNoLib)}</p>` : ""}
+        ${settings.enabled ? `<p class="qr-note" data-armed>${esc(`${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
         <label>${esc(T.perDay)}
           <select data-field="per_day">
-            <option value="2" ${settings.per_day === 2 ? "selected" : ""}>2</option>
-            <option value="3" ${settings.per_day === 3 ? "selected" : ""}>3</option>
+            <option value="2" ${(gen.per_day ?? settings.per_day) === 2 ? "selected" : ""}>2</option>
+            <option value="3" ${(gen.per_day ?? settings.per_day) === 3 ? "selected" : ""}>3</option>
           </select>
         </label>
         <label>${esc(T.startHour)}
           <select data-field="start_hour">
-            ${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${settings.start_hour === h ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}
+            ${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(gen.start_hour ?? settings.start_hour) === h ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}
+          </select>
+        </label>
+        <p class="qr-hint" data-reciter>${esc(T.reciterLabel)}: <b>${esc(gen.reciter_name || "عاقب عزيز")}</b> — القارئ الوحيد الموثّق حقوقه للنشر التلقائي.</p>
+        <label>${esc(T.contentLabel)}
+          <select data-field="content_mode">
+            ${((gen.options && gen.options.content_modes) || [{ id: "mix", name: "منوّع" }]).map((m) => `<option value="${esc(m.id)}" ${(gen.content_mode || "mix") === m.id ? "selected" : ""}>${esc(m.name)}</option>`).join("")}
+          </select>
+        </label>
+        <label>${esc(T.privacyLabel)}
+          <select data-field="privacy">
+            ${((gen.options && gen.options.privacy) || [{ id: "private", name: "خاص" }]).map((v) => `<option value="${esc(v.id)}" ${(gen.privacy || "private") === v.id ? "selected" : ""}>${esc(v.name)}</option>`).join("")}
           </select>
         </label>
         <button class="btn btn-em" data-act="save">${esc(T.save)}</button>
         <ul>
-          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal((next_slot && next_slot.at) || (settings.enabled && (library.unused || 0) > 0 && nextSlotAt(settings) ? nextSlotAt(settings).toISOString() : ""), settings.tz))}</b></li>
+          <li>${esc(T.nextSlot)}: <b>${esc(whenLocal((next_slot && next_slot.at) || (settings.enabled && nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz))}</b></li>
           <li>${esc(T.quota)}: <b>${esc(ltr(`${quota.used} / ${quota.cap}`))}</b></li>
           <li>${esc(T.library)}: <b>${esc(library.unused)} ${esc(T.unused)}</b> (${esc(library.total)})</li>
         </ul>
@@ -296,7 +308,12 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
       try {
         await call("/autopilot", {
           method: "POST", token: await getToken(),
-          body: { action: "save", per_day: perDay, start_hour: startHour, tz: ctx.state.settings.tz, expected_revision: ctx.state.settings.revision },
+          body: {
+            action: "save", per_day: perDay, start_hour: startHour, tz: ctx.state.settings.tz,
+            content_mode: (body.querySelector('[data-field="content_mode"]') || {}).value,
+            privacy: (body.querySelector('[data-field="privacy"]') || {}).value,
+            expected_revision: ctx.state.settings.revision,
+          },
         });
         await render();
       } catch (e) { alert(e.message); await render(); }

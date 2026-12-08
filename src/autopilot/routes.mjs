@@ -24,6 +24,7 @@ import {
   readUploadLog, getPublishConsent, setPublishConsent, setKillSwitch, setAutopilotSwitch, readAutopilotSwitch, consentId,
 } from "./consent.mjs";
 import { blobs, BLOB_MAX_BYTES, oversizeMessage, sizeLabel } from "./blobstore.mjs";
+import { readLegacy, writeLegacy, normalizeTemplate, FIXED_RECITER, CONTENT_MODES, PRIVACY } from "./legacy.mjs";
 
 const MAX_BODY = 8 * 1024 * 1024; // metadata only; the video bytes go to R2
 const UPLOAD_LEASE_MS = 30 * 60 * 1000;
@@ -188,6 +189,25 @@ async function warnMissingLock(env, now) {
   }
 }
 
+/** اللي المولّد (GitHub Actions) بيقره من ap:<uid> — الصفحة بتعرضه وتكتبه. */
+async function generatorView(kv, uid, settings) {
+  const rec = await readLegacy(kv, uid);
+  const t = rec ? rec.template : normalizeTemplate({});
+  return {
+    enabled: !!(rec && rec.enabled),
+    per_day: rec ? rec.per_day : settings.per_day,
+    start_hour: rec ? rec.start_hour : settings.start_hour,
+    reciter: FIXED_RECITER.id,
+    reciter_name: FIXED_RECITER.name,
+    content_mode: t.content_mode,
+    privacy: t.privacy,
+    last_video: (rec && rec.last_video) || "",
+    last_status: (rec && rec.last_status) || "",
+    last_day: (rec && rec.last_day) || "",
+    options: { content_modes: CONTENT_MODES, privacy: PRIVACY },
+  };
+}
+
 async function autopilotApi(request, env, url) {
   const uid = await verifyUser(request, env);
   if (!uid) return json(401, { error: "سجل الدخول أولًا" });
@@ -211,6 +231,7 @@ async function autopilotApi(request, env, url) {
         project: projectOf(env),
       },
       health: healthOf(env),
+      generator: await generatorView(env.KV, uid, settings),
       missed: await missedForDay(env.KV, uid, settings, now),
       consent: await getPublishConsent(env.KV, uid),
       autopilot_switch: await readAutopilotSwitch(env.KV, uid),
@@ -240,7 +261,14 @@ async function autopilotApi(request, env, url) {
     }
     const out = await S.saveSettings(env.KV, uid, { enabled: body.enabled }, body.expected_revision ?? null);
     if (!out.ok) return json(409, { code: "revision_required", error: "حدّث الصفحة قبل الحفظ", settings: out.current });
-    return json(200, { settings: out.settings });
+    /* نفس الحالة على السجل اللي المولّد بيقره، وإلا الصفحة تقول شغّال والمولّد واقف. */
+    const legacy = await writeLegacy(env.KV, uid, {
+      enabled: body.enabled,
+      per_day: out.settings.per_day,
+      start_hour: out.settings.start_hour,
+      tz: out.settings.tz,
+    });
+    return json(200, { settings: out.settings, generator: await generatorView(env.KV, uid, out.settings), legacy_enabled: legacy.enabled });
   }
 
   if (body.action === "set_publish_consent") {
@@ -276,7 +304,20 @@ async function autopilotApi(request, env, url) {
       tz: body.tz,
     }, body.expected_revision ?? null);
     if (!out.ok) return json(409, { code: "revision_required", error: "حدّث الصفحة قبل الحفظ", settings: out.current });
-    return json(200, { settings: out.settings });
+    const cur = await readLegacy(env.KV, uid);
+    const template = normalizeTemplate({
+      ...(cur ? cur.template : {}),
+      ...(body.reciter !== undefined ? { reciter: body.reciter } : {}),
+      ...(body.content_mode !== undefined ? { content_mode: body.content_mode } : {}),
+      ...(body.privacy !== undefined ? { privacy: body.privacy } : {}),
+    });
+    await writeLegacy(env.KV, uid, {
+      per_day: out.settings.per_day,
+      start_hour: out.settings.start_hour,
+      tz: out.settings.tz,
+      template,
+    });
+    return json(200, { settings: out.settings, generator: await generatorView(env.KV, uid, out.settings) });
   }
 
   if (body.action === "delete_all") {
@@ -290,6 +331,7 @@ async function autopilotApi(request, env, url) {
   if (body.action === "disconnect") {
     await S.dropConnection(env.KV, uid);
     await S.forceSettings(env.KV, uid, { enabled: false });
+    await writeLegacy(env.KV, uid, { enabled: false });
     return json(200, { ok: true });
   }
 
