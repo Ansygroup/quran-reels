@@ -107,12 +107,10 @@ def wrap(text, font, max_w):
     return lines
 
 
-def main():
-    if len(sys.argv) < 3:
-        print('usage: make_hero.py <slug> "<title>" [kicker]')
-        raise SystemExit(2)
-    slug, title = sys.argv[1], sys.argv[2]
-    kicker = sys.argv[3] if len(sys.argv) > 3 else "قرآن ريلز"
+def build(slug, title, kicker, width, height, og=False):
+    """يرسم الغلاف. og=True ينتج صورة المشاركة الاجتماعية ١٢٠٠×٦٣٠ بنفس التصميم."""
+    global W, H
+    W, H = width, height
     seed = seed_of(slug)
 
     img = gradient()
@@ -120,36 +118,52 @@ def main():
     img = Image.alpha_composite(img, glow(seed))
     d = ImageDraw.Draw(img)
 
-    # إطار ذهبي رفيع
-    d.rectangle([36, 36, W - 36, H - 36], outline=GOLD + (110,), width=2)
+    pad = max(18, int(W * 0.0225))
+    d.rectangle([pad, pad, W - pad, H - pad], outline=GOLD + (110,), width=2)
 
-    kfont = ImageFont.truetype(os.path.join(FONT_DIR, "NotoSansArabic-Medium.ttf"), 34)
-    ktext = kicker
-    d.text((W / 2, 150), kicker, font=kfont, fill=GOLD + (235,), direction="rtl", language="ar", anchor="mm")
+    ksize = 34 if not og else 26
+    kfont = ImageFont.truetype(os.path.join(FONT_DIR, "NotoSansArabic-Medium.ttf"), ksize)
+    d.text((W / 2, H * 0.167), kicker, font=kfont, fill=GOLD + (235,), direction="rtl", language="ar", anchor="mm")
 
-    title_font = fit_font(title, W - 360, 108, 54, os.path.join(FONT_DIR, "NotoSansArabic-Bold.ttf"))
-    lines = wrap(title, title_font, W - 340)
-    if len(lines) > 4:
-        title_font = fit_font(title, W - 300, 84, 44, os.path.join(FONT_DIR, "NotoSansArabic-Bold.ttf"))
-        lines = wrap(title, title_font, W - 300)
+    max_w = W - (360 if not og else 220)
+    max_size, min_size = (108, 54) if not og else (76, 40)
+    title_font = fit_font(title, max_w, max_size, min_size, os.path.join(FONT_DIR, "NotoSansArabic-Bold.ttf"))
+    lines = wrap(title, title_font, max_w + 20)
+    if len(lines) > (4 if not og else 3):
+        title_font = fit_font(title, max_w + 60, max_size - 24, min_size - 10, os.path.join(FONT_DIR, "NotoSansArabic-Bold.ttf"))
+        lines = wrap(title, title_font, max_w + 60)
     line_h = int(title_font.size * 1.42)
     total = line_h * len(lines)
-    y = (H - total) / 2 + 20
+    y = (H - total) / 2 + (20 if not og else 12)
     for ln in lines:
         d.text((W / 2, y + line_h / 2), ln, font=title_font, fill=CREAM + (255,), direction="rtl", language="ar", anchor="mm")
         y += line_h
 
-    rule_w = 190
+    rule_w = 190 if not og else 140
     ry = y + 24
     d.line([(W / 2 - rule_w / 2, ry), (W / 2 + rule_w / 2, ry)], fill=GOLD + (220,), width=3)
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    if og:
+        out = os.path.join(OUT_DIR, slug + "-og.jpg")
+        img.convert("RGB").save(out, "JPEG", quality=88, optimize=True)
+        return out
     full = os.path.join(OUT_DIR, slug + ".jpg")
     img.convert("RGB").save(full, "JPEG", quality=88, optimize=True)
     small = os.path.join(OUT_DIR, slug + "-800.jpg")
     img.convert("RGB").resize((800, 450), Image.LANCZOS).save(small, "JPEG", quality=86, optimize=True)
-    print(full)
-    print(small)
+    og = build(slug, title, kicker, 1200, 630, og=True)
+    return full, small, og
+
+
+def main():
+    if len(sys.argv) < 3:
+        print('usage: make_hero.py <slug> "<title>" [kicker]')
+        raise SystemExit(2)
+    slug, title = sys.argv[1], sys.argv[2]
+    kicker = sys.argv[3] if len(sys.argv) > 3 else "قرآن ريلز"
+    for out in build(slug, title, kicker, 1600, 900):
+        print(out)
 
 
 if __name__ == "__main__":
