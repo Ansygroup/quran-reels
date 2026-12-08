@@ -2,7 +2,8 @@
 const { guardWrite, finish } = require("./write_guard.js");
 /* ============================================================
    تبديل نطاق الموقع الأساسي (كمل#14) — انظر docs/domain-setup.md
-   الاستخدام:  node scripts/rebase_url.js quran-reels.ansygroup.com
+   الاستخدام:  node scripts/rebase_url.js quran-reels.ansygroup.com --write
+   (من غير --write: dry-run بيطبع الملفات اللي هتتغير بس)
    يبدّل «quranreels.chatora.us.ci» بكل الملفات النصية للمستودع
    (قوالب، محرّكات بناء، اختبارات، sitemap، llms، README، الوثائق)
    ثم يعيد بناء صفحات الأدوات/المدونة المولَّدة.
@@ -15,7 +16,7 @@ const path = require("path");
 const OLD = "quranreels.chatora.us.ci";
 const NEW = (process.argv[2] || "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
 if (!NEW || !NEW.includes(".")) {
-  console.error("الاستخدام: node scripts/rebase_url.js <domain.tld>");
+  console.error("الاستخدام: node scripts/rebase_url.js <domain.tld> [--write]");
   process.exit(1);
 }
 if (NEW === OLD) { console.log("النطاق مطابق — لا شيء يحتاج تبديلًا."); process.exit(0); }
@@ -47,7 +48,7 @@ console.log(`\nاستُبدل ${hits} موضعًا في ${files} ملفًا: ${O
 if (files) {
   console.log("\nإعادة بناء الصفحات المولَّدة…");
   for (const b of ["build_lp.js", "build_k12.js", "build_blog.js"]) {
-    execSync(`node scripts/${b}`, { cwd: ROOT, stdio: "inherit" });
+    execSync(`node scripts/${b}${process.argv.includes("--write") ? " --write" : ""}`, { cwd: ROOT, stdio: "inherit" });
   }
 }
 console.log(`\n✓ تم. الخطوات التالية:

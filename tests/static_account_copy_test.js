@@ -18,7 +18,7 @@ const normalize = text => text.replace(/\s+/g, ' ').trim();
 try {
   fs.mkdirSync(path.join(tmp, 'scripts'));
   for (const name of ['build_lp.js', 'build_blog.js', 'site_nav.js', 'write_guard.js']) fs.copyFileSync(path.join(root, 'scripts', name), path.join(tmp, 'scripts', name));
-  for (const script of ['build_lp.js', 'build_blog.js']) execFileSync(process.execPath, [path.join(tmp, 'scripts', script)], { stdio: 'ignore' });
+  for (const script of ['build_lp.js', 'build_blog.js']) execFileSync(process.execPath, [path.join(tmp, 'scripts', script), '--write'], { stdio: 'ignore' });
   for (const page of pages) {
     const actual = readDoc(path.join(root, 'public', page));
     const generated = readDoc(path.join(tmp, 'public', page));

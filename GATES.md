@@ -5,7 +5,7 @@ OWNS: scripts/**, public/**, tests/**, GATES.md
 Scope: Complete management of quran-reels project — build, test, verify, deploy
 
 - [x] G1: Build integrity (all 3 build scripts pass)
-  CHECK: node scripts/build_lp.js && node scripts/build_k12.js && node scripts/build_blog.js
+  CHECK: node scripts/build_lp.js --write && node scripts/build_k12.js --write && node scripts/build_blog.js --write
   EXPECT: total pages: 81
   EVIDENCE: pending (will be verified in Vercel)
 

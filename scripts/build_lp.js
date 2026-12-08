@@ -3147,11 +3147,10 @@ ${p.body}
 
 let n = 0;
 for (const p of PAGES) {
-  const dir = path.join(__dirname, "..", "public", p.base !== undefined ? p.base : "ar", p.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  guardWrite(path.join(dir, "index.html"), page(p));
+  const html = page(p);
+  guardWrite(path.join(__dirname, "..", "public", p.base !== undefined ? p.base : "ar", p.slug, "index.html"), html);
   n++;
-  console.log("wrote", p.slug, fs.statSync(path.join(dir, "index.html")).size, "bytes");
+  console.log("wrote", p.slug, Buffer.byteLength(html), "bytes");
 }
 console.log("total pages:", n);
 finish();

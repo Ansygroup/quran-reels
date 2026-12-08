@@ -728,14 +728,13 @@ const ARTICLES = [
 
 /* ============================= التوليد ============================= */
 const outDir = path.join(__dirname, "..", "public", "blog");
-fs.mkdirSync(outDir, { recursive: true });
-guardWrite(path.join(outDir, "index.html"), hubPage(ARTICLES));
-console.log("wrote blog/index.html", fs.statSync(path.join(outDir, "index.html")).size, "bytes");
+const hub = hubPage(ARTICLES);
+guardWrite(path.join(outDir, "index.html"), hub);
+console.log("wrote blog/index.html", Buffer.byteLength(hub), "bytes");
 for (const a of ARTICLES) {
-  const d = path.join(outDir, a.slug);
-  fs.mkdirSync(d, { recursive: true });
-  guardWrite(path.join(d, "index.html"), articlePage(a));
-  console.log("wrote blog/" + a.slug, fs.statSync(path.join(d, "index.html")).size, "bytes");
+  const html = articlePage(a);
+  guardWrite(path.join(outDir, a.slug, "index.html"), html);
+  console.log("wrote blog/" + a.slug, Buffer.byteLength(html), "bytes");
 }
 console.log("blog done:", ARTICLES.length, "articles + hub");
 finish();
