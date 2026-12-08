@@ -83,7 +83,7 @@ let _toolImplsP = null;
 function ensureToolImpls() {
   if (!_toolImplsP) {
     _toolImplsP = Promise.all(
-      ["js/tools-a.js?v=5", "js/tools-b.js?v=4", "js/tools-c.js?v=5"].map(src =>
+      ["js/tools-a.js", "js/tools-b.js", "js/tools-c.js"].map(name => (self.QR_VERSIONS && self.QR_VERSIONS[name]) ? `${name}?v=${self.QR_VERSIONS[name]}` : name).map(src =>
         new Promise((res, rej) => {
           const sc = document.createElement("script");
           sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error(src));

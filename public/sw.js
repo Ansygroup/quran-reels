@@ -1,24 +1,29 @@
 /* Quran Reels service worker — offline shell + data, network-only for proxy/API. */
 const CACHE = "qr-v207";
+// النسخ من مصدر واحد (public/js/versions.js) — نفس الخريطة اللي app.js بيقراها،
+// فمفيش رقمين بيختلفوا ويخلّوا الكاش يفوت الأدوات.
+try { importScripts("/js/versions.js"); } catch { /* لو الملف مش متاح: نكاش بدون نسخ */ }
+const V = self.QR_VERSIONS || {};
+const v = (p) => (V[p] ? `${p}?v=${V[p]}` : p);
 const SHELL = [
   "/",
-  "/css/style.css?v=19",
-  "/js/data.js?v=6",
-  "/js/core.js?v=6",
-  "/js/quran.js?v=5",
-  "/js/reel.js?v=11",
-  "/js/creator.js?v=16",
-  "/js/tools.js?v=3",
-  "/js/tools-a.js?v=5",
-  "/js/tools-b.js?v=5",
-    "/js/tools-c.js?v=3",
-    "/js/app.js?v=9",
+  v("/css/style.css"),
+  v("/js/data.js"),
+  v("/js/core.js"),
+  v("/js/quran.js"),
+  v("/js/reel.js"),
+  v("/js/creator.js"),
+  v("/js/tools.js"),
+  v("/js/tools-a.js"),
+  v("/js/tools-b.js"),
+  v("/js/tools-c.js"),
+  v("/js/app.js"),
   "/data/quran-uthmani.json",
   "/data/adhkar.json",
   "/data/names.json",
   "/data/hadith-nawawi.json",
   "/data/hadith-qudsi.json",
-  "/manifest.json?v=2",
+  v("/manifest.json"),
   "/img/icon.svg",
 ];
 
@@ -94,12 +99,19 @@ self.addEventListener("fetch", e => {
   }
 
   // Static assets + data: stale-while-revalidate (fast, self-updating).
+  // الكاش بمفتاح المسار بدون ?v=: الصفحات بتطلب نفس الملف بنسخ مختلفة
+  // (style.css?v=19 في الرئيسية و?v=3 في المقالات)، فمفتاح كامل كان بيخلّي
+  // الكاش يفوت والملف يرجع من الشبكة أو يفشل أوفلاين.
   e.respondWith(
     caches.open(CACHE).then(async cache => {
-      const hit = await cache.match(req);
+      const key = new Request(url.origin + url.pathname);
+      const hit = (await cache.match(key)) || (await cache.match(req));
       const net = fetch(req)
         .then(r => {
-          if (r && r.ok && r.type === "basic") cache.put(req, r.clone()).catch(() => {});
+          if (r && r.ok && r.type === "basic") {
+            cache.put(key, r.clone()).catch(() => {});
+            if (key.url !== req.url) cache.put(req, r.clone()).catch(() => {});
+          }
           return r;
         })
         .catch(() => null);
