@@ -33,10 +33,18 @@ async function uploadYouTube({ token, buffer, mime, title, description, privacy,
 
 function dayIndex(day) { const d = Date.parse(day + "T00:00:00Z"); return Math.floor(d / 86400000); }
 
+/* فهرس الوصفة لازم يختلف بين سلوتات نفس اليوم: قبل كده كان dayIndex(day) لوحده،
+ * فالتلات فيديوهات بتوع اليوم الواحد كانوا بيطلعوا نفس السورة ونفس الآيات
+ * (نسخة مكررة تلات مرات). الساعة بتخلّيه ثابت ومتكررش: نفس السلوت = نفس الوصفة. */
+function slotIndex(item, day) {
+  const h = Number(String((item && item.slot) || "").slice(11, 13));
+  return dayIndex(day) * 24 + (Number.isFinite(h) ? h : 0);
+}
+
 async function processOne(item, day, deps) {
   const { auto, render, upload, call } = deps;
   const template = auto.parseTemplate(item.template);
-  const idx = dayIndex(day);
+  const idx = slotIndex(item, day);
   const recipe = auto.chooseRecipe(template, idx);
   const reciter = auto.PUBLIC_RECITERS[0]; /* Aaqib only */
   const meta = auto.__test.metadata(recipe, reciter, "youtube");
@@ -79,5 +87,5 @@ async function main() {
   if (failed) process.exitCode = 1;
 }
 
-module.exports = { api, uploadYouTube, processOne, dayIndex, step };
+module.exports = { api, uploadYouTube, processOne, dayIndex, slotIndex, step };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
