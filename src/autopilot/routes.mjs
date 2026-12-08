@@ -203,6 +203,8 @@ async function generatorView(kv, uid, settings) {
     privacy: t.privacy,
     last_video: (rec && rec.last_video) || "",
     last_status: (rec && rec.last_status) || "",
+    last_error: (rec && rec.last_error) || "",
+    needs_reauth: !!(rec && rec.needs_reauth),
     last_day: (rec && rec.last_day) || "",
     options: { content_modes: CONTENT_MODES, privacy: PRIVACY },
   };

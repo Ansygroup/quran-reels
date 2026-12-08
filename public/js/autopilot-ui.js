@@ -60,6 +60,8 @@ const T = {
   armed: "الأتمتة شغالة — أول فيديو هيتنشر",
   emptyLib: "مكتبتك فاضية، وده عادي: المولّد بيعمل الفيديو بنفسه. لو رفعت فيديو جاهز، هينشر منه الأول قبل ما يولّد.",
   reciterLabel: "القارئ",
+  reauth: "جوجل لغى تصريح القناة، والنشر واقف. اضغط «اربط قناة يوتيوب» من جديد عشان يرجع.",
+  lastError: "آخر محاولة فشلت:",
   contentLabel: "نوع المحتوى",
   privacyLabel: "الخصوصية",
   disconnectHint: "«فصل القناة» بيوقف النشر فورًا وبيمسح تصريح يوتيوب. «حذف بياناتي» بيمسح الفيديوهات والسجل والإعدادات نهائيًا.",
@@ -220,6 +222,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
 
     body.innerHTML = `
       ${health && health.ok === false ? `<p class="qr-alert" role="alert" data-health-alert>${esc(T.healthBroken)}</p>` : ""}
+      ${gen.needs_reauth ? `<p class="qr-alert" role="alert" data-reauth>${esc(T.reauth)}</p>` : ""}
       <p class="count-badge">${connected ? esc(T.connected) + " · " + esc(connection.channel_title || connection.channel_id) : esc(T.notConnected)}</p>
       ${connected ? `
         <div class="lp-cta" style="margin:12px 0">
@@ -228,6 +231,7 @@ export async function initAutopilot(mount, { getToken = tokenProvider() } = {}) 
           <button class="btn btn-em" data-act="purge">${esc(T.purge)}</button>
         </div>
         <p class="qr-hint" data-hint>${esc(T.disconnectHint)}</p>
+        ${gen.last_status === "failed" && gen.last_error ? `<p class="qr-hint" data-last-error>${esc(T.lastError)} ${esc(String(gen.last_error).slice(0, 160))}</p>` : ""}
         ${settings.enabled ? `<p class="qr-note" data-armed>${esc(`${T.armed}: ${whenLocal((next_slot && next_slot.at) || (nextSlotAt({ ...settings, ...gen }) ? nextSlotAt({ ...settings, ...gen }).toISOString() : ""), settings.tz)}`)}</p>` : ""}
         <label>${esc(T.perDay)}
           <select data-field="per_day">
