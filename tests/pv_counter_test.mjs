@@ -1,36 +1,50 @@
-/* اختبار العدّاد: بيتشغّل في Node بلا Cloudflare، بـD1 مزيّف في الذاكرة. */
+/* اختبار العدّاد (صفحات + جلسات) في Node بلا Cloudflare، بـD1 مزيّف في الذاكرة. */
 import { pvPost, pvStats, injectBeacon } from "/tmp/qr/src/pv.mjs";
 import fs from "node:fs";
 
-let rows = [];
-let failFirst = true; /* أول كتابة تفشل عشان نتأكد إن CREATE TABLE بيتنفّذ بعدها */
+let rows = [];            /* [ts, path, ref, eng, s] */
+let tableExists = false;
 const DB = {
   prepare(sql) {
     const stmt = {
       async run() {
-        if (/^CREATE TABLE/i.test(sql)) { failFirst = false; return { success: true }; }
-        throw new Error("run() called without bind on: " + sql);
+        if (/^CREATE TABLE/i.test(sql)) { tableExists = true; return { success: true }; }
+        if (/^ALTER TABLE/i.test(sql)) return { success: true };
+        throw new Error("run() without bind: " + sql);
       },
       bind(...args) {
         return {
           async run() {
-            if (/^CREATE TABLE/i.test(sql)) { failFirst = false; return { success: true }; }
             if (/^INSERT/i.test(sql)) {
-              if (failFirst) throw new Error("no such table: pv");
-              rows.push(args); return { success: true };
+              if (!tableExists) throw new Error("no such table: pv");
+              rows.push(args);
+              return { success: true };
             }
             throw new Error("unexpected sql " + sql);
           },
           async all() {
             const since = args[0];
-            if (/COUNT\(\*\) AS total/i.test(sql)) return { results: [{ total: rows.filter(r => r[0].slice(0, 10) >= since).length }] };
-            const m = new Map();
-            for (const r of rows) {
-              if (r[0].slice(0, 10) < since) continue;
-              const k = r[0].slice(0, 10) + "|" + r[2];
-              m.set(k, (m.get(k) || 0) + 1);
+            const live = rows.filter(r => r[0].slice(0, 10) >= since);
+            if (/SUM\(s\)/i.test(sql) && /COUNT\(\*\) AS pv/i.test(sql) && !/GROUP BY day/i.test(sql) && !/GROUP BY ref/i.test(sql))
+              return { results: [{ pv: live.length, sess: live.reduce((a, r) => a + (r[4] || 0), 0) }] };
+            if (/GROUP BY day/i.test(sql)) {
+              const m = new Map();
+              for (const r of live) {
+                const d = r[0].slice(0, 10);
+                const e = m.get(d) || { day: d, pv: 0, sess: 0 };
+                e.pv++; e.sess += r[4] || 0; m.set(d, e);
+              }
+              return { results: [...m.values()] };
             }
-            return { results: [...m.entries()].map(([k, n]) => { const [day, ref] = k.split("|"); return { day, ref, n }; }) };
+            if (/GROUP BY ref/i.test(sql)) {
+              const m = new Map();
+              for (const r of live) {
+                const e = m.get(r[2]) || { ref: r[2], pv: 0, sess: 0 };
+                e.pv++; e.sess += r[4] || 0; m.set(r[2], e);
+              }
+              return { results: [...m.values()] };
+            }
+            throw new Error("unexpected all(): " + sql);
           },
         };
       },
@@ -40,51 +54,62 @@ const DB = {
 };
 
 const env = { DB };
-const mk = (body, ip = "1.2.3.4") => new Request("https://q.example/api/pv", {
-  method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: JSON.stringify(body),
+const mk = (body, ip = "1.2.3.4", ua = "UA-one") => new Request("https://q.example/api/pv", {
+  method: "POST",
+  headers: { "content-type": "application/json", "cf-connecting-ip": ip, "user-agent": ua },
+  body: JSON.stringify(body),
 });
 
 let pass = 0, fail = 0;
-const ok = (cond, name) => { if (cond) { pass++; console.log("  ok  ", name); } else { fail++; console.log("  FAIL", name); } };
+const ok = (c, n) => { if (c) { pass++; console.log("  ok  ", n); } else { fail++; console.log("  FAIL", n); } };
 
 /* 1) أول كتابة بتفشل (مفيش جدول) وبعدها لازم تنجح */
 let r = await pvPost(mk({ p: "/articles/x/", r: "search", e: "google" }), env);
-ok(r.status === 204, "first insert survives a missing table (creates it, then writes)");
-ok(rows.length === 1, "row actually stored");
+ok(r.status === 204, "first insert creates the table then writes");
+ok(rows.length === 1, "row stored");
 ok(rows[0][1] === "/articles/x/" && rows[0][2] === "search" && rows[0][3] === "google", "path/ref/engine stored as sent");
 
-/* 2) قيم غلط بتتصحّح أو تترفض */
+/* 2) الجلسات: نفس IP ونفس المتصفح = جلسة واحدة */
+ok(rows[0][4] === 1, "first hit starts a session (s=1)");
+await pvPost(mk({ p: "/articles/y/", r: "internal" }), env);
+ok(rows.at(-1)[4] === 0, "second hit from same ip+ua is the same session (s=0)");
+await pvPost(mk({ p: "/articles/z/", r: "direct" }, "1.2.3.4", "UA-two"), env);
+ok(rows.at(-1)[4] === 1, "different user-agent starts a new session");
+await pvPost(mk({ p: "/articles/w/", r: "direct" }, "9.9.9.9", "UA-one"), env);
+ok(rows.at(-1)[4] === 1, "different ip starts a new session");
+
+/* 3) التحقق من المدخلات */
 r = await pvPost(mk({ p: "no-slash", r: "search" }), env);
-ok(r.status === 400, "path not starting with / is rejected");
+ok(r.status === 400, "path without leading / rejected");
 r = await pvPost(mk({ p: "/x/", r: "hacker", e: "GOOGLE<script>" }), env);
 ok(r.status === 204 && rows.at(-1)[2] === "direct", "unknown ref falls back to direct");
-ok(rows.at(-1)[3] === "GOOGLEscript", "engine is sanitised to [a-z0-9.-]");
-
-/* 3) جسم كبير وJSON غلط */
+ok(rows.at(-1)[3] === "GOOGLEscript", "engine sanitised");
 r = await pvPost(mk({ p: "/" + "a".repeat(600) }), env);
 ok(r.status === 413, "oversized body rejected");
-r = await pvPost(new Request("https://q.example/api/pv", { method: "POST", headers: { "cf-connecting-ip": "9.9.9.9" }, body: "not json" }), env);
+r = await pvPost(new Request("https://q.example/api/pv", { method: "POST", headers: { "cf-connecting-ip": "8.8.8.8" }, body: "not json" }), env);
 ok(r.status === 400, "bad json rejected");
 
 /* 4) rate limit */
 let limited = 0;
 for (let i = 0; i < 130; i++) { const rr = await pvPost(mk({ p: "/rl/" }, "5.5.5.5"), env); if (rr.status === 429) limited++; }
-ok(limited > 0, "per-IP rate limit kicks in (" + limited + " of 130 blocked)");
+ok(limited > 0, "per-IP rate limit fires (" + limited + "/130 blocked)");
 
-/* 5) القراءة بترجّع الإجمالي */
-const st = await pvStats(new Request("https://q.example/api/pv?days=7"), env);
-const j = await st.json();
-ok(j.ok === true && j.total_pageviews >= 3, "stats total counts stored rows (" + j.total_pageviews + ")");
-ok(Array.isArray(j.rows) && j.rows.length >= 1, "stats returns day/ref rows");
-ok(/no cookies/i.test(j.note), "stats carries the privacy note");
+/* 5) القراءة */
+const j = await (await pvStats(new Request("https://q.example/api/pv?days=7"), env)).json();
+ok(j.ok === true && j.pageviews >= 5, "stats counts pageviews (" + j.pageviews + ")");
+ok(j.sessions >= 2 && j.sessions < j.pageviews, "sessions counted and smaller than pageviews (" + j.sessions + ")");
+ok(Array.isArray(j.by_day) && j.by_day.length === 1, "by_day groups today");
+ok(j.by_day[0].sess >= 2, "by_day carries sessions");
+ok(Array.isArray(j.by_source) && j.by_source.some(x => x.ref === "search"), "by_source carries search");
+ok(/no cookies/i.test(j.note) && /estimate/i.test(j.note), "note says sessions are an estimate and cookies are absent");
 
-/* 6) الحقن في HTML حقيقي */
+/* 6) الحقن */
 const html = fs.readFileSync("/tmp/qr/public/articles/sadaqah-guide-ar/index.html", "utf8");
 const outHtml = injectBeacon(html);
 ok(outHtml.includes("/api/pv"), "beacon injected into a real article page");
 ok(outHtml.indexOf("</body>") > outHtml.indexOf("/api/pv"), "beacon sits before </body>");
-ok(injectBeacon(outHtml) === outHtml, "second injection is a no-op (no double counting)");
-ok(!injectBeacon("<p>no body tag</p>").includes("undefined"), "page without </body> still gets valid html");
+ok(injectBeacon(outHtml) === outHtml, "second injection is a no-op");
+ok(!injectBeacon("<p>x</p>").includes("undefined"), "page without </body> still valid");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

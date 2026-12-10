@@ -1,19 +1,24 @@
-/* عدّاد زوار من الطرف الأول (first-party page-view counter).
-   الفكرة: الوسم بيتنفّذ في المتصفح، فالبوتات اللي بتقرا HTML بس مش بتنفّذه،
-   فالرقم اللي بيتسجل هو صفحات اتفتحت من متصفح حقيقي.
+/* عدّاد من الطرف الأول: صفحات (page views) وجلسات (sessions).
+   الوسم بيتنفّذ في المتصفح، فالبوتات اللي بتقرا HTML بس مش بتنفّذه، فالمعدود بشر.
 
    الخصوصية: مفيش كوكيز، مفيش أي تخزين على جهاز الزائر (لا localStorage ولا sessionStorage)،
-   ومفيش IP ولا User-Agent بيتكتبوا في قاعدة البيانات. اللي بيتسجل تلات حاجات فقط:
-   وقت الزيارة (السيرفر هو اللي بيحطه)، مسار الصفحة، ونوع مصدر الزيارة (بحث/مباشر/سوشيال/إحالة).
-   نوع المصدر بيتحدد من document.referrer في المتصفح، ومش بيتخزن الـreferrer نفسه.
+   ومفيش IP ولا User-Agent بيتكتبوا في قاعدة البيانات.
+   اللي بيتسجل في D1: وقت الزيارة (من السيرفر)، مسار الصفحة، نوع المصدر (search/direct/social/referral/internal)،
+   اسم محرك البحث لو كانت من بحث، وعلامة (s=1) لو الزيارة دي بدأت جلسة جديدة.
 
-   القراءة: GET /api/pv?days=7 بيرجّع إجماليات يوم بيوم ومقسّمة على نوع المصدر.
-   مفيش بيانات شخصية في الرد، فالقراءة مفتوحة. */
+   الجلسة: بتتحسب في ذاكرة السيرفر من بصمة مؤقتة (IP + User-Agent + ملح عشوائي لكل نسخة من الوركر + اليوم)
+   مشفّرة بـSHA-256، والبصمة نفسها مش بتتخزن ولا بتخرج من الوركر. الجلسة بتنتهي بعد 30 دقيقة سكون.
+   لأن الذاكرة مش مشتركة بين كل النسخ، وبتتصفّر مع إعادة التشغيل، فعدد الجلسات **تقديري** وبيتحسب للاتجاه مش للدقة:
+   شخصين على نفس الواي فاي ونفس المتصفح ممكن يطلعوا جلسة واحدة.
+
+   القراءة: GET /api/pv?days=7 — أرقام مجمّعة بس، مفيش بيانات شخصية. */
 
 const REFS = new Set(["search", "direct", "social", "referral", "internal"]);
-const DDL = "CREATE TABLE IF NOT EXISTS pv (ts TEXT NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL, eng TEXT NOT NULL DEFAULT '')";
+const DDL = "CREATE TABLE IF NOT EXISTS pv (ts TEXT NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL, eng TEXT NOT NULL DEFAULT '', s INTEGER NOT NULL DEFAULT 0)";
+const MIGRATE = "ALTER TABLE pv ADD COLUMN s INTEGER NOT NULL DEFAULT 0";
+const SESSION_IDLE_MS = 30 * 60 * 1000;
 
-/* الوسم: صغير، مفيش أي اعتماد خارجي، وبيخرج بلا ما يعطّل تحميل الصفحة. */
+/* الوسم: صغير، بلا أي اعتماد خارجي، وبيخرج بلا ما يعطّل تحميل الصفحة. */
 const BEACON = '<script>(function(){try{' +
   'var r=document.referrer||"",cls="direct",eng="";' +
   'if(r){try{var h=new URL(r).hostname.toLowerCase().replace(/^www\\./,"");' +
@@ -39,7 +44,42 @@ function pvLimited(ip) {
   const e = pvHits.get(ip);
   if (!e || now - e.t > 60000) { pvHits.set(ip, { t: now, n: 1 }); if (pvHits.size > 20000) pvHits.clear(); return false; }
   e.n++;
-  return e.n > 120; /* 120 زيارة في الدقيقة من نفس الـIP كافية جدًا لزائر حقيقي */
+  return e.n > 120;
+}
+
+/* ذاكرة الجلسات: بصمة → آخر ظهور. بتنضّف كل ما تكبر، ومبتخرجش من الوركر. */
+const sessions = new Map();
+const SALT = (() => {
+  const a = new Uint8Array(16);
+  try { crypto.getRandomValues(a); } catch { for (let i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); }
+  return [...a].map(b => b.toString(16).padStart(2, "0")).join("");
+})();
+
+async function sessionKey(request) {
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  const ua = request.headers.get("user-agent") || "";
+  const day = new Date().toISOString().slice(0, 10);
+  const raw = SALT + "|" + day + "|" + ip + "|" + ua;
+  try {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+    return [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    /* بلا crypto (نادر): بصمة أضعف، وبرضه مؤقتة وفي الذاكرة بس */
+    let h = 0;
+    for (let i = 0; i < raw.length; i++) h = (h * 31 + raw.charCodeAt(i)) | 0;
+    return "f" + (h >>> 0).toString(16);
+  }
+}
+
+function isNewSession(key) {
+  const now = Date.now();
+  if (sessions.size > 50000) {
+    for (const [k, t] of sessions) if (now - t > SESSION_IDLE_MS) sessions.delete(k);
+    if (sessions.size > 50000) sessions.clear();
+  }
+  const last = sessions.get(key) || 0;
+  sessions.set(key, now);
+  return now - last > SESSION_IDLE_MS;
 }
 
 const out = (status, obj) => new Response(JSON.stringify(obj), {
@@ -49,6 +89,7 @@ const out = (status, obj) => new Response(JSON.stringify(obj), {
 
 async function ensureTable(env) {
   try { await env.DB.prepare(DDL).run(); } catch (e) { /* موجودة بالفعل أو D1 مش متاح */ }
+  try { await env.DB.prepare(MIGRATE).run(); } catch (e) { /* العمود موجود بالفعل */ }
 }
 
 export async function pvPost(request, env) {
@@ -69,8 +110,9 @@ export async function pvPost(request, env) {
   const ref = REFS.has(body.r) ? body.r : "direct";
   const eng = typeof body.e === "string" ? body.e.replace(/[^a-z0-9.-]/gi, "").slice(0, 20) : "";
   const ts = new Date().toISOString();
+  const fresh = isNewSession(await sessionKey(request)) ? 1 : 0;
 
-  const ins = () => env.DB.prepare("INSERT INTO pv (ts, path, ref, eng) VALUES (?, ?, ?, ?)").bind(ts, path, ref, eng).run();
+  const ins = () => env.DB.prepare("INSERT INTO pv (ts, path, ref, eng, s) VALUES (?, ?, ?, ?, ?)").bind(ts, path, ref, eng, fresh).run();
   try {
     await ins();
   } catch {
@@ -85,22 +127,27 @@ export async function pvStats(request, env) {
   const u = new URL(request.url);
   const days = Math.min(30, Math.max(1, parseInt(u.searchParams.get("days") || "7", 10) || 7));
   const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const note = "pageviews = pages opened by a real browser (bots do not run the beacon). sessions = estimate from an in-memory fingerprint that expires after 30 idle minutes; two people on the same wifi and browser can count as one. No cookies, no client storage, no IP or user-agent stored.";
   try {
+    const tot = await env.DB.prepare("SELECT COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ?").bind(since).all();
     const byDay = await env.DB.prepare(
-      "SELECT substr(ts,1,10) AS day, ref, COUNT(*) AS n FROM pv WHERE substr(ts,1,10) >= ? GROUP BY day, ref ORDER BY day DESC"
+      "SELECT substr(ts,1,10) AS day, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ? GROUP BY day ORDER BY day DESC"
     ).bind(since).all();
-    const tot = await env.DB.prepare(
-      "SELECT COUNT(*) AS total FROM pv WHERE substr(ts,1,10) >= ?"
+    const byRef = await env.DB.prepare(
+      "SELECT ref, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ? GROUP BY ref ORDER BY pv DESC"
     ).bind(since).all();
+    const t = (tot.results && tot.results[0]) || {};
     return out(200, {
       ok: true,
       since,
       days,
-      total_pageviews: (tot.results && tot.results[0] && tot.results[0].total) || 0,
-      rows: (byDay.results || []),
-      note: "page views from real browsers (the beacon runs only in a browser). No cookies, no client storage, no IP or user-agent stored.",
+      pageviews: t.pv || 0,
+      sessions: t.sess || 0,
+      by_day: byDay.results || [],
+      by_source: byRef.results || [],
+      note,
     });
   } catch (e) {
-    return out(200, { ok: true, since, days, total_pageviews: 0, rows: [], note: "no rows yet", error: String(e && e.message || e).slice(0, 120) });
+    return out(200, { ok: true, since, days, pageviews: 0, sessions: 0, by_day: [], by_source: [], note, error: String((e && e.message) || e).slice(0, 120) });
   }
 }
