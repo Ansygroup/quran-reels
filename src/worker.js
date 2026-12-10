@@ -1,6 +1,7 @@
 import KEEP_ARTICLES_JSON from "../public/keep-articles.json";
 import { handleAutopilot, runAutopilot } from "./autopilot/routes.mjs";
 import { handleCronApi } from "./cron_api.mjs";
+import { pvPost, pvStats, injectBeacon } from "./pv.mjs";
 
 // Quran Reels on Cloudflare Workers: static site (assets) + the small public API that ran on Vercel.
 // Ported: /proxy (allow-listed CORS proxy with Range support), /api/ip, /api/app-config.
@@ -268,7 +269,9 @@ async function serveAsset(request, env, p) {
   const am = /^\/articles\/([^/]+)(?:\/|$)/.exec(p);
   if (am && !KEEP_ARTICLES.has(am[1]) && /text\/html/i.test(ct)) headers.set("X-Robots-Tag", "noindex, follow");
   if (!REWRITE_TYPES.test(ct) || res.status !== 200 || request.method === "HEAD") return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-  const body = (await res.text()).split(OLD_HOST).join(NEW_HOST);
+  let body = (await res.text()).split(OLD_HOST).join(NEW_HOST);
+  /* وسم عدّاد الزوار في كل صفحة HTML: البوتات مش بتنفّذه، فالمعدود بشر. */
+  if (/text\/html/i.test(ct)) body = injectBeacon(body);
   headers.delete("content-length"); headers.delete("etag");
   return new Response(body, { status: res.status, statusText: res.statusText, headers });
 }
@@ -318,6 +321,8 @@ export default {
       return proxy(request, url);
     }
     if (p === "/api/ip") return ip(request);
+    /* عدّاد الزوار من الطرف الأول: POST من المتصفح، GET للإجماليات. */
+    if (p === "/api/pv") return request.method === "POST" ? pvPost(request, env) : pvStats(request, env);
     if (p === "/api/app-config") return json(200, { firebase: { apiKey: "AIzaSyBBnc-2ZHZZVny_AS83LRON5070AllrM38", projectId: "booming-banner-477420-h3", googleClientId: "174209487989-e09fq602et8pvn9ooaj0pqpj6t4ubd04.apps.googleusercontent.com" } }, "public, max-age=3600, s-maxage=3600");
     /* توافق رجعي: /api/cron/* بتاع سكربت GitHub Actions (تفاصيل القيد في src/cron_api.mjs). */
     const cronApi = await handleCronApi(request, env, p);
