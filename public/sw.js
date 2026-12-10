@@ -1,5 +1,5 @@
 /* Quran Reels service worker — offline shell + data, network-only for proxy/API. */
-const CACHE = "qr-v210";
+const CACHE = "qr-v211";
 // النسخ من مصدر واحد (public/js/versions.js) — نفس الخريطة اللي app.js بيقراها،
 // فمفيش رقمين بيختلفوا ويخلّوا الكاش يفوت الأدوات.
 try { importScripts("/js/versions.js"); } catch { /* لو الملف مش متاح: نكاش بدون نسخ */ }
