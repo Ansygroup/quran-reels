@@ -138,7 +138,7 @@ export async function pvStats(request, env) {
     ).bind(since).all();
     /* تفصيل بالمسار: بيفرّق الزيارة الحقيقية من فحص آلي بيلف على مسارات غريبة، ومن صفوف اختبارنا نفسها. */
     const byPath = await env.DB.prepare(
-      "SELECT path, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ? GROUP BY path ORDER BY pv DESC LIMIT 20"
+      "SELECT path, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess, MIN(ts) AS first_ts, MAX(ts) AS last_ts FROM pv WHERE substr(ts,1,10) >= ? GROUP BY path ORDER BY pv DESC LIMIT 20"
     ).bind(since).all();
     const t = (tot.results && tot.results[0]) || {};
     return out(200, {

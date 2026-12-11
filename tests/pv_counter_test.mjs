@@ -39,8 +39,11 @@ const DB = {
             if (/GROUP BY path/i.test(sql)) {
               const m = new Map();
               for (const r of live) {
-                const e = m.get(r[1]) || { path: r[1], pv: 0, sess: 0 };
-                e.pv++; e.sess += r[4] || 0; m.set(r[1], e);
+                const e = m.get(r[1]) || { path: r[1], pv: 0, sess: 0, first_ts: r[0], last_ts: r[0] };
+                e.pv++; e.sess += r[4] || 0;
+                if (r[0] < e.first_ts) e.first_ts = r[0];
+                if (r[0] > e.last_ts) e.last_ts = r[0];
+                m.set(r[1], e);
               }
               return { results: [...m.values()] };
             }
@@ -114,6 +117,7 @@ ok(Array.isArray(j.by_path) && j.by_path.length > 1, "by_path splits rows by pag
 ok((j.by_path || []).some(x => x.path === "/rl/"), "by_path carries the /rl/ path");
 ok((j.by_path || []).reduce((a, x) => a + x.pv, 0) === j.pageviews, "by_path pageviews add up to the total");
 ok((j.by_path || []).every(x => typeof x.sess === "number"), "by_path carries sessions per path");
+ok((j.by_path || []).every(x => typeof x.first_ts === "string" && x.first_ts <= x.last_ts), "by_path carries a first and last timestamp per path");
 
 /* 6) الحقن */
 const html = fs.readFileSync("/tmp/qr/public/articles/sadaqah-guide-ar/index.html", "utf8");
