@@ -25,7 +25,7 @@ const DB = {
           async all() {
             const since = args[0];
             const live = rows.filter(r => r[0].slice(0, 10) >= since);
-            if (/SUM\(s\)/i.test(sql) && /COUNT\(\*\) AS pv/i.test(sql) && !/GROUP BY day/i.test(sql) && !/GROUP BY ref/i.test(sql))
+            if (/SUM\(s\)/i.test(sql) && /COUNT\(\*\) AS pv/i.test(sql) && !/GROUP BY day/i.test(sql) && !/GROUP BY ref/i.test(sql) && !/GROUP BY path/i.test(sql))
               return { results: [{ pv: live.length, sess: live.reduce((a, r) => a + (r[4] || 0), 0) }] };
             if (/GROUP BY day/i.test(sql)) {
               const m = new Map();
@@ -33,6 +33,14 @@ const DB = {
                 const d = r[0].slice(0, 10);
                 const e = m.get(d) || { day: d, pv: 0, sess: 0 };
                 e.pv++; e.sess += r[4] || 0; m.set(d, e);
+              }
+              return { results: [...m.values()] };
+            }
+            if (/GROUP BY path/i.test(sql)) {
+              const m = new Map();
+              for (const r of live) {
+                const e = m.get(r[1]) || { path: r[1], pv: 0, sess: 0 };
+                e.pv++; e.sess += r[4] || 0; m.set(r[1], e);
               }
               return { results: [...m.values()] };
             }
@@ -102,6 +110,10 @@ ok(Array.isArray(j.by_day) && j.by_day.length === 1, "by_day groups today");
 ok(j.by_day[0].sess >= 2, "by_day carries sessions");
 ok(Array.isArray(j.by_source) && j.by_source.some(x => x.ref === "search"), "by_source carries search");
 ok(/no cookies/i.test(j.note) && /estimate/i.test(j.note), "note says sessions are an estimate and cookies are absent");
+ok(Array.isArray(j.by_path) && j.by_path.length > 1, "by_path splits rows by page path (" + (j.by_path || []).length + " paths)");
+ok((j.by_path || []).some(x => x.path === "/rl/"), "by_path carries the /rl/ path");
+ok((j.by_path || []).reduce((a, x) => a + x.pv, 0) === j.pageviews, "by_path pageviews add up to the total");
+ok((j.by_path || []).every(x => typeof x.sess === "number"), "by_path carries sessions per path");
 
 /* 6) الحقن */
 const html = fs.readFileSync("/tmp/qr/public/articles/sadaqah-guide-ar/index.html", "utf8");

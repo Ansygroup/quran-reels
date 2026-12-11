@@ -127,7 +127,7 @@ export async function pvStats(request, env) {
   const u = new URL(request.url);
   const days = Math.min(30, Math.max(1, parseInt(u.searchParams.get("days") || "7", 10) || 7));
   const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
-  const note = "pageviews = pages opened by a real browser (bots do not run the beacon). sessions = estimate from an in-memory fingerprint that expires after 30 idle minutes; two people on the same wifi and browser can count as one. No cookies, no client storage, no IP or user-agent stored.";
+  const note = "pageviews = pages opened by a real browser (bots do not run the beacon). sessions = estimate from an in-memory fingerprint that expires after 30 idle minutes; two people on the same wifi and browser can count as one. No cookies, no client storage, no IP or user-agent stored. by_path = the same rows split by page path, so test rows and scanner-like paths can be subtracted by hand.";
   try {
     const tot = await env.DB.prepare("SELECT COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ?").bind(since).all();
     const byDay = await env.DB.prepare(
@@ -135,6 +135,10 @@ export async function pvStats(request, env) {
     ).bind(since).all();
     const byRef = await env.DB.prepare(
       "SELECT ref, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ? GROUP BY ref ORDER BY pv DESC"
+    ).bind(since).all();
+    /* تفصيل بالمسار: بيفرّق الزيارة الحقيقية من فحص آلي بيلف على مسارات غريبة، ومن صفوف اختبارنا نفسها. */
+    const byPath = await env.DB.prepare(
+      "SELECT path, COUNT(*) AS pv, COALESCE(SUM(s),0) AS sess FROM pv WHERE substr(ts,1,10) >= ? GROUP BY path ORDER BY pv DESC LIMIT 20"
     ).bind(since).all();
     const t = (tot.results && tot.results[0]) || {};
     return out(200, {
@@ -145,9 +149,10 @@ export async function pvStats(request, env) {
       sessions: t.sess || 0,
       by_day: byDay.results || [],
       by_source: byRef.results || [],
+      by_path: byPath.results || [],
       note,
     });
   } catch (e) {
-    return out(200, { ok: true, since, days, pageviews: 0, sessions: 0, by_day: [], by_source: [], note, error: String((e && e.message) || e).slice(0, 120) });
+    return out(200, { ok: true, since, days, pageviews: 0, sessions: 0, by_day: [], by_source: [], by_path: [], note, error: String((e && e.message) || e).slice(0, 120) });
   }
 }
