@@ -26,6 +26,7 @@ const DB = {
           },
           async all() {
             if (/SELECT ts, path, ref, s, bot FROM pv/i.test(sql)) {
+              if (!hasBot) throw new Error("D1_ERROR: no such column: bot at offset 25: SQLITE_ERROR");
               const since = args[0];
               return {
                 results: rows
@@ -103,6 +104,12 @@ ok(rows.at(-1)[5] === 1, "our own probe UA counts as a bot, never as a human");
 
 /* 5) صفوف قديمة بلا عمود bot تتحسب «مش معروف» مش بشر */
 rows.push([new Date().toISOString(), "/legacy/", "direct", "", 1, -1]);
+
+/* 5b) قاعدة قديمة بلا عمود bot: القراءة بترقّي نفسها بدل ما ترجّع أصفار */
+hasBot = false;
+const migrated = await (await pvStats(new Request("https://q.example/api/pv?days=7"), env)).json();
+ok(migrated.rows_read === rows.length, "stats migrates an old table (no bot column) and still reads every row");
+ok(migrated.humans.pageviews === 5, "after self-migration the human count is right (" + migrated.humans.pageviews + ")");
 
 /* 6) القراءة: مفصولة بشر/بوت، مفيش رقم مدمج */
 const j = await (await pvStats(new Request("https://q.example/api/pv?days=9999"), env)).json();

@@ -158,7 +158,16 @@ export async function pvStats(request, env) {
   const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
   const note = "pageviews = pages opened by a browser that ran JavaScript. humans = bot 0, bots = bot 1 (Cloudflare verified-bot signal, user-agent, or navigator.webdriver). unknown = rows written before the bot column existed (-1); they are not counted as humans. sessions = estimate from an in-memory fingerprint that expires after 30 idle minutes; two people on the same wifi and browser can count as one. No cookies, no client storage, no IP or user-agent stored.";
   try {
-    const res = await env.DB.prepare("SELECT ts, path, ref, s, bot FROM pv WHERE substr(ts,1,10) >= ? ORDER BY ts DESC LIMIT " + MAX_ROWS).bind(since).all();
+    const read = () => env.DB.prepare("SELECT ts, path, ref, s, bot FROM pv WHERE substr(ts,1,10) >= ? ORDER BY ts DESC LIMIT " + MAX_ROWS).bind(since).all();
+    let res;
+    try {
+      res = await read();
+    } catch (e) {
+      /* قاعدة قديمة بلا عمود bot: نترقّى مرة واحدة ونقرا تاني، بدل ما نرجّع أصفار كأنها الحقيقة. */
+      if (!/no such column|no such table/i.test(String((e && e.message) || e))) throw e;
+      await ensureTable(env);
+      res = await read();
+    }
     const rows = (res && res.results) || [];
 
     const humans = bucket(), bots = bucket(), unknown = bucket();
